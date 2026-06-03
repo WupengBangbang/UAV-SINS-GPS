@@ -1,0 +1,1005 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title> </title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid #1a1a1a;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+  </style>
+
+<style>
+@page {
+    size: A4;
+    margin: 2.5cm 2.5cm 2.5cm 2.5cm;
+}
+body {
+    font-family: "SimSun", "宋体", "Microsoft YaHei", serif;
+    font-size: 10.5pt;
+    line-height: 1.8;
+    color: #000;
+    max-width: none;
+    text-align: justify;
+}
+h1 {
+    font-family: "SimHei", "黑体", "Microsoft YaHei", sans-serif;
+    font-size: 18pt;
+    text-align: center;
+    margin-top: 0.5cm;
+    margin-bottom: 0.3cm;
+    font-weight: bold;
+    page-break-before: avoid;
+}
+h1 + p {
+    text-align: center;
+    font-family: "Times New Roman", "SimSun", serif;
+    font-size: 12pt;
+    font-style: italic;
+}
+h2 {
+    font-family: "SimHei", "黑体", "Microsoft YaHei", sans-serif;
+    font-size: 14pt;
+    margin-top: 0.6cm;
+    margin-bottom: 0.3cm;
+    font-weight: bold;
+}
+h3 {
+    font-family: "SimHei", "黑体", "Microsoft YaHei", sans-serif;
+    font-size: 12pt;
+    margin-top: 0.4cm;
+    margin-bottom: 0.2cm;
+    font-weight: bold;
+}
+h4 {
+    font-family: "SimHei", "黑体", "Microsoft YaHei", sans-serif;
+    font-size: 10.5pt;
+    margin-top: 0.3cm;
+    margin-bottom: 0.2cm;
+    font-weight: bold;
+}
+p {
+    text-indent: 2em;
+    margin: 0.15cm 0;
+}
+/* No indent for paragraphs right after headings that are centered */
+h1 + p, hr + p {
+    text-indent: 0;
+}
+/* Abstract styling */
+strong:first-child {
+    font-family: "SimHei", "黑体", sans-serif;
+}
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 0.4cm auto;
+    font-size: 9pt;
+    page-break-inside: avoid;
+}
+th, td {
+    border-top: 1px solid #000;
+    border-bottom: 1px solid #000;
+    padding: 4px 8px;
+    text-align: center;
+}
+th {
+    font-weight: bold;
+    border-bottom: 1px solid #000;
+}
+thead tr:first-child th {
+    border-top: 2px solid #000;
+}
+tbody tr:last-child td {
+    border-bottom: 2px solid #000;
+}
+td:first-child, th:first-child {
+    text-align: left;
+}
+/* Figure styling */
+img {
+    max-width: 100%;
+    display: block;
+    margin: 0.3cm auto;
+}
+figure {
+    text-align: center;
+    margin: 0.5cm auto;
+    page-break-inside: avoid;
+}
+figcaption {
+    font-size: 9pt;
+    text-align: center;
+    margin-top: 0.2cm;
+}
+/* Math */
+math {
+    font-size: 10.5pt;
+}
+.math-tag {
+    float: right;
+}
+/* Reference list */
+h2 + p[id^="ref"], .references p {
+    text-indent: 0;
+    padding-left: 2em;
+    text-indent: -2em;
+}
+/* Horizontal rules */
+hr {
+    border: none;
+    border-top: 0.5px solid #999;
+    margin: 0.4cm 0;
+}
+/* Bold text in tables */
+td strong, th strong {
+    font-weight: bold;
+}
+/* Algorithm box */
+.algorithm-box {
+    border: 1px solid #000;
+    padding: 0.3cm;
+    margin: 0.5cm 0;
+    page-break-inside: avoid;
+}
+/* List items for contributions */
+ol, ul {
+    margin: 0.2cm 0;
+    padding-left: 2em;
+}
+li {
+    margin: 0.1cm 0;
+}
+/* Print settings */
+@media print {
+    body { margin: 0; }
+    h2 { page-break-before: auto; }
+}
+/* Fix image alt text as caption */
+img + br + em, p:has(> img) + p > strong {
+    font-size: 9pt;
+    text-align: center;
+    display: block;
+}
+/* Figure caption bold text */
+p > strong:only-child {
+    display: block;
+    text-align: center;
+    font-size: 9pt;
+    text-indent: 0;
+}
+</style>
+
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title"> </h1>
+</header>
+<h1 id="基于动态协方差缩放的鲁棒变分贝叶斯自适应卡尔曼滤波算法">基于动态协方差缩放的鲁棒变分贝叶斯自适应卡尔曼滤波算法</h1>
+<p><strong>A Robust Variational Bayesian Adaptive Kalman Filtering Algorithm Based on Dynamic Covariance Scaling</strong></p>
+<hr />
+<p><strong>摘　要：</strong> 针对无人机（UAV）捷联惯导/卫星（SINS/GPS）组合导航系统中量测噪声时变且存在野值干扰的问题，提出了一种基于动态协方差缩放（Dynamic Covariance Scaling, DCS）的鲁棒变分贝叶斯自适应卡尔曼滤波算法（VBAKF-NG-DCS）。该算法构建了两层鲁棒机制：第一层利用Normal-Gamma共轭先验的变分贝叶斯（VB）推断在线估计量测噪声精度矩阵，并结合归一化新息序列（Normalized Innovation Squared, NIS）实现过程噪声的通道级自适应调整，引入非对称遗忘因子策略以提高噪声突变与恢复阶段的追踪速度；第二层引入DCS鲁棒核函数，通过逐通道计算归一化残差的加权系数，对异常量测的等效噪声协方差进行膨胀，从而在不影响VB参数学习的前提下保护状态估计免受野值污染。在两层机制的融合设计中，提出了解耦更新策略——DCS仅修改Kalman增益计算中的等效量测噪声协方差以保护状态估计，而VB的Gamma参数更新使用未经DCS修改的自然残差以确保噪声水平的正确学习。在包含多径效应、信号中断、渐变退化、脉冲野值等5种典型GPS异常场景下开展了50次Monte Carlo仿真实验。结果表明，VBAKF-NG-DCS在14项评价指标中的12项取得最优，其中脉冲野值场景的三维位置误差较VBAKF-NG降低26.2%，多径效应场景降低14.3%~18.5%，同时在正常高斯环境下DCS权重退化为1，保持了<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>L</mi><mn>2</mn></msub><annotation encoding="application/x-tex">L_2</annotation></semantics></math>最优性。该算法的DCS扩展仅引入<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false" form="prefix">(</mo><mi>m</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">O(m)</annotation></semantics></math>的逐通道标量运算，未增加VB迭代收敛负担，验证了两层鲁棒架构在理论上和工程上的有效性。</p>
+<p><strong>关键词：</strong> 组合导航；变分贝叶斯；自适应卡尔曼滤波；动态协方差缩放；鲁棒估计；Normal-Gamma先验；归一化新息序列</p>
+<hr />
+<p><strong>Abstract:</strong> For the problem of time-varying measurement noise with outlier interference in unmanned aerial vehicle (UAV) strapdown inertial navigation system/global positioning system (SINS/GPS) integrated navigation, a robust variational Bayesian adaptive Kalman filtering algorithm based on dynamic covariance scaling (VBAKF-NG-DCS) is proposed. The algorithm constructs a two-layer robust mechanism: the first layer employs variational Bayesian (VB) inference with Normal-Gamma conjugate priors for online estimation of measurement noise precision, combined with normalized innovation squared (NIS)-driven channel-specific process noise adaptation with asymmetric forgetting factors; the second layer introduces the DCS robust kernel to compute per-channel weighting coefficients on normalized residuals, inflating the effective noise covariance of anomalous measurements to protect state estimation without affecting VB parameter learning. A decoupled update strategy is proposed: DCS only modifies the effective R in Kalman gain computation (protecting the state estimate), while VB Gamma parameter updates use unmodified natural residuals (preserving correct noise learning). Fifty Monte Carlo simulations under five typical GPS anomaly scenarios demonstrate that VBAKF-NG-DCS achieves the best performance in 12 out of 14 evaluation metrics, with 26.2% reduction in 3D position error for pulse outlier scenarios and 14.3%~18.5% for multipath scenarios compared to VBAKF-NG, while maintaining <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>L</mi><mn>2</mn></msub><annotation encoding="application/x-tex">L_2</annotation></semantics></math> optimality under nominal Gaussian conditions. The DCS extension introduces only <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false" form="prefix">(</mo><mi>m</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">O(m)</annotation></semantics></math> per-channel scalar operations without increasing VB iteration burden.</p>
+<p><strong>Key words:</strong> integrated navigation; variational Bayesian; adaptive Kalman filtering; dynamic covariance scaling; robust estimation; Normal-Gamma prior; normalized innovation squared</p>
+<hr />
+<h2 id="引-言">1　引　言</h2>
+<p>捷联惯导系统（Strapdown Inertial Navigation System, SINS）与全球卫星导航系统（Global Positioning System, GPS）的组合是无人机（Unmanned Aerial Vehicle, UAV）导航的主流方案<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi></mi><mrow><mo stretchy="false" form="prefix">[</mo><mn>1</mn><mo>−</mo><mn>3</mn><mo stretchy="false" form="postfix">]</mo></mrow></msup><annotation encoding="application/x-tex">^{[1-3]}</annotation></semantics></math>。SINS以加速度计和陀螺仪为核心传感器，通过在载体坐标系中直接测量比力和角速率并经导航解算获得载体的姿态、速度和位置信息，具有自主性强、短期精度高、输出频率快等优势，但由于惯性器件的漂移和零偏，导航误差随时间不断累积<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi></mi><mrow><mo stretchy="false" form="prefix">[</mo><mn>1</mn><mo stretchy="false" form="postfix">]</mo></mrow></msup><annotation encoding="application/x-tex">^{[1]}</annotation></semantics></math>。GPS可提供全球统一坐标框架下的绝对位置和速度基准，但其信号易受多径效应（multipath）、建筑物遮蔽、电磁干扰等因素影响，在城市峡谷、山地沟壑和电磁对抗环境中表现出严重的精度退化甚至信号中断<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi></mi><mrow><mo stretchy="false" form="prefix">[</mo><mn>2</mn><mo stretchy="false" form="postfix">]</mo></mrow></msup><annotation encoding="application/x-tex">^{[2]}</annotation></semantics></math>。SINS/GPS松组合导航通过将两种互补传感器的信息在卡尔曼滤波框架下进行融合，可以发挥各自优势、弥补各自不足，在工程中得到了广泛应用<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi></mi><mrow><mo stretchy="false" form="prefix">[</mo><mn>3</mn><mo stretchy="false" form="postfix">]</mo></mrow></msup><annotation encoding="application/x-tex">^{[3]}</annotation></semantics></math>。</p>
+<p>传统的卡尔曼滤波方法——包括扩展卡尔曼滤波（Extended Kalman Filter, EKF）<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi></mi><mrow><mo stretchy="false" form="prefix">[</mo><mn>4</mn><mo stretchy="false" form="postfix">]</mo></mrow></msup><annotation encoding="application/x-tex">^{[4]}</annotation></semantics></math>、无迹卡尔曼滤波（Unscented Kalman Filter, UKF）<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi></mi><mrow><mo stretchy="false" form="prefix">[</mo><mn>5</mn><mo stretchy="false" form="postfix">]</mo></mrow></msup><annotation encoding="application/x-tex">^{[5]}</annotation></semantics></math>和容积卡尔曼滤波（Cubature Kalman Filter, CKF）<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi></mi><mrow><mo stretchy="false" form="prefix">[</mo><mn>6</mn><mo stretchy="false" form="postfix">]</mo></mrow></msup><annotation encoding="application/x-tex">^{[6]}</annotation></semantics></math>——均假设过程噪声协方差<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="bold-italic">𝑸</mi><annotation encoding="application/x-tex">\boldsymbol{Q}</annotation></semantics></math>和量测噪声协方差<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="bold-italic">𝑹</mi><annotation encoding="application/x-tex">\boldsymbol{R}</annotation></semantics></math>已知且恒定。然而在实际复杂电磁环境下，GPS量测噪声往往呈现时变、非高斯甚至包含野值（outlier）的特性。当噪声统计特性发生变化而滤波器仍使用初始设定的<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="bold-italic">𝑹</mi><annotation encoding="application/x-tex">\boldsymbol{R}</annotation></semantics></math>时，会导致滤波增益失配，轻则精度下降，重则滤波发散<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi></mi><mrow><mo stretchy="false" form="prefix">[</mo><mn>7</mn><mo stretchy="false" form="postfix">]</mo></mrow></msup><annotation encoding="application/x-tex">^{[7]}</annotation></semantics></math>。因此，如何在线估计和跟踪未知、时变的噪声参数，是组合导航滤波器设计中的核心问题之一。</p>
+<p>针对噪声参数未知的自适应滤波问题，国内外学者从多种角度进行了深入研究。基于新息（innovation）的自适应方法<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi></mi><mrow><mo stretchy="false" form="prefix">[</mo><mn>8</mn><mo stretchy="false" form="postfix">]</mo></mrow></msup><annotation encoding="application/x-tex">^{[8]}</annotation></semantics></math>通过监测新息序列的统计一致性来调整滤波参数，计算简单但理论严谨性不足；基于多模型（multiple model）的方法<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi></mi><mrow><mo stretchy="false" form="prefix">[</mo><mn>9</mn><mo stretchy="false" form="postfix">]</mo></mrow></msup><annotation encoding="application/x-tex">^{[9]}</annotation></semantics></math>通过维护多个候选模型的概率来适应模型切换，但计算复杂度随模型数指数增长。近年来，变分贝叶斯（Variational Bayesian, VB）方法因其理论优雅和计算可行性受到广泛关注<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi></mi><mrow><mo stretchy="false" form="prefix">[</mo><mn>10</mn><mo>−</mo><mn>12</mn><mo stretchy="false" form="postfix">]</mo></mrow></msup><annotation encoding="application/x-tex">^{[10-12]}</annotation></semantics></math>。VB方法将未知的噪声参数视为随机变量，通过选取适当的共轭先验分布，在状态估计的同时利用变分推断迭代更新噪声参数的后验分布。Sarkka和Nummenmaa<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi></mi><mrow><mo stretchy="false" form="prefix">[</mo><mn>10</mn><mo stretchy="false" form="postfix">]</mo></mrow></msup><annotation encoding="application/x-tex">^{[10]}</annotation></semantics></math>首先将VB应用于噪声自适应卡尔曼滤波，采用Inverse-Gamma先验估计标量噪声方差。Huang等<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi></mi><mrow><mo stretchy="false" form="prefix">[</mo><mn>11</mn><mo stretchy="false" form="postfix">]</mo></mrow></msup><annotation encoding="application/x-tex">^{[11]}</annotation></semantics></math>提出了基于Inverse-Wishart（IW）先验的VB方法，实现了噪声协方差矩阵的联合估计，但IW先验对矩阵整体施加约束，灵活性受限。潘泉等<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi></mi><mrow><mo stretchy="false" form="prefix">[</mo><mn>12</mn><mo stretchy="false" form="postfix">]</mo></mrow></msup><annotation encoding="application/x-tex">^{[12]}</annotation></semantics></math>系统综述了基于VB的信息融合理论，指出VB框架在联合状态-参数估计中的理论优势。</p>
+<p>在VB先验分布的选择上，Normal-Gamma（NG）先验相比IW先验具有显著优势<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi></mi><mrow><mo stretchy="false" form="prefix">[</mo><mn>13</mn><mo>,</mo><mn>14</mn><mo stretchy="false" form="postfix">]</mo></mrow></msup><annotation encoding="application/x-tex">^{[13,14]}</annotation></semantics></math>。IW先验将噪声协方差作为整体矩阵建模，其自由度参数对所有对角元素施加相同的约束，难以实现各通道的独立自适应。而NG先验将每个通道的噪声精度（方差的倒数）独立建模为Gamma分布，各通道拥有独立的形状参数<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>a</mi><mi>i</mi></msub><annotation encoding="application/x-tex">a_i</annotation></semantics></math>和率参数<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>b</mi><mi>i</mi></msub><annotation encoding="application/x-tex">b_i</annotation></semantics></math>，可以实现通道级的差异化自适应。胡玉梅等<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi></mi><mrow><mo stretchy="false" form="prefix">[</mo><mn>13</mn><mo stretchy="false" form="postfix">]</mo></mrow></msup><annotation encoding="application/x-tex">^{[13]}</annotation></semantics></math>提出了基于自然梯度的噪声自适应VB滤波算法，利用Fisher信息矩阵优化变分推断的收敛效率。文献<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi></mi><mrow><mo stretchy="false" form="prefix">[</mo><mn>14</mn><mo stretchy="false" form="postfix">]</mo></mrow></msup><annotation encoding="application/x-tex">^{[14]}</annotation></semantics></math>进一步将自然梯度方法扩展到非线性系统中。在遗忘因子的设计上，传统方法采用固定遗忘因子<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ρ</mi><annotation encoding="application/x-tex">\rho</annotation></semantics></math>对先验信息进行指数衰减。但在噪声突增和恢复两个阶段，最优遗忘因子显然不同：突增阶段需要较快地接纳新数据以追踪增大的噪声，而恢复阶段需要更快地遗忘异常期间学到的偏高R估计。本文在此基础上引入非对称遗忘因子策略，由NIS在线切换两种遗忘模式，提升了噪声突变与恢复阶段的追踪速度。</p>
+<p>然而，现有VB自适应滤波器主要关注噪声协方差的<strong>时域</strong>自适应估计，对单个时刻出现的孤立脉冲型野值缺乏有效的瞬时防护能力。VB的遗忘因子机制本质上是一种滑动平均式的学习过程，当GPS量测中混入幅值极大的脉冲型野值时，VB需要多个时间步才能将R估计调整到足以容纳该野值的水平，在此过渡过程中状态估计已受到严重污染。更为严重的是，即使VB最终将R调大以容纳野值，当野值消失后VB又需要多个时间步才能将R恢复到标称水平，导致恢复期间的滤波精度也受到影响。这种”追踪延迟”是时域自适应方法处理孤立脉冲型干扰的固有困难<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi></mi><mrow><mo stretchy="false" form="prefix">[</mo><mn>15</mn><mo stretchy="false" form="postfix">]</mo></mrow></msup><annotation encoding="application/x-tex">^{[15]}</annotation></semantics></math>。</p>
+<p>针对量测野值的鲁棒滤波问题，学者们从不同角度进行了探索。基于M-估计（M-estimation）的方法<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi></mi><mrow><mo stretchy="false" form="prefix">[</mo><mn>15</mn><mo>,</mo><mn>16</mn><mo stretchy="false" form="postfix">]</mo></mrow></msup><annotation encoding="application/x-tex">^{[15,16]}</annotation></semantics></math>通过将标准最小二乘的二次代价函数替换为Huber函数等鲁棒代价函数，降低大残差对参数估计的影响。Chang等<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi></mi><mrow><mo stretchy="false" form="prefix">[</mo><mn>15</mn><mo stretchy="false" form="postfix">]</mo></mrow></msup><annotation encoding="application/x-tex">^{[15]}</annotation></semantics></math>将Huber的M-估计理论引入UKF框架，提出了Huber-based robust UKF。Karlgaard和Schaub<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi></mi><mrow><mo stretchy="false" form="prefix">[</mo><mn>16</mn><mo stretchy="false" form="postfix">]</mo></mrow></msup><annotation encoding="application/x-tex">^{[16]}</annotation></semantics></math>在差分滤波中引入Huber损失函数实现鲁棒估计。基于重尾分布的方法<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi></mi><mrow><mo stretchy="false" form="prefix">[</mo><mn>17</mn><mo stretchy="false" form="postfix">]</mo></mrow></msup><annotation encoding="application/x-tex">^{[17]}</annotation></semantics></math>将量测噪声建模为Student-t分布等重尾分布，通过分布本身的厚尾特性提供对异常值的容忍。Roth等<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi></mi><mrow><mo stretchy="false" form="prefix">[</mo><mn>17</mn><mo stretchy="false" form="postfix">]</mo></mrow></msup><annotation encoding="application/x-tex">^{[17]}</annotation></semantics></math>提出了Student-t滤波器，对重尾过程噪声和量测噪声均具有鲁棒性，但参数估计的计算复杂度较高。</p>
+<p>Li等<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi></mi><mrow><mo stretchy="false" form="prefix">[</mo><mn>18</mn><mo stretchy="false" form="postfix">]</mo></mrow></msup><annotation encoding="application/x-tex">^{[18]}</annotation></semantics></math>在Sigma点信息滤波（Sigma-Point Information Filter, SPIF）框架下引入了动态协方差缩放（Dynamic Covariance Scaling, DCS）鲁棒核，提出了DCS-SPIF算法。DCS的核心思想是对每个量测通道的归一化残差计算一个介于0到1之间的标量权重系数<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ψ</mi><annotation encoding="application/x-tex">\psi</annotation></semantics></math>：当归一化残差在统计阈值以内（<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>ξ</mi><mn>2</mn></msup><mo>&lt;</mo><mi>θ</mi></mrow><annotation encoding="application/x-tex">\xi^2 &lt; \theta</annotation></semantics></math>）时<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ψ</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\psi = 1</annotation></semantics></math>，Kalman增益不受任何修改，滤波器保持标准的<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>L</mi><mn>2</mn></msub><annotation encoding="application/x-tex">L_2</annotation></semantics></math>最优性；当归一化残差超过阈值（<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>ξ</mi><mn>2</mn></msup><mo>≥</mo><mi>θ</mi></mrow><annotation encoding="application/x-tex">\xi^2 \geq \theta</annotation></semantics></math>）时<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ψ</mi><annotation encoding="application/x-tex">\psi</annotation></semantics></math>迅速衰减至接近0，通过膨胀该通道的等效量测噪声使其对状态估计的贡献趋近于零。DCS方法具有以下优势：（1）仅需一个阈值参数<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>θ</mi><annotation encoding="application/x-tex">\theta</annotation></semantics></math>，由相对效率（Relative Efficiency, RE）准则确定，无需额外调参；（2）权重函数是确定性的解析表达式而非概率模型，计算开销可忽略不计；（3）当量测服从高斯分布时权重自动退化为1，保持了<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>L</mi><mn>2</mn></msub><annotation encoding="application/x-tex">L_2</annotation></semantics></math>最优性，满足”无害”（innocuous）的设计原则<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi></mi><mrow><mo stretchy="false" form="prefix">[</mo><mn>18</mn><mo stretchy="false" form="postfix">]</mo></mrow></msup><annotation encoding="application/x-tex">^{[18]}</annotation></semantics></math>。</p>
+<p>本文的核心思想是将VB自适应噪声估计与DCS鲁棒核有机融合，构建两层互补的鲁棒机制。这种两层架构的设计动机来源于对VB和DCS各自优势与局限性的分析：VB擅长处理噪声统计特性的缓变和阶跃式突变（通过遗忘因子的时域平滑），但对孤立脉冲型野值的响应存在固有延迟；DCS擅长在单个时间步内识别并抑制异常量测（通过归一化残差的瞬时评估），但缺乏对噪声水平变化的跟踪能力。将两者融合可以形成”时域自适应+瞬时鲁棒”的互补架构：</p>
+<p><strong>第一层（VB-NG时域自适应）</strong>——基于Normal-Gamma共轭先验的VB推断，在线估计量测噪声协方差<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="bold-italic">𝑹</mi><annotation encoding="application/x-tex">\boldsymbol{R}</annotation></semantics></math>的对角元素，结合NIS驱动的过程噪声<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="bold-italic">𝑸</mi><annotation encoding="application/x-tex">\boldsymbol{Q}</annotation></semantics></math>自适应调整和非对称遗忘因子策略，处理噪声统计特性的缓变、阶跃式突变和信号中断等持续性异常。</p>
+<p><strong>第二层（DCS瞬时鲁棒）</strong>——在VB迭代内部嵌入DCS权重计算，对每个量测通道的归一化残差进行逐点评估。正常量测（<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ψ</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\psi=1</annotation></semantics></math>）保持VB的原始Kalman增益；异常量测（<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ψ</mi><mo>→</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\psi\to 0</annotation></semantics></math>）通过膨胀等效<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="bold-italic">𝑹</mi><annotation encoding="application/x-tex">\boldsymbol{R}</annotation></semantics></math>使其对状态估计的贡献趋近于零，实现对孤立脉冲型野值的瞬时抑制。</p>
+<p>两层机制的关键设计原则是<strong>解耦更新策略</strong>：DCS仅修改Kalman增益计算中使用的等效量测噪声协方差<span class="math inline">$\boldsymbol{R}_{\rm dcs}$</span>（保护状态估计），而VB的Gamma参数更新使用基于更新后状态的未经DCS修改的自然残差（保护参数学习）。这确保了VB仍能正确学习真实的噪声水平，不会因DCS的介入而产生偏差。</p>
+<p>本文的主要贡献包括：</p>
+<p>1）提出了VBAKF-NG-DCS算法，实现了VB Normal-Gamma时域自适应噪声估计与DCS瞬时鲁棒核的有机融合，构建了两层互补的鲁棒滤波架构；</p>
+<p>2）设计了解耦更新策略，确保DCS的状态保护功能不干扰VB的参数学习过程，保证了两层机制的功能独立性和理论一致性；</p>
+<p>3）引入非对称遗忘因子策略和NIS驱动的通道级<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="bold-italic">𝑸</mi><annotation encoding="application/x-tex">\boldsymbol{Q}</annotation></semantics></math>自适应机制，提升了滤波器在噪声突变与恢复阶段的动态追踪能力；</p>
+<p>4）在包含5种典型GPS异常场景的UAV SINS/GPS仿真平台上，通过50次Monte Carlo实验全面验证了算法在脉冲野值、多径效应、信号中断、渐变退化等多种工况下的有效性。</p>
+<p>本文结构安排如下：第2节给出SINS/GPS组合导航的误差状态模型和问题描述；第3节详细推导VBAKF-NG-DCS算法的理论框架；第4节通过仿真实验验证算法性能；第5节总结全文。</p>
+<h2 id="问题描述与系统模型">2　问题描述与系统模型</h2>
+<h3 id="sinsgps松组合导航误差状态模型">2.1　SINS/GPS松组合导航误差状态模型</h3>
+<p>考虑UAV SINS/GPS松组合导航系统。以地理坐标系（东-北-天，East-North-Up）为导航坐标系，采用误差状态卡尔曼滤波框架。系统状态向量为15维<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi></mi><mrow><mo stretchy="false" form="prefix">[</mo><mn>1</mn><mo>,</mo><mn>3</mn><mo stretchy="false" form="postfix">]</mo></mrow></msup><annotation encoding="application/x-tex">^{[1,3]}</annotation></semantics></math>：</p>
+<p><span class="math display">$$\boldsymbol{x}_k = [\delta\boldsymbol{\phi}^{\rm T},\ \delta\boldsymbol{v}^{\rm T},\ \delta\boldsymbol{p}^{\rm T},\ \boldsymbol{\varepsilon}^{\rm T},\ \nabla^{\rm T}]_k^{\rm T} \in \mathbb{R}^{15} \tag{1}$$</span></p>
+<p>其中<span class="math inline">$\delta\boldsymbol{\phi} = [\delta\phi_E,\ \delta\phi_N,\ \delta\phi_U]^{\rm T}$</span>为平台失准角（即姿态误差角）；<span class="math inline">$\delta\boldsymbol{v} = [\delta v_E,\ \delta v_N,\ \delta v_U]^{\rm T}$</span>为速度误差；<span class="math inline">$\delta\boldsymbol{p} = [\delta L,\ \delta\lambda,\ \delta h]^{\rm T}$</span>为位置误差（纬度、经度、高度）；<span class="math inline">$\boldsymbol{\varepsilon} = [\varepsilon_x,\ \varepsilon_y,\ \varepsilon_z]^{\rm T}$</span>为等效陀螺漂移；<span class="math inline">$\nabla = [\nabla_x,\ \nabla_y,\ \nabla_z]^{\rm T}$</span>为等效加速度计零偏。陀螺漂移和加速度计零偏均建模为一阶马尔可夫过程或随机常值。</p>
+<p>误差状态方程的连续形式为<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi></mi><mrow><mo stretchy="false" form="prefix">[</mo><mn>1</mn><mo stretchy="false" form="postfix">]</mo></mrow></msup><annotation encoding="application/x-tex">^{[1]}</annotation></semantics></math>：</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi mathvariant="bold-italic">𝒙</mi><mo accent="true">̇</mo></mover><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi mathvariant="bold-italic">𝑭</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mi mathvariant="bold-italic">𝒙</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mi mathvariant="bold-italic">𝑮</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mi mathvariant="bold-italic">𝒘</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\dot{\boldsymbol{x}}(t) = \boldsymbol{F}(t)\boldsymbol{x}(t) + \boldsymbol{G}(t)\boldsymbol{w}(t) \tag{2}</annotation></semantics></math></p>
+<p>其中<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="bold-italic">𝑭</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\boldsymbol{F}(t)</annotation></semantics></math>为<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>15</mn><mo>×</mo><mn>15</mn></mrow><annotation encoding="application/x-tex">15 \times 15</annotation></semantics></math>的系统矩阵，由惯导误差方程确定<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi></mi><mrow><mo stretchy="false" form="prefix">[</mo><mn>1</mn><mo stretchy="false" form="postfix">]</mo></mrow></msup><annotation encoding="application/x-tex">^{[1]}</annotation></semantics></math>，包含了Coriolis效应、重力梯度、地球自转等耦合项；<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="bold-italic">𝑮</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\boldsymbol{G}(t)</annotation></semantics></math>为噪声驱动矩阵；<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="bold-italic">𝒘</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\boldsymbol{w}(t)</annotation></semantics></math>为系统噪声向量，包含陀螺随机游走和加速度计随机游走分量。</p>
+<p>通过一阶近似将连续系统方程离散化，得到离散时间状态空间模型：</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi mathvariant="bold-italic">𝒙</mi><mi>k</mi></msub><mo>=</mo><msub><mi mathvariant="bold-italic">𝑭</mi><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow></msub><msub><mi mathvariant="bold-italic">𝒙</mi><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>+</mo><msub><mi mathvariant="bold-italic">𝒘</mi><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow></msub></mrow><annotation encoding="application/x-tex">\boldsymbol{x}_k = \boldsymbol{F}_{k-1}\boldsymbol{x}_{k-1} + \boldsymbol{w}_{k-1} \tag{3}</annotation></semantics></math></p>
+<p><span class="math display">$$\boldsymbol{z}_k = \boldsymbol{H}_k\boldsymbol{x}_k + \boldsymbol{v}_k \tag{4}$$</span></p>
+<p>其中<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi mathvariant="bold-italic">𝑭</mi><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>≈</mo><mi mathvariant="bold-italic">𝑰</mi><mo>+</mo><mi mathvariant="bold-italic">𝑭</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>t</mi><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow></msub><mo stretchy="false" form="postfix">)</mo><msub><mi>T</mi><mi>s</mi></msub></mrow><annotation encoding="application/x-tex">\boldsymbol{F}_{k-1} \approx \boldsymbol{I} + \boldsymbol{F}(t_{k-1})T_s</annotation></semantics></math>为离散状态转移矩阵，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>T</mi><mi>s</mi></msub><annotation encoding="application/x-tex">T_s</annotation></semantics></math>为滤波周期；<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi mathvariant="bold-italic">𝒛</mi><mi>k</mi></msub><annotation encoding="application/x-tex">\boldsymbol{z}_k</annotation></semantics></math>为量测向量；<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi mathvariant="bold-italic">𝑯</mi><mi>k</mi></msub><annotation encoding="application/x-tex">\boldsymbol{H}_k</annotation></semantics></math>为<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>×</mo><mn>15</mn></mrow><annotation encoding="application/x-tex">m \times 15</annotation></semantics></math>的量测矩阵。对于松组合导航的位置量测模式，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi mathvariant="bold-italic">𝒛</mi><mi>k</mi></msub><annotation encoding="application/x-tex">\boldsymbol{z}_k</annotation></semantics></math>为SINS解算位置与GPS位置之差，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi mathvariant="bold-italic">𝑯</mi><mi>k</mi></msub><annotation encoding="application/x-tex">\boldsymbol{H}_k</annotation></semantics></math>提取状态向量中的位置分量（第7至第9个状态），即量测维数<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>=</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">m = 3</annotation></semantics></math>。</p>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi mathvariant="bold-italic">𝒘</mi><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>∼</mo><mi mathvariant="script">𝒩</mi><mo stretchy="false" form="prefix">(</mo><mn mathvariant="bold">𝟎</mn><mo>,</mo><mspace width="0.222em"></mspace><msub><mi mathvariant="bold-italic">𝑸</mi><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\boldsymbol{w}_{k-1} \sim \mathcal{N}(\boldsymbol{0},\ \boldsymbol{Q}_{k-1})</annotation></semantics></math>为离散过程噪声；<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi mathvariant="bold-italic">𝒗</mi><mi>k</mi></msub><annotation encoding="application/x-tex">\boldsymbol{v}_k</annotation></semantics></math>为量测噪声。在理想条件下，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi mathvariant="bold-italic">𝒗</mi><mi>k</mi></msub><mo>∼</mo><mi mathvariant="script">𝒩</mi><mo stretchy="false" form="prefix">(</mo><mn mathvariant="bold">𝟎</mn><mo>,</mo><mspace width="0.222em"></mspace><msub><mi mathvariant="bold-italic">𝑹</mi><mi>k</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\boldsymbol{v}_k \sim \mathcal{N}(\boldsymbol{0},\ \boldsymbol{R}_k)</annotation></semantics></math>，其中<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi mathvariant="bold-italic">𝑹</mi><mi>k</mi></msub><annotation encoding="application/x-tex">\boldsymbol{R}_k</annotation></semantics></math>根据GPS标称精度设定。</p>
+<h3 id="问题的提出">2.2　问题的提出</h3>
+<p>在实际复杂环境中，量测噪声<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi mathvariant="bold-italic">𝒗</mi><mi>k</mi></msub><annotation encoding="application/x-tex">\boldsymbol{v}_k</annotation></semantics></math>的统计特性存在以下不确定性：</p>
+<p>（1）<strong>噪声水平时变</strong>：GPS量测噪声协方差<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi mathvariant="bold-italic">𝑹</mi><mi>k</mi></msub><annotation encoding="application/x-tex">\boldsymbol{R}_k</annotation></semantics></math>不是恒定的，而是随环境变化而改变。例如，多径效应、信号遮蔽等因素会导致GPS精度突然劣化，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi mathvariant="bold-italic">𝑹</mi><mi>k</mi></msub><annotation encoding="application/x-tex">\boldsymbol{R}_k</annotation></semantics></math>可能在短时间内增大数倍至数十倍。</p>
+<p>（2）<strong>包含孤立野值</strong>：除了噪声水平的整体变化外，GPS量测中还可能出现幅值远超正常范围的孤立脉冲型干扰。这类野值不是连续的噪声水平变化，而是单个或少数几个时刻的极端偏差，可能由瞬态电磁干扰、卫星信号异常等引起。</p>
+<p>（3）<strong>信号可能中断</strong>：在某些极端遮蔽环境中，GPS信号可能完全丢失，滤波器退化为纯惯导推算模式。</p>
+<p>本文的目标是在<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi mathvariant="bold-italic">𝑹</mi><mi>k</mi></msub><annotation encoding="application/x-tex">\boldsymbol{R}_k</annotation></semantics></math>未知且时变、可能包含孤立野值的条件下，同时实现以下功能：（a）在线自适应估计时变的<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi mathvariant="bold-italic">𝑹</mi><mi>k</mi></msub><annotation encoding="application/x-tex">\boldsymbol{R}_k</annotation></semantics></math>；（b）对孤立脉冲型野值进行瞬时鲁棒抑制；（c）在GPS信号中断期间通过自适应调整<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi mathvariant="bold-italic">𝑸</mi><mi>k</mi></msub><annotation encoding="application/x-tex">\boldsymbol{Q}_k</annotation></semantics></math>减缓误差发散；（d）在正常高斯环境下保持<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>L</mi><mn>2</mn></msub><annotation encoding="application/x-tex">L_2</annotation></semantics></math>统计最优性。</p>
+<h3 id="gps异常场景建模">2.3　GPS异常场景建模</h3>
+<p>为全面评估滤波算法的鲁棒性，本文在仿真中设计了5种典型的GPS异常场景，覆盖了实际导航中常见的量测退化模式：</p>
+<p><strong>场景1——多径效应-1（<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>∈</mo><mo stretchy="false" form="prefix">[</mo><mn>130</mn><mo>,</mo><mspace width="0.222em"></mspace><mn>180</mn><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">t \in [130,\ 180]</annotation></semantics></math> s）</strong>：GPS量测噪声突然增大至标称值的15倍，持续50秒。模拟城区建筑物反射引起的严重多径干扰，属于阶跃式噪声突变。</p>
+<p><strong>场景2——GPS信号中断（<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>∈</mo><mo stretchy="false" form="prefix">[</mo><mn>250</mn><mo>,</mo><mspace width="0.222em"></mspace><mn>310</mn><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">t \in [250,\ 310]</annotation></semantics></math> s）</strong>：GPS信号完全丢失60秒，滤波器退化为纯惯导推算。该场景主要考验过程噪声<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="bold-italic">𝑸</mi><annotation encoding="application/x-tex">\boldsymbol{Q}</annotation></semantics></math>自适应机制对误差发散的抑制能力，与量测鲁棒性无关。</p>
+<p><strong>场景3——渐变退化（<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>∈</mo><mo stretchy="false" form="prefix">[</mo><mn>380</mn><mo>,</mo><mspace width="0.222em"></mspace><mn>460</mn><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">t \in [380,\ 460]</annotation></semantics></math> s）</strong>：GPS噪声从标称值线性增长至8倍，再线性恢复至标称值，模拟遮蔽环境中信号质量的渐变劣化。该场景测试VB对缓变噪声的追踪能力。</p>
+<p><strong>场景4——多径效应-2（<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>∈</mo><mo stretchy="false" form="prefix">[</mo><mn>490</mn><mo>,</mo><mspace width="0.222em"></mspace><mn>520</mn><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">t \in [490,\ 520]</annotation></semantics></math> s）</strong>：12倍噪声增大，持续30秒。作为第二次突变，测试算法的重复响应能力。</p>
+<p><strong>场景5——脉冲野值（<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>∈</mo><mo stretchy="false" form="prefix">[</mo><mn>315</mn><mo>,</mo><mspace width="0.222em"></mspace><mn>340</mn><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">t \in [315,\ 340]</annotation></semantics></math> s）</strong>：在25秒窗口内每隔5秒注入一次100倍噪声尖峰（共5次脉冲），每次脉冲持续一个GPS更新周期。与前4种持续性异常不同，脉冲野值是孤立的、确定性的极端偏差，专门用于检验DCS鲁棒核的逐点抑制能力。</p>
+<p>上述5种场景的时间安排避免了相互重叠，使得各场景下的滤波器性能可以独立分析。</p>
+<h2 id="算法推导">3　算法推导</h2>
+<h3 id="标准卡尔曼滤波回顾">3.1　标准卡尔曼滤波回顾</h3>
+<p>对于线性高斯系统（3）-（4），标准卡尔曼滤波的预测和更新步骤如下<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi></mi><mrow><mo stretchy="false" form="prefix">[</mo><mn>4</mn><mo stretchy="false" form="postfix">]</mo></mrow></msup><annotation encoding="application/x-tex">^{[4]}</annotation></semantics></math>。</p>
+<p><strong>预测步：</strong></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mover><mi mathvariant="bold-italic">𝒙</mi><mo accent="true">̂</mo></mover><mrow><mi>k</mi><mo stretchy="false" form="prefix">|</mo><mi>k</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>=</mo><msub><mi mathvariant="bold-italic">𝑭</mi><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow></msub><msub><mover><mi mathvariant="bold-italic">𝒙</mi><mo accent="true">̂</mo></mover><mrow><mi>k</mi><mo>−</mo><mn>1</mn><mo stretchy="false" form="prefix">|</mo><mi>k</mi><mo>−</mo><mn>1</mn></mrow></msub></mrow><annotation encoding="application/x-tex">\hat{\boldsymbol{x}}_{k|k-1} = \boldsymbol{F}_{k-1}\hat{\boldsymbol{x}}_{k-1|k-1} \tag{5}</annotation></semantics></math></p>
+<p><span class="math display">$$\boldsymbol{P}_{k|k-1} = \boldsymbol{F}_{k-1}\boldsymbol{P}_{k-1|k-1}\boldsymbol{F}_{k-1}^{\rm T} + \boldsymbol{Q}_{k-1} \tag{6}$$</span></p>
+<p><strong>更新步：</strong></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi mathvariant="bold-italic">𝝂</mi><mi>k</mi></msub><mo>=</mo><msub><mi mathvariant="bold-italic">𝒛</mi><mi>k</mi></msub><mo>−</mo><msub><mi mathvariant="bold-italic">𝑯</mi><mi>k</mi></msub><msub><mover><mi mathvariant="bold-italic">𝒙</mi><mo accent="true">̂</mo></mover><mrow><mi>k</mi><mo stretchy="false" form="prefix">|</mo><mi>k</mi><mo>−</mo><mn>1</mn></mrow></msub></mrow><annotation encoding="application/x-tex">\boldsymbol{\nu}_k = \boldsymbol{z}_k - \boldsymbol{H}_k\hat{\boldsymbol{x}}_{k|k-1} \tag{7}</annotation></semantics></math></p>
+<p><span class="math display">$$\boldsymbol{S}_k = \boldsymbol{H}_k\boldsymbol{P}_{k|k-1}\boldsymbol{H}_k^{\rm T} + \boldsymbol{R}_k \tag{8}$$</span></p>
+<p><span class="math display">$$\boldsymbol{K}_k = \boldsymbol{P}_{k|k-1}\boldsymbol{H}_k^{\rm T}\boldsymbol{S}_k^{-1} \tag{9}$$</span></p>
+<p><span class="math display">$$\hat{\boldsymbol{x}}_{k|k} = \hat{\boldsymbol{x}}_{k|k-1} + \boldsymbol{K}_k\boldsymbol{\nu}_k \tag{10}$$</span></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi mathvariant="bold-italic">𝑷</mi><mrow><mi>k</mi><mo stretchy="false" form="prefix">|</mo><mi>k</mi></mrow></msub><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi mathvariant="bold-italic">𝑰</mi><mo>−</mo><msub><mi mathvariant="bold-italic">𝑲</mi><mi>k</mi></msub><msub><mi mathvariant="bold-italic">𝑯</mi><mi>k</mi></msub><mo stretchy="false" form="postfix">)</mo><msub><mi mathvariant="bold-italic">𝑷</mi><mrow><mi>k</mi><mo stretchy="false" form="prefix">|</mo><mi>k</mi><mo>−</mo><mn>1</mn></mrow></msub></mrow><annotation encoding="application/x-tex">\boldsymbol{P}_{k|k} = (\boldsymbol{I} - \boldsymbol{K}_k\boldsymbol{H}_k)\boldsymbol{P}_{k|k-1} \tag{11}</annotation></semantics></math></p>
+<p>式中，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi mathvariant="bold-italic">𝝂</mi><mi>k</mi></msub><annotation encoding="application/x-tex">\boldsymbol{\nu}_k</annotation></semantics></math>为新息（innovation）向量，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi mathvariant="bold-italic">𝑺</mi><mi>k</mi></msub><annotation encoding="application/x-tex">\boldsymbol{S}_k</annotation></semantics></math>为新息协方差矩阵，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi mathvariant="bold-italic">𝑲</mi><mi>k</mi></msub><annotation encoding="application/x-tex">\boldsymbol{K}_k</annotation></semantics></math>为Kalman增益矩阵。以上推导假设<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi mathvariant="bold-italic">𝑸</mi><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow></msub><annotation encoding="application/x-tex">\boldsymbol{Q}_{k-1}</annotation></semantics></math>和<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi mathvariant="bold-italic">𝑹</mi><mi>k</mi></msub><annotation encoding="application/x-tex">\boldsymbol{R}_k</annotation></semantics></math>精确已知。当<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi mathvariant="bold-italic">𝑹</mi><mi>k</mi></msub><annotation encoding="application/x-tex">\boldsymbol{R}_k</annotation></semantics></math>未知或存在野值时，标准Kalman增益会产生失配，需要引入自适应和鲁棒机制进行修正。</p>
+<h3 id="基于normal-gamma先验的变分贝叶斯量测噪声估计">3.2　基于Normal-Gamma先验的变分贝叶斯量测噪声估计</h3>
+<h4 id="共轭先验的选取">3.2.1　共轭先验的选取</h4>
+<p>假设量测噪声协方差<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi mathvariant="bold-italic">𝑹</mi><mi>k</mi></msub><annotation encoding="application/x-tex">\boldsymbol{R}_k</annotation></semantics></math>为对角矩阵，即各量测通道的噪声相互独立：</p>
+<p><span class="math display">$$\boldsymbol{R}_k = {\rm diag}(r_{k,1},\ r_{k,2},\ \ldots,\ r_{k,m}) \tag{12}$$</span></p>
+<p>对第<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math>个通道（<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi><mo>=</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo>,</mo><mi>…</mi><mo>,</mo><mi>m</mi></mrow><annotation encoding="application/x-tex">i = 1, 2, \ldots, m</annotation></semantics></math>），定义噪声精度（precision）参数<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>τ</mi><mrow><mi>k</mi><mo>,</mo><mi>i</mi></mrow></msub><mo>=</mo><mn>1</mn><mi>/</mi><msub><mi>r</mi><mrow><mi>k</mi><mo>,</mo><mi>i</mi></mrow></msub></mrow><annotation encoding="application/x-tex">\tau_{k,i} = 1/r_{k,i}</annotation></semantics></math>。选取Gamma分布作为<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>τ</mi><mrow><mi>k</mi><mo>,</mo><mi>i</mi></mrow></msub><annotation encoding="application/x-tex">\tau_{k,i}</annotation></semantics></math>的共轭先验<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi></mi><mrow><mo stretchy="false" form="prefix">[</mo><mn>10</mn><mo>,</mo><mn>13</mn><mo stretchy="false" form="postfix">]</mo></mrow></msup><annotation encoding="application/x-tex">^{[10,13]}</annotation></semantics></math>：</p>
+<p><span class="math display">$$p(\tau_{k,i}) = {\rm Gamma}(\tau_{k,i} \mid a_{k,i},\ b_{k,i}) = \frac{b_{k,i}^{a_{k,i}}}{\Gamma(a_{k,i})} \tau_{k,i}^{a_{k,i}-1} \exp(-b_{k,i}\tau_{k,i}) \tag{13}$$</span></p>
+<p>其中<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>a</mi><mrow><mi>k</mi><mo>,</mo><mi>i</mi></mrow></msub><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">a_{k,i} &gt; 0</annotation></semantics></math>为形状（shape）参数，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>b</mi><mrow><mi>k</mi><mo>,</mo><mi>i</mi></mrow></msub><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">b_{k,i} &gt; 0</annotation></semantics></math>为率（rate）参数。Gamma分布的均值和方差分别为：</p>
+<p><span class="math display">$$\mathbb{E}[\tau_{k,i}] = \frac{a_{k,i}}{b_{k,i}},\quad {\rm Var}[\tau_{k,i}] = \frac{a_{k,i}}{b_{k,i}^2} \tag{14}$$</span></p>
+<p>因此，噪声方差的点估计为：</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mover><mi>r</mi><mo accent="true">̂</mo></mover><mrow><mi>k</mi><mo>,</mo><mi>i</mi></mrow></msub><mo>=</mo><mfrac><mn>1</mn><mrow><mi mathvariant="double-struck">𝔼</mi><mo stretchy="false" form="prefix">[</mo><msub><mi>τ</mi><mrow><mi>k</mi><mo>,</mo><mi>i</mi></mrow></msub><mo stretchy="false" form="postfix">]</mo></mrow></mfrac><mo>=</mo><mfrac><msub><mi>b</mi><mrow><mi>k</mi><mo>,</mo><mi>i</mi></mrow></msub><msub><mi>a</mi><mrow><mi>k</mi><mo>,</mo><mi>i</mi></mrow></msub></mfrac></mrow><annotation encoding="application/x-tex">\hat{r}_{k,i} = \frac{1}{\mathbb{E}[\tau_{k,i}]} = \frac{b_{k,i}}{a_{k,i}} \tag{15}</annotation></semantics></math></p>
+<p>选择Normal-Gamma先验而非Inverse-Wishart先验的理由在于：NG先验为每个通道提供独立的参数对<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>a</mi><mi>i</mi></msub><mo>,</mo><msub><mi>b</mi><mi>i</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(a_i, b_i)</annotation></semantics></math>，使得VB推断可以实现通道级的差异化自适应。当某一通道出现异常而其他通道正常时，NG先验允许仅该通道的R估计发生变化，避免了IW先验中所有通道被整体耦合调整的问题。</p>
+<h4 id="遗忘因子与时变性追踪">3.2.2　遗忘因子与时变性追踪</h4>
+<p>为使VB推断能够跟踪时变的噪声协方差，引入遗忘因子<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ρ</mi><mo>∈</mo><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">\rho \in (0, 1]</annotation></semantics></math>对先验参数进行指数衰减<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi></mi><mrow><mo stretchy="false" form="prefix">[</mo><mn>10</mn><mo stretchy="false" form="postfix">]</mo></mrow></msup><annotation encoding="application/x-tex">^{[10]}</annotation></semantics></math>：</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mover><mi>a</mi><mo accent="true">̃</mo></mover><mrow><mi>k</mi><mo>,</mo><mi>i</mi></mrow></msub><mo>=</mo><mi>ρ</mi><mo>⋅</mo><msub><mover><mi>a</mi><mo accent="true">̂</mo></mover><mrow><mi>k</mi><mo>−</mo><mn>1</mn><mo>,</mo><mi>i</mi></mrow></msub><mo>+</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>ρ</mi><mo stretchy="false" form="postfix">)</mo><mo>⋅</mo><msub><mi>a</mi><mrow><mn>0</mn><mo>,</mo><mi>i</mi></mrow></msub></mrow><annotation encoding="application/x-tex">\tilde{a}_{k,i} = \rho \cdot \hat{a}_{k-1,i} + (1-\rho) \cdot a_{0,i} \tag{16}</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mover><mi>b</mi><mo accent="true">̃</mo></mover><mrow><mi>k</mi><mo>,</mo><mi>i</mi></mrow></msub><mo>=</mo><mi>ρ</mi><mo>⋅</mo><msub><mover><mi>b</mi><mo accent="true">̂</mo></mover><mrow><mi>k</mi><mo>−</mo><mn>1</mn><mo>,</mo><mi>i</mi></mrow></msub><mo>+</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>ρ</mi><mo stretchy="false" form="postfix">)</mo><mo>⋅</mo><msub><mi>b</mi><mrow><mn>0</mn><mo>,</mo><mi>i</mi></mrow></msub></mrow><annotation encoding="application/x-tex">\tilde{b}_{k,i} = \rho \cdot \hat{b}_{k-1,i} + (1-\rho) \cdot b_{0,i} \tag{17}</annotation></semantics></math></p>
+<p>其中<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>a</mi><mrow><mn>0</mn><mo>,</mo><mi>i</mi></mrow></msub><annotation encoding="application/x-tex">a_{0,i}</annotation></semantics></math>和<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>b</mi><mrow><mn>0</mn><mo>,</mo><mi>i</mi></mrow></msub><annotation encoding="application/x-tex">b_{0,i}</annotation></semantics></math>为初始化参数，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>b</mi><mrow><mn>0</mn><mo>,</mo><mi>i</mi></mrow></msub><mo>=</mo><msub><mi>a</mi><mrow><mn>0</mn><mo>,</mo><mi>i</mi></mrow></msub><mo>⋅</mo><msub><mi>r</mi><mrow><mn>0</mn><mo>,</mo><mi>i</mi></mrow></msub></mrow><annotation encoding="application/x-tex">b_{0,i} = a_{0,i} \cdot r_{0,i}</annotation></semantics></math>，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>r</mi><mrow><mn>0</mn><mo>,</mo><mi>i</mi></mrow></msub><annotation encoding="application/x-tex">r_{0,i}</annotation></semantics></math>为GPS标称噪声方差。<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ρ</mi><annotation encoding="application/x-tex">\rho</annotation></semantics></math>越小，对历史信息的衰减越快，R估计对新数据的响应速度越快，但抗噪能力越弱。</p>
+<p><strong>非对称遗忘因子策略：</strong> 固定的<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ρ</mi><annotation encoding="application/x-tex">\rho</annotation></semantics></math>难以同时满足噪声突增和恢复两个阶段的不同需求。当噪声突然增大时，需要较慢的遗忘（较大的<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ρ</mi><annotation encoding="application/x-tex">\rho</annotation></semantics></math>）以避免R估计过度振荡；当噪声恢复正常时，需要较快的遗忘（较小的<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ρ</mi><annotation encoding="application/x-tex">\rho</annotation></semantics></math>）以迅速将R拉回标称水平。本文通过NIS在线切换遗忘模式：</p>
+<p><span class="math display">$$\text{异常模式（NIS} &gt; \chi^2_\alpha\text{）：} \quad \rho = \rho_{\rm anom},\quad \tilde{b}_{k,i} = \rho_{\rm anom} \cdot \hat{b}_{k-1,i} \tag{18}$$</span></p>
+<p><span class="math display">$$\text{恢复模式（NIS} \leq \chi^2_\alpha\text{）：} \quad \rho = \rho_{\rm recov},\quad \tilde{b}_{k,i} = \rho_{\rm recov} \cdot \hat{b}_{k-1,i} + (1-\rho_{\rm recov}) \cdot b_{0,i} \tag{19}$$</span></p>
+<p>其中<span class="math inline">$\rho_{\rm anom} = 0.94 &gt; \rho_{\rm recov} = 0.85$</span>。恢复模式下的<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mover><mi>b</mi><mo accent="true">̃</mo></mover><annotation encoding="application/x-tex">\tilde{b}</annotation></semantics></math>更新引入了向标称值<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>b</mi><mrow><mn>0</mn><mo>,</mo><mi>i</mi></mrow></msub><annotation encoding="application/x-tex">b_{0,i}</annotation></semantics></math>的”回拉”项，加速R从异常高位恢复至标称水平。</p>
+<h4 id="变分推断迭代">3.2.3　变分推断迭代</h4>
+<p>在VB框架中，联合后验<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo stretchy="false" form="prefix">(</mo><msub><mi mathvariant="bold-italic">𝒙</mi><mi>k</mi></msub><mo>,</mo><msub><mi mathvariant="bold-italic">𝝉</mi><mi>k</mi></msub><mo>∣</mo><msub><mi mathvariant="bold-italic">𝒛</mi><mi>k</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">p(\boldsymbol{x}_k, \boldsymbol{\tau}_k \mid \boldsymbol{z}_k)</annotation></semantics></math>难以解析求解，因此近似为分解形式<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi></mi><mrow><mo stretchy="false" form="prefix">[</mo><mn>10</mn><mo stretchy="false" form="postfix">]</mo></mrow></msup><annotation encoding="application/x-tex">^{[10]}</annotation></semantics></math>：</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo stretchy="false" form="prefix">(</mo><msub><mi mathvariant="bold-italic">𝒙</mi><mi>k</mi></msub><mo>,</mo><msub><mi mathvariant="bold-italic">𝝉</mi><mi>k</mi></msub><mo>∣</mo><msub><mi mathvariant="bold-italic">𝒛</mi><mi>k</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>≈</mo><mi>q</mi><mo stretchy="false" form="prefix">(</mo><msub><mi mathvariant="bold-italic">𝒙</mi><mi>k</mi></msub><mo stretchy="false" form="postfix">)</mo><munderover><mo>∏</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>m</mi></munderover><mi>q</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>τ</mi><mrow><mi>k</mi><mo>,</mo><mi>i</mi></mrow></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">p(\boldsymbol{x}_k, \boldsymbol{\tau}_k \mid \boldsymbol{z}_k) \approx q(\boldsymbol{x}_k) \prod_{i=1}^{m} q(\tau_{k,i}) \tag{20}</annotation></semantics></math></p>
+<p>通过最小化Kullback-Leibler散度<span class="math inline">${\rm KL}[q \| p]$</span>，可以得到最优变分分布<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>q</mi><mo>*</mo></msup><mo stretchy="false" form="prefix">(</mo><msub><mi mathvariant="bold-italic">𝒙</mi><mi>k</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">q^*(\boldsymbol{x}_k)</annotation></semantics></math>和<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>q</mi><mo>*</mo></msup><mo stretchy="false" form="prefix">(</mo><msub><mi>τ</mi><mrow><mi>k</mi><mo>,</mo><mi>i</mi></mrow></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">q^*(\tau_{k,i})</annotation></semantics></math>的更新规则。在第<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>j</mi><annotation encoding="application/x-tex">j</annotation></semantics></math>次VB迭代中<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi></mi><mrow><mo stretchy="false" form="prefix">[</mo><mn>10</mn><mo>,</mo><mn>13</mn><mo stretchy="false" form="postfix">]</mo></mrow></msup><annotation encoding="application/x-tex">^{[10,13]}</annotation></semantics></math>：</p>
+<p><strong>步骤1——量测噪声R估计：</strong></p>
+<p><span class="math display">$$\hat{\boldsymbol{R}}^{(j)} = {\rm diag}\!\left(\frac{\hat{b}_1^{(j-1)}}{\hat{a}_1^{(j-1)}},\ \ldots,\ \frac{\hat{b}_m^{(j-1)}}{\hat{a}_m^{(j-1)}}\right) \tag{21}$$</span></p>
+<p>其中对各分量施加下限约束<span class="math inline">$\hat{r}_i^{(j)} \geq r_{{\rm min},i}$</span>以确保数值稳定性。</p>
+<p><strong>步骤2——Kalman更新（使用当前R估计）：</strong></p>
+<p><span class="math display">$$\boldsymbol{S}^{(j)} = \boldsymbol{H}\boldsymbol{P}_{k|k-1}\boldsymbol{H}^{\rm T} + \hat{\boldsymbol{R}}^{(j)} \tag{22}$$</span></p>
+<p><span class="math display">$$\boldsymbol{K}^{(j)} = \boldsymbol{P}_{k|k-1}\boldsymbol{H}^{\rm T}[\boldsymbol{S}^{(j)}]^{-1} \tag{23}$$</span></p>
+<p><span class="math display">$$\hat{\boldsymbol{x}}_k^{(j)} = \hat{\boldsymbol{x}}_{k|k-1} + \boldsymbol{K}^{(j)}\boldsymbol{\nu}_k \tag{24}$$</span></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi mathvariant="bold-italic">𝑷</mi><mrow><mi>k</mi><mo stretchy="false" form="prefix">|</mo><mi>k</mi></mrow><mrow><mo stretchy="false" form="prefix">(</mo><mi>j</mi><mo stretchy="false" form="postfix">)</mo></mrow></msubsup><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi mathvariant="bold-italic">𝑰</mi><mo>−</mo><msup><mi mathvariant="bold-italic">𝑲</mi><mrow><mo stretchy="false" form="prefix">(</mo><mi>j</mi><mo stretchy="false" form="postfix">)</mo></mrow></msup><mi mathvariant="bold-italic">𝑯</mi><mo stretchy="false" form="postfix">)</mo><msub><mi mathvariant="bold-italic">𝑷</mi><mrow><mi>k</mi><mo stretchy="false" form="prefix">|</mo><mi>k</mi><mo>−</mo><mn>1</mn></mrow></msub></mrow><annotation encoding="application/x-tex">\boldsymbol{P}_{k|k}^{(j)} = (\boldsymbol{I} - \boldsymbol{K}^{(j)}\boldsymbol{H})\boldsymbol{P}_{k|k-1} \tag{25}</annotation></semantics></math></p>
+<p><strong>步骤3——Gamma参数更新：</strong></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mover><mi>a</mi><mo accent="true">̂</mo></mover><mi>i</mi><mrow><mo stretchy="false" form="prefix">(</mo><mi>j</mi><mo stretchy="false" form="postfix">)</mo></mrow></msubsup><mo>=</mo><msub><mover><mi>a</mi><mo accent="true">̃</mo></mover><mi>i</mi></msub><mo>+</mo><mfrac><mn>1</mn><mn>2</mn></mfrac></mrow><annotation encoding="application/x-tex">\hat{a}_i^{(j)} = \tilde{a}_i + \frac{1}{2} \tag{26}</annotation></semantics></math></p>
+<p><span class="math display">$$\hat{b}_i^{(j)} = \tilde{b}_i + \frac{1}{2}\left(e_{k,i}^{(j)2} + [\boldsymbol{H}\boldsymbol{P}_{k|k}^{(j)}\boldsymbol{H}^{\rm T}]_{ii}\right) \tag{27}$$</span></p>
+<p>其中<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>e</mi><mrow><mi>k</mi><mo>,</mo><mi>i</mi></mrow><mrow><mo stretchy="false" form="prefix">(</mo><mi>j</mi><mo stretchy="false" form="postfix">)</mo></mrow></msubsup><mo>=</mo><msub><mi>z</mi><mrow><mi>k</mi><mo>,</mo><mi>i</mi></mrow></msub><mo>−</mo><msub><mi mathvariant="bold-italic">𝒉</mi><mi>i</mi></msub><msubsup><mover><mi mathvariant="bold-italic">𝒙</mi><mo accent="true">̂</mo></mover><mi>k</mi><mrow><mo stretchy="false" form="prefix">(</mo><mi>j</mi><mo stretchy="false" form="postfix">)</mo></mrow></msubsup></mrow><annotation encoding="application/x-tex">e_{k,i}^{(j)} = z_{k,i} - \boldsymbol{h}_i\hat{\boldsymbol{x}}_k^{(j)}</annotation></semantics></math>为第<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>j</mi><annotation encoding="application/x-tex">j</annotation></semantics></math>次迭代后第<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math>个通道的量测残差（<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi mathvariant="bold-italic">𝒉</mi><mi>i</mi></msub><annotation encoding="application/x-tex">\boldsymbol{h}_i</annotation></semantics></math>为<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="bold-italic">𝑯</mi><annotation encoding="application/x-tex">\boldsymbol{H}</annotation></semantics></math>的第<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math>行）。式（27）中的<span class="math inline">$[\boldsymbol{H}\boldsymbol{P}_{k|k}^{(j)}\boldsymbol{H}^{\rm T}]_{ii}$</span>项体现了状态估计不确定性对噪声参数估计的传递效应。</p>
+<p>迭代步骤1-3交替执行直至收敛或达到最大迭代次数<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>N</mi><mi mathvariant="normal">max</mi></msub><annotation encoding="application/x-tex">N_{\max}</annotation></semantics></math>。收敛判据为<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi></mi><mrow><mo stretchy="false" form="prefix">[</mo><mn>13</mn><mo stretchy="false" form="postfix">]</mo></mrow></msup><annotation encoding="application/x-tex">^{[13]}</annotation></semantics></math>：</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><munder><mi mathvariant="normal">max</mi><mrow><mn>1</mn><mo>≤</mo><mi>i</mi><mo>≤</mo><mi>m</mi></mrow></munder><mfrac><mrow><mo stretchy="false" form="prefix">|</mo><msubsup><mover><mi>b</mi><mo accent="true">̂</mo></mover><mi>i</mi><mrow><mo stretchy="false" form="prefix">(</mo><mi>j</mi><mo stretchy="false" form="postfix">)</mo></mrow></msubsup><mo>−</mo><msubsup><mover><mi>b</mi><mo accent="true">̂</mo></mover><mi>i</mi><mrow><mo stretchy="false" form="prefix">(</mo><mi>j</mi><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow></msubsup><mo stretchy="false" form="prefix">|</mo></mrow><mrow><mo stretchy="false" form="prefix">|</mo><msubsup><mover><mi>b</mi><mo accent="true">̂</mo></mover><mi>i</mi><mrow><mo stretchy="false" form="prefix">(</mo><mi>j</mi><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow></msubsup><mo stretchy="false" form="prefix">|</mo></mrow></mfrac><mo>&lt;</mo><mi>ϵ</mi></mrow><annotation encoding="application/x-tex">\max_{1 \leq i \leq m} \frac{|\hat{b}_i^{(j)} - \hat{b}_i^{(j-1)}|}{|\hat{b}_i^{(j-1)}|} &lt; \epsilon \tag{28}</annotation></semantics></math></p>
+<p>其中<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ϵ</mi><mo>=</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>4</mn></mrow></msup></mrow><annotation encoding="application/x-tex">\epsilon = 10^{-4}</annotation></semantics></math>。为避免过早退出，设置最小迭代次数<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>N</mi><mi mathvariant="normal">min</mi></msub><mo>=</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">N_{\min} = 3</annotation></semantics></math>。</p>
+<h3 id="nis驱动的过程噪声自适应">3.3　NIS驱动的过程噪声自适应</h3>
+<p>当GPS信号中断或严重退化时，量测信息不足以约束状态估计，过程噪声<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="bold-italic">𝑸</mi><annotation encoding="application/x-tex">\boldsymbol{Q}</annotation></semantics></math>的设定对滤波器的发散速度起决定性作用。过小的<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="bold-italic">𝑸</mi><annotation encoding="application/x-tex">\boldsymbol{Q}</annotation></semantics></math>会导致滤波器过度信任系统模型，使得GPS恢复时的量测信息被低估；过大的<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="bold-italic">𝑸</mi><annotation encoding="application/x-tex">\boldsymbol{Q}</annotation></semantics></math>则使系统模型约束力不足，导致不必要的精度损失。为此，本文引入NIS驱动的自适应<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="bold-italic">𝑸</mi><annotation encoding="application/x-tex">\boldsymbol{Q}</annotation></semantics></math>机制。</p>
+<h4 id="nis的计算与统计解释">3.3.1　NIS的计算与统计解释</h4>
+<p>归一化新息序列（Normalized Innovation Squared, NIS）定义为新息向量的加权二次型<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi></mi><mrow><mo stretchy="false" form="prefix">[</mo><mn>8</mn><mo stretchy="false" form="postfix">]</mo></mrow></msup><annotation encoding="application/x-tex">^{[8]}</annotation></semantics></math>：</p>
+<p><span class="math display">$${\rm NIS}_k = \boldsymbol{\nu}_k^{\rm T}\boldsymbol{S}_k^{-1}\boldsymbol{\nu}_k \tag{29}$$</span></p>
+<p>在滤波器一致性（filter consistency）条件下，NIS服从<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msubsup><mi>χ</mi><mi>m</mi><mn>2</mn></msubsup><annotation encoding="application/x-tex">\chi^2_m</annotation></semantics></math>分布<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi></mi><mrow><mo stretchy="false" form="prefix">[</mo><mn>8</mn><mo stretchy="false" form="postfix">]</mo></mrow></msup><annotation encoding="application/x-tex">^{[8]}</annotation></semantics></math>，即<span class="math inline">$\mathbb{E}[{\rm NIS}_k] = m$</span>。当<span class="math inline">${\rm NIS}_k$</span>显著大于<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math>时，说明新息偏大（实际的”新信息”超出了滤波器的预期），可能原因包括<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="bold-italic">𝑹</mi><annotation encoding="application/x-tex">\boldsymbol{R}</annotation></semantics></math>估计偏低、<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="bold-italic">𝑸</mi><annotation encoding="application/x-tex">\boldsymbol{Q}</annotation></semantics></math>偏小或系统模型失配。</p>
+<p>为降低NIS的随机波动，采用滑动窗口平均：</p>
+<p><span class="math display">$$\overline{\rm NIS}_k = \frac{1}{W}\sum_{j=k-W+1}^{k} {\rm NIS}_j \tag{30}$$</span></p>
+<p>其中<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>W</mi><annotation encoding="application/x-tex">W</annotation></semantics></math>为窗口长度，本文取<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>W</mi><mo>=</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">W = 5</annotation></semantics></math>。当<span class="math inline">$\overline{\rm NIS}_k &gt; \chi^2_{m, \alpha}$</span>（<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo>=</mo><mn>0.999</mn></mrow><annotation encoding="application/x-tex">\alpha = 0.999</annotation></semantics></math>对应的<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>χ</mi><mn>2</mn></msup><annotation encoding="application/x-tex">\chi^2</annotation></semantics></math>阈值）时，判定存在模型失配，触发<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="bold-italic">𝑸</mi><annotation encoding="application/x-tex">\boldsymbol{Q}</annotation></semantics></math>自适应调整。</p>
+<h4 id="通道级q自适应">3.3.2　通道级Q自适应</h4>
+<p>为避免对全部15维状态的<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="bold-italic">𝑸</mi><annotation encoding="application/x-tex">\boldsymbol{Q}</annotation></semantics></math>进行盲目放大，本文采用通道级自适应策略，仅对位置误差通道（第7-9维，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>δ</mi><mi>L</mi><mo>,</mo><mi>δ</mi><mi>λ</mi><mo>,</mo><mi>δ</mi><mi>h</mi></mrow><annotation encoding="application/x-tex">\delta L, \delta\lambda, \delta h</annotation></semantics></math>）的<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="bold-italic">𝑸</mi><annotation encoding="application/x-tex">\boldsymbol{Q}</annotation></semantics></math>进行缩放。这是因为：（a）位置通道直接受GPS量测约束，是Q-R匹配的主要矛盾通道；（b）姿态通道（第1-3维）的<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="bold-italic">𝑸</mi><annotation encoding="application/x-tex">\boldsymbol{Q}</annotation></semantics></math>由陀螺漂移模型决定，不应被GPS异常所影响；（c）惯性器件零偏通道（第10-15维）建模为随机常值或缓慢马尔可夫过程，其<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="bold-italic">𝑸</mi><annotation encoding="application/x-tex">\boldsymbol{Q}</annotation></semantics></math>应保持恒定。</p>
+<p>缩放因子<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>α</mi><mi>k</mi></msub><annotation encoding="application/x-tex">\alpha_k</annotation></semantics></math>的计算采用一阶指数平滑：</p>
+<p><span class="math display">$$\alpha_k^{\rm target} = \min\!\left(\max\!\left(\frac{\overline{\rm NIS}_k}{m},\ 1\right),\ \alpha_{\max}\right) \tag{31}$$</span></p>
+<p><span class="math display">$$\alpha_k = \begin{cases} (1-\beta_{\rm up})\alpha_{k-1} + \beta_{\rm up}\alpha_k^{\rm target}, &amp; \text{若 } \overline{\rm NIS}_k &gt; \chi^2_{m,\alpha} \\ (1-\beta_{\rm dn})\alpha_{k-1} + \beta_{\rm dn} \cdot 1.0, &amp; \text{否则} \end{cases} \tag{32}$$</span></p>
+<p>其中<span class="math inline">$\beta_{\rm up} = 0.35$</span>和<span class="math inline">$\beta_{\rm dn} = 0.65$</span>为非对称学习率（恢复比上升快），<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>α</mi><mi mathvariant="normal">max</mi></msub><mo>=</mo><mn>15</mn></mrow><annotation encoding="application/x-tex">\alpha_{\max} = 15</annotation></semantics></math>为缩放上限。缩放后的位置通道<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="bold-italic">𝑸</mi><annotation encoding="application/x-tex">\boldsymbol{Q}</annotation></semantics></math>为：</p>
+<p><span class="math display">$$Q_{k,ii}^{\rm adapted} = \alpha_k \cdot Q_{k,ii}^{\rm base}, \quad i \in \{7, 8, 9\} \tag{33}$$</span></p>
+<p>预测协方差<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi mathvariant="bold-italic">𝑷</mi><mrow><mi>k</mi><mo stretchy="false" form="prefix">|</mo><mi>k</mi><mo>−</mo><mn>1</mn></mrow></msub><annotation encoding="application/x-tex">\boldsymbol{P}_{k|k-1}</annotation></semantics></math>需要根据<span class="math inline">$\Delta\boldsymbol{Q} = \boldsymbol{Q}_k^{\rm adapted} - \boldsymbol{Q}_k^{\rm old}$</span>进行增量修正：</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi mathvariant="bold-italic">𝑷</mi><mrow><mi>k</mi><mo stretchy="false" form="prefix">|</mo><mi>k</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>←</mo><msub><mi mathvariant="bold-italic">𝑷</mi><mrow><mi>k</mi><mo stretchy="false" form="prefix">|</mo><mi>k</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>+</mo><mi mathvariant="normal">Δ</mi><mi mathvariant="bold-italic">𝑸</mi></mrow><annotation encoding="application/x-tex">\boldsymbol{P}_{k|k-1} \leftarrow \boldsymbol{P}_{k|k-1} + \Delta\boldsymbol{Q} \tag{34}</annotation></semantics></math></p>
+<h3 id="dcs鲁棒核">3.4　DCS鲁棒核</h3>
+<h4 id="dcs权重函数">3.4.1　DCS权重函数</h4>
+<p>动态协方差缩放（DCS）的核心是一个作用于归一化残差的权重函数<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi></mi><mrow><mo stretchy="false" form="prefix">[</mo><mn>18</mn><mo stretchy="false" form="postfix">]</mo></mrow></msup><annotation encoding="application/x-tex">^{[18]}</annotation></semantics></math>。对每个量测通道<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math>（<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi><mo>=</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo>,</mo><mi>…</mi><mo>,</mo><mi>m</mi></mrow><annotation encoding="application/x-tex">i = 1, 2, \ldots, m</annotation></semantics></math>），定义归一化残差的平方：</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>ξ</mi><mrow><mi>k</mi><mo>,</mo><mi>i</mi></mrow><mn>2</mn></msubsup><mo>=</mo><mfrac><msubsup><mi>ν</mi><mrow><mi>k</mi><mo>,</mo><mi>i</mi></mrow><mn>2</mn></msubsup><msub><mi>S</mi><mrow><mi>k</mi><mo>,</mo><mi>i</mi><mi>i</mi></mrow></msub></mfrac></mrow><annotation encoding="application/x-tex">\xi_{k,i}^2 = \frac{\nu_{k,i}^2}{S_{k,ii}} \tag{35}</annotation></semantics></math></p>
+<p>其中<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>ν</mi><mrow><mi>k</mi><mo>,</mo><mi>i</mi></mrow></msub><annotation encoding="application/x-tex">\nu_{k,i}</annotation></semantics></math>为第<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math>个通道的新息，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>S</mi><mrow><mi>k</mi><mo>,</mo><mi>i</mi><mi>i</mi></mrow></msub><annotation encoding="application/x-tex">S_{k,ii}</annotation></semantics></math>为新息协方差矩阵的第<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math>个对角元素。在滤波器一致性条件下，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msubsup><mi>ξ</mi><mrow><mi>k</mi><mo>,</mo><mi>i</mi></mrow><mn>2</mn></msubsup><annotation encoding="application/x-tex">\xi_{k,i}^2</annotation></semantics></math>服从<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msubsup><mi>χ</mi><mn>1</mn><mn>2</mn></msubsup><annotation encoding="application/x-tex">\chi^2_1</annotation></semantics></math>分布。</p>
+<p>DCS权重函数定义为<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi></mi><mrow><mo stretchy="false" form="prefix">[</mo><mn>18</mn><mo stretchy="false" form="postfix">]</mo></mrow></msup><annotation encoding="application/x-tex">^{[18]}</annotation></semantics></math>：</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ψ</mi><mi>D</mi></msub><mo stretchy="false" form="prefix">(</mo><msubsup><mi>ξ</mi><mi>i</mi><mn>2</mn></msubsup><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mrow><mo stretchy="true" form="prefix">{</mo><mtable><mtr><mtd columnalign="left" style="text-align: left"><mn>1</mn><mo>,</mo></mtd><mtd columnalign="left" style="text-align: left"><mrow><mtext mathvariant="normal">若 </mtext><mspace width="0.333em"></mspace></mrow><msubsup><mi>ξ</mi><mi>i</mi><mn>2</mn></msubsup><mo>&lt;</mo><mi>θ</mi></mtd></mtr><mtr><mtd columnalign="left" style="text-align: left"><mfrac><mrow><mn>4</mn><msup><mi>θ</mi><mn>2</mn></msup></mrow><mrow><mo stretchy="false" form="prefix">(</mo><mi>θ</mi><mo>+</mo><msubsup><mi>ξ</mi><mi>i</mi><mn>2</mn></msubsup><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup></mrow></mfrac><mo>,</mo></mtd><mtd columnalign="left" style="text-align: left"><mrow><mtext mathvariant="normal">若 </mtext><mspace width="0.333em"></mspace></mrow><msubsup><mi>ξ</mi><mi>i</mi><mn>2</mn></msubsup><mo>≥</mo><mi>θ</mi></mtd></mtr></mtable></mrow></mrow><annotation encoding="application/x-tex">\psi_D(\xi_i^2) = \begin{cases} 1, &amp; \text{若 } \xi_i^2 &lt; \theta \\ \displaystyle\frac{4\theta^2}{(\theta + \xi_i^2)^2}, &amp; \text{若 } \xi_i^2 \geq \theta \end{cases} \tag{36}</annotation></semantics></math></p>
+<p>其中<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>θ</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\theta &gt; 0</annotation></semantics></math>为阈值参数。</p>
+<h4 id="dcs权重函数的性质">3.4.2　DCS权重函数的性质</h4>
+<p>DCS权重函数（36）具有以下重要性质：</p>
+<p><strong>性质1（<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>L</mi><mn>2</mn></msub><annotation encoding="application/x-tex">L_2</annotation></semantics></math>最优性保持）</strong>：当<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>ξ</mi><mi>i</mi><mn>2</mn></msubsup><mo>&lt;</mo><mi>θ</mi></mrow><annotation encoding="application/x-tex">\xi_i^2 &lt; \theta</annotation></semantics></math>时，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ψ</mi><mi>D</mi></msub><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\psi_D = 1</annotation></semantics></math>，Kalman增益不受任何修改。在量测噪声服从高斯分布的标称环境下，绝大部分归一化残差满足<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>ξ</mi><mi>i</mi><mn>2</mn></msubsup><mo>&lt;</mo><mi>θ</mi></mrow><annotation encoding="application/x-tex">\xi_i^2 &lt; \theta</annotation></semantics></math>，因此DCS几乎不会对滤波器产生影响，保持了标准Kalman滤波的<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>L</mi><mn>2</mn></msub><annotation encoding="application/x-tex">L_2</annotation></semantics></math>统计最优性。</p>
+<p><strong>性质2（渐进抑制）</strong>：当<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>ξ</mi><mi>i</mi><mn>2</mn></msubsup><mo>≥</mo><mi>θ</mi></mrow><annotation encoding="application/x-tex">\xi_i^2 \geq \theta</annotation></semantics></math>时，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ψ</mi><mi>D</mi></msub><mo stretchy="false" form="prefix">(</mo><msubsup><mi>ξ</mi><mi>i</mi><mn>2</mn></msubsup><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>4</mn><msup><mi>θ</mi><mn>2</mn></msup><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mi>θ</mi><mo>+</mo><msubsup><mi>ξ</mi><mi>i</mi><mn>2</mn></msubsup><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">\psi_D(\xi_i^2) = 4\theta^2/(\theta + \xi_i^2)^2</annotation></semantics></math>。随着<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msubsup><mi>ξ</mi><mi>i</mi><mn>2</mn></msubsup><annotation encoding="application/x-tex">\xi_i^2</annotation></semantics></math>增大，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>ψ</mi><mi>D</mi></msub><annotation encoding="application/x-tex">\psi_D</annotation></semantics></math>以<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false" form="prefix">(</mo><msubsup><mi>ξ</mi><mi>i</mi><mrow><mi>−</mi><mn>4</mn></mrow></msubsup><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">O(\xi_i^{-4})</annotation></semantics></math>的速率衰减至0，对偏差越大的量测施加越强的降权。这种平滑的衰减特性优于简单的阈值截断（如3<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>σ</mi><annotation encoding="application/x-tex">\sigma</annotation></semantics></math>剔除法），避免了”全有或全无”的硬判决带来的信息损失。</p>
+<p><strong>性质3（连续性）</strong>：在<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>ξ</mi><mi>i</mi><mn>2</mn></msubsup><mo>=</mo><mi>θ</mi></mrow><annotation encoding="application/x-tex">\xi_i^2 = \theta</annotation></semantics></math>处，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ψ</mi><mi>D</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>θ</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>4</mn><msup><mi>θ</mi><mn>2</mn></msup><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mi>θ</mi><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\psi_D(\theta) = 4\theta^2/(2\theta)^2 = 1</annotation></semantics></math>，权重函数在阈值处连续。因此不存在权重的跳变，滤波器的行为是平滑的。</p>
+<p><strong>性质4（单参数可调）</strong>：<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>θ</mi><annotation encoding="application/x-tex">\theta</annotation></semantics></math>是DCS的唯一调参，由期望的相对效率（Relative Efficiency, RE）确定<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi></mi><mrow><mo stretchy="false" form="prefix">[</mo><mn>18</mn><mo stretchy="false" form="postfix">]</mo></mrow></msup><annotation encoding="application/x-tex">^{[18]}</annotation></semantics></math>：</p>
+<p><span class="math display">$${\rm RE}(\theta) = \frac{[\mathbb{E}_{\chi^2_1}[\psi_D(\xi^2) \cdot \xi^2]]^2}{\mathbb{E}_{\chi^2_1}[\psi_D^2(\xi^2) \cdot \xi^4]} \tag{37}$$</span></p>
+<p>本文取95%的RE，对应最优阈值<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>θ</mi><mo>=</mo><mn>2.35</mn></mrow><annotation encoding="application/x-tex">\theta = 2.35</annotation></semantics></math>。即在高斯条件下，DCS引起的统计效率损失仅为5%。</p>
+<h4 id="dcs的实现方式">3.4.3　DCS的实现方式</h4>
+<p>DCS权重通过膨胀等效量测噪声协方差来实现对状态估计的保护：</p>
+<p><span class="math display">$$R_{{\rm dcs},ii} = \frac{\hat{r}_{k,i}}{\psi_{D,i}} \tag{38}$$</span></p>
+<p>当<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ψ</mi><mrow><mi>D</mi><mo>,</mo><mi>i</mi></mrow></msub><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\psi_{D,i} = 1</annotation></semantics></math>（正常量测）时，<span class="math inline">$R_{{\rm dcs},ii} = \hat{r}_{k,i}$</span>，与未使用DCS的VB更新完全一致。当<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ψ</mi><mrow><mi>D</mi><mo>,</mo><mi>i</mi></mrow></msub><mo>→</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\psi_{D,i} \to 0</annotation></semantics></math>（严重野值）时，<span class="math inline">$R_{{\rm dcs},ii} \to \infty$</span>，使得该通道的Kalman增益<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>K</mi><mi>i</mi></msub><mo>→</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">K_i \to 0</annotation></semantics></math>，该量测被有效忽略。为防止数值除零，设置<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ψ</mi><annotation encoding="application/x-tex">\psi</annotation></semantics></math>的下限<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ψ</mi><mi mathvariant="normal">min</mi></msub><mo>=</mo><mn>0.01</mn></mrow><annotation encoding="application/x-tex">\psi_{\min} = 0.01</annotation></semantics></math>，对应最大100倍的R膨胀。</p>
+<p>DCS修改后的Kalman增益为：</p>
+<p><span class="math display">$$\boldsymbol{K}_{\rm dcs} = \boldsymbol{P}_{k|k-1}\boldsymbol{H}^{\rm T}(\boldsymbol{H}\boldsymbol{P}_{k|k-1}\boldsymbol{H}^{\rm T} + \boldsymbol{R}_{\rm dcs})^{-1} \tag{39}$$</span></p>
+<h3 id="两层鲁棒机制的融合解耦更新策略">3.5　两层鲁棒机制的融合——解耦更新策略</h3>
+<p>将VB自适应R估计与DCS鲁棒核融合时，关键问题是：VB的Gamma参数更新应使用DCS修改前还是修改后的残差？</p>
+<p><strong>如果使用DCS修改后的残差</strong>：DCS已将异常量测的影响消除，VB看到的残差偏小，会错误地估计出偏低的R。当异常量测持续出现时，VB无法正确学习到真实的噪声水平，导致R估计长期偏低，一旦DCS判断失误（如噪声确实增大但尚未触发DCS阈值），状态估计将受到严重影响。</p>
+<p><strong>如果使用未经DCS修改的自然残差</strong>（本文方案）：VB能够”看到”包含异常量测影响的真实残差，正确更新其对噪声水平的后验信念。DCS仅在Kalman增益计算环节保护状态估计，不干预VB的参数学习过程。这样，VB可以正确学习到异常时段R确实增大了，并在异常结束后（通过恢复模式的快速遗忘）将R拉回标称水平。</p>
+<p>基于上述分析，本文提出解耦更新策略。在每次VB迭代内部：</p>
+<p><strong>步骤1（VB → R估计）</strong>：由当前Gamma参数计算R估计<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mover><mi mathvariant="bold-italic">𝑹</mi><mo accent="true">̂</mo></mover><mrow><mo stretchy="false" form="prefix">(</mo><mi>j</mi><mo stretchy="false" form="postfix">)</mo></mrow></msup><annotation encoding="application/x-tex">\hat{\boldsymbol{R}}^{(j)}</annotation></semantics></math>，按式（21）。</p>
+<p><strong>步骤2（计算新息及其协方差）</strong>：<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi mathvariant="bold-italic">𝝂</mi><mi>k</mi></msub><mo>=</mo><msub><mi mathvariant="bold-italic">𝒛</mi><mi>k</mi></msub><mo>−</mo><mi mathvariant="bold-italic">𝑯</mi><msub><mover><mi mathvariant="bold-italic">𝒙</mi><mo accent="true">̂</mo></mover><mrow><mi>k</mi><mo stretchy="false" form="prefix">|</mo><mi>k</mi><mo>−</mo><mn>1</mn></mrow></msub></mrow><annotation encoding="application/x-tex">\boldsymbol{\nu}_k = \boldsymbol{z}_k - \boldsymbol{H}\hat{\boldsymbol{x}}_{k|k-1}</annotation></semantics></math>，<span class="math inline">$\boldsymbol{S}^{(j)} = \boldsymbol{H}\boldsymbol{P}_{k|k-1}\boldsymbol{H}^{\rm T} + \hat{\boldsymbol{R}}^{(j)}$</span>。</p>
+<p><strong>步骤3（DCS → 加权）</strong>：按式（35）-（36）计算归一化残差和DCS权重<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msubsup><mi>ψ</mi><mi>i</mi><mrow><mo stretchy="false" form="prefix">(</mo><mi>j</mi><mo stretchy="false" form="postfix">)</mo></mrow></msubsup><annotation encoding="application/x-tex">\psi_i^{(j)}</annotation></semantics></math>，构造等效噪声协方差<span class="math inline">$\boldsymbol{R}_{\rm dcs}^{(j)} = {\rm diag}(\hat{r}_i^{(j)}/\psi_i^{(j)})$</span>。</p>
+<p><strong>步骤4（DCS-Kalman更新 → 状态估计）</strong>：使用<span class="math inline">$\boldsymbol{R}_{\rm dcs}^{(j)}$</span>计算Kalman增益并更新状态估计——<strong>此步受DCS保护</strong>。</p>
+<p><strong>步骤5（自然残差 → Gamma参数更新）</strong>：计算更新后的自然残差<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>e</mi><mrow><mi>k</mi><mo>,</mo><mi>i</mi></mrow><mrow><mo stretchy="false" form="prefix">(</mo><mi>j</mi><mo stretchy="false" form="postfix">)</mo></mrow></msubsup><mo>=</mo><msub><mi>z</mi><mrow><mi>k</mi><mo>,</mo><mi>i</mi></mrow></msub><mo>−</mo><msub><mi mathvariant="bold-italic">𝒉</mi><mi>i</mi></msub><msubsup><mover><mi mathvariant="bold-italic">𝒙</mi><mo accent="true">̂</mo></mover><mi>k</mi><mrow><mo stretchy="false" form="prefix">(</mo><mi>j</mi><mo stretchy="false" form="postfix">)</mo></mrow></msubsup></mrow><annotation encoding="application/x-tex">e_{k,i}^{(j)} = z_{k,i} - \boldsymbol{h}_i\hat{\boldsymbol{x}}_k^{(j)}</annotation></semantics></math>，按式（26）-（27）更新Gamma参数——<strong>此步不受DCS影响</strong>，VB使用的是基于DCS保护后的状态估计所计算的真实残差。</p>
+<p>这种解耦设计的物理意义可以类比为：DCS充当状态估计的”保镖”，在野值出现时阻止其污染当前状态；而VB则是噪声环境的”观察员”，通过自然残差持续监测和学习真实的噪声水平。两者各司其职，互不干扰。</p>
+<h3 id="vbakf-ng-dcs完整算法">3.6　VBAKF-NG-DCS完整算法</h3>
+<p>综合第3.2~3.5节的推导，给出VBAKF-NG-DCS算法的完整单步更新流程。</p>
+<hr />
+<p><strong>算法1　VBAKF-NG-DCS单步更新</strong></p>
+<hr />
+<p><strong>输入：</strong> 先验状态<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mover><mi mathvariant="bold-italic">𝒙</mi><mo accent="true">̂</mo></mover><mrow><mi>k</mi><mo stretchy="false" form="prefix">|</mo><mi>k</mi><mo>−</mo><mn>1</mn></mrow></msub><annotation encoding="application/x-tex">\hat{\boldsymbol{x}}_{k|k-1}</annotation></semantics></math>，先验协方差<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi mathvariant="bold-italic">𝑷</mi><mrow><mi>k</mi><mo stretchy="false" form="prefix">|</mo><mi>k</mi><mo>−</mo><mn>1</mn></mrow></msub><annotation encoding="application/x-tex">\boldsymbol{P}_{k|k-1}</annotation></semantics></math>，量测向量<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi mathvariant="bold-italic">𝒛</mi><mi>k</mi></msub><annotation encoding="application/x-tex">\boldsymbol{z}_k</annotation></semantics></math>，Gamma参数<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><msub><mover><mi>a</mi><mo accent="true">̂</mo></mover><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>,</mo><msub><mover><mi>b</mi><mo accent="true">̂</mo></mover><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(\hat{a}_{k-1}, \hat{b}_{k-1})</annotation></semantics></math>，基准过程噪声<span class="math inline">$\boldsymbol{Q}^{\rm base}$</span>，DCS阈值<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>θ</mi><annotation encoding="application/x-tex">\theta</annotation></semantics></math></p>
+<hr />
+<p><strong>Phase 1：NIS自适应Q调整</strong></p>
+<ol type="1">
+<li><p>计算预测NIS：<span class="math inline">$R_{\rm pre} = {\rm diag}(\hat{b}_{k-1} ./ \hat{a}_{k-1})$</span>，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi mathvariant="bold-italic">𝝂</mi><mn>0</mn></msub><mo>=</mo><msub><mi mathvariant="bold-italic">𝒛</mi><mi>k</mi></msub><mo>−</mo><mi mathvariant="bold-italic">𝑯</mi><msub><mover><mi mathvariant="bold-italic">𝒙</mi><mo accent="true">̂</mo></mover><mrow><mi>k</mi><mo stretchy="false" form="prefix">|</mo><mi>k</mi><mo>−</mo><mn>1</mn></mrow></msub></mrow><annotation encoding="application/x-tex">\boldsymbol{\nu}_0 = \boldsymbol{z}_k - \boldsymbol{H}\hat{\boldsymbol{x}}_{k|k-1}</annotation></semantics></math>，<span class="math inline">$\boldsymbol{S}_{\rm pre} = \boldsymbol{H}\boldsymbol{P}_{k|k-1}\boldsymbol{H}^{\rm T} + R_{\rm pre}$</span>，<span class="math inline">${\rm NIS} = \boldsymbol{\nu}_0^{\rm T}\boldsymbol{S}_{\rm pre}^{-1}\boldsymbol{\nu}_0$</span></p></li>
+<li><p>更新NIS滑动窗口：<span class="math inline">$\overline{\rm NIS}_k = {\rm mean}([{\rm NIS}_{k-W+1}, \ldots, {\rm NIS}_k])$</span></p></li>
+<li><p>若<span class="math inline">$\overline{\rm NIS}_k &gt; \chi^2_{m,\alpha}$</span>，按式（31）-（33）计算<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>α</mi><mi>k</mi></msub><annotation encoding="application/x-tex">\alpha_k</annotation></semantics></math>，缩放位置通道Q</p></li>
+<li><p>按式（34）增量修正<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi mathvariant="bold-italic">𝑷</mi><mrow><mi>k</mi><mo stretchy="false" form="prefix">|</mo><mi>k</mi><mo>−</mo><mn>1</mn></mrow></msub><annotation encoding="application/x-tex">\boldsymbol{P}_{k|k-1}</annotation></semantics></math></p></li>
+</ol>
+<hr />
+<p><strong>Phase 2：VB-DCS联合迭代</strong></p>
+<ol start="5" type="1">
+<li><p>根据NIS选择遗忘模式，按式（18）或（19）计算<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mover><mi>a</mi><mo accent="true">̃</mo></mover><mo>,</mo><mover><mi>b</mi><mo accent="true">̃</mo></mover><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(\tilde{a}, \tilde{b})</annotation></semantics></math></p></li>
+<li><p>初始化<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>a</mi><mo accent="true">̂</mo></mover><mo>=</mo><mover><mi>a</mi><mo accent="true">̃</mo></mover></mrow><annotation encoding="application/x-tex">\hat{a} = \tilde{a}</annotation></semantics></math>，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>b</mi><mo accent="true">̂</mo></mover><mo>=</mo><mover><mi>b</mi><mo accent="true">̃</mo></mover></mrow><annotation encoding="application/x-tex">\hat{b} = \tilde{b}</annotation></semantics></math></p></li>
+<li><p><strong>for</strong> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>j</mi><mo>=</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>N</mi><mi mathvariant="normal">max</mi></msub></mrow><annotation encoding="application/x-tex">j = 1, 2, \ldots, N_{\max}</annotation></semantics></math> <strong>do</strong></p></li>
+<li><p>　　R估计：<span class="math inline">$\hat{\boldsymbol{R}}^{(j)} = {\rm diag}(\max(\hat{b}^{(j-1)} ./ \hat{a}^{(j-1)},\ \boldsymbol{r}_{\min}))$</span></p></li>
+<li><p>　　新息：<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi mathvariant="bold-italic">𝝂</mi><mi>k</mi></msub><mo>=</mo><msub><mi mathvariant="bold-italic">𝒛</mi><mi>k</mi></msub><mo>−</mo><mi mathvariant="bold-italic">𝑯</mi><msub><mover><mi mathvariant="bold-italic">𝒙</mi><mo accent="true">̂</mo></mover><mrow><mi>k</mi><mo stretchy="false" form="prefix">|</mo><mi>k</mi><mo>−</mo><mn>1</mn></mrow></msub></mrow><annotation encoding="application/x-tex">\boldsymbol{\nu}_k = \boldsymbol{z}_k - \boldsymbol{H}\hat{\boldsymbol{x}}_{k|k-1}</annotation></semantics></math></p></li>
+<li><p>　新息协方差：<span class="math inline">$\boldsymbol{S}^{(j)} = \boldsymbol{H}\boldsymbol{P}_{k|k-1}\boldsymbol{H}^{\rm T} + \hat{\boldsymbol{R}}^{(j)}$</span></p></li>
+<li><p>　归一化残差：<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>ξ</mi><mi>i</mi><mn>2</mn></msubsup><mo>=</mo><msubsup><mi>ν</mi><mrow><mi>k</mi><mo>,</mo><mi>i</mi></mrow><mn>2</mn></msubsup><mi>/</mi><msubsup><mi>S</mi><mrow><mi>i</mi><mi>i</mi></mrow><mrow><mo stretchy="false" form="prefix">(</mo><mi>j</mi><mo stretchy="false" form="postfix">)</mo></mrow></msubsup></mrow><annotation encoding="application/x-tex">\xi_i^2 = \nu_{k,i}^2 / S_{ii}^{(j)}</annotation></semantics></math>，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi><mo>=</mo><mn>1</mn><mo>,</mo><mi>…</mi><mo>,</mo><mi>m</mi></mrow><annotation encoding="application/x-tex">i = 1, \ldots, m</annotation></semantics></math></p></li>
+<li><p>　DCS权重：<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ψ</mi><mi>i</mi></msub><mo>=</mo><mrow><mo stretchy="true" form="prefix">{</mo><mtable><mtr><mtd columnalign="left" style="text-align: left"><mn>1</mn><mo>,</mo></mtd><mtd columnalign="left" style="text-align: left"><msubsup><mi>ξ</mi><mi>i</mi><mn>2</mn></msubsup><mo>&lt;</mo><mi>θ</mi></mtd></mtr><mtr><mtd columnalign="left" style="text-align: left"><mn>4</mn><msup><mi>θ</mi><mn>2</mn></msup><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mi>θ</mi><mo>+</mo><msubsup><mi>ξ</mi><mi>i</mi><mn>2</mn></msubsup><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup><mo>,</mo></mtd><mtd columnalign="left" style="text-align: left"><msubsup><mi>ξ</mi><mi>i</mi><mn>2</mn></msubsup><mo>≥</mo><mi>θ</mi></mtd></mtr></mtable></mrow></mrow><annotation encoding="application/x-tex">\psi_i = \begin{cases} 1, &amp; \xi_i^2 &lt; \theta \\ 4\theta^2/(\theta+\xi_i^2)^2, &amp; \xi_i^2 \geq \theta \end{cases}</annotation></semantics></math>，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ψ</mi><mi>i</mi></msub><mo>=</mo><mrow><mi mathvariant="normal">max</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>ψ</mi><mi>i</mi></msub><mo>,</mo><mspace width="0.222em"></mspace><msub><mi>ψ</mi><mi mathvariant="normal">min</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\psi_i = \max(\psi_i,\ \psi_{\min})</annotation></semantics></math></p></li>
+<li><p>　等效R：<span class="math inline">$\boldsymbol{R}_{\rm dcs}^{(j)} = {\rm diag}(\hat{r}_i^{(j)} / \psi_i)$</span></p></li>
+<li><p>　DCS-Kalman增益：<span class="math inline">$\boldsymbol{K}^{(j)} = \boldsymbol{P}_{k|k-1}\boldsymbol{H}^{\rm T}(\boldsymbol{H}\boldsymbol{P}_{k|k-1}\boldsymbol{H}^{\rm T} + \boldsymbol{R}_{\rm dcs}^{(j)})^{-1}$</span></p></li>
+<li><p>　状态更新：<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mover><mi mathvariant="bold-italic">𝒙</mi><mo accent="true">̂</mo></mover><mi>k</mi><mrow><mo stretchy="false" form="prefix">(</mo><mi>j</mi><mo stretchy="false" form="postfix">)</mo></mrow></msubsup><mo>=</mo><msub><mover><mi mathvariant="bold-italic">𝒙</mi><mo accent="true">̂</mo></mover><mrow><mi>k</mi><mo stretchy="false" form="prefix">|</mo><mi>k</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>+</mo><msup><mi mathvariant="bold-italic">𝑲</mi><mrow><mo stretchy="false" form="prefix">(</mo><mi>j</mi><mo stretchy="false" form="postfix">)</mo></mrow></msup><msub><mi mathvariant="bold-italic">𝝂</mi><mi>k</mi></msub></mrow><annotation encoding="application/x-tex">\hat{\boldsymbol{x}}_k^{(j)} = \hat{\boldsymbol{x}}_{k|k-1} + \boldsymbol{K}^{(j)}\boldsymbol{\nu}_k</annotation></semantics></math></p></li>
+<li><p>　协方差更新：<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi mathvariant="bold-italic">𝑷</mi><mrow><mi>k</mi><mo stretchy="false" form="prefix">|</mo><mi>k</mi></mrow><mrow><mo stretchy="false" form="prefix">(</mo><mi>j</mi><mo stretchy="false" form="postfix">)</mo></mrow></msubsup><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi mathvariant="bold-italic">𝑰</mi><mo>−</mo><msup><mi mathvariant="bold-italic">𝑲</mi><mrow><mo stretchy="false" form="prefix">(</mo><mi>j</mi><mo stretchy="false" form="postfix">)</mo></mrow></msup><mi mathvariant="bold-italic">𝑯</mi><mo stretchy="false" form="postfix">)</mo><msub><mi mathvariant="bold-italic">𝑷</mi><mrow><mi>k</mi><mo stretchy="false" form="prefix">|</mo><mi>k</mi><mo>−</mo><mn>1</mn></mrow></msub></mrow><annotation encoding="application/x-tex">\boldsymbol{P}_{k|k}^{(j)} = (\boldsymbol{I} - \boldsymbol{K}^{(j)}\boldsymbol{H})\boldsymbol{P}_{k|k-1}</annotation></semantics></math>，对称化</p></li>
+<li><p>　自然残差：<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi mathvariant="bold-italic">𝒆</mi><mrow><mo stretchy="false" form="prefix">(</mo><mi>j</mi><mo stretchy="false" form="postfix">)</mo></mrow></msup><mo>=</mo><msub><mi mathvariant="bold-italic">𝒛</mi><mi>k</mi></msub><mo>−</mo><mi mathvariant="bold-italic">𝑯</mi><msubsup><mover><mi mathvariant="bold-italic">𝒙</mi><mo accent="true">̂</mo></mover><mi>k</mi><mrow><mo stretchy="false" form="prefix">(</mo><mi>j</mi><mo stretchy="false" form="postfix">)</mo></mrow></msubsup></mrow><annotation encoding="application/x-tex">\boldsymbol{e}^{(j)} = \boldsymbol{z}_k - \boldsymbol{H}\hat{\boldsymbol{x}}_k^{(j)}</annotation></semantics></math></p></li>
+<li><p>　Gamma参数更新：<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mover><mi>a</mi><mo accent="true">̂</mo></mover><mi>i</mi><mrow><mo stretchy="false" form="prefix">(</mo><mi>j</mi><mo stretchy="false" form="postfix">)</mo></mrow></msubsup><mo>=</mo><msub><mover><mi>a</mi><mo accent="true">̃</mo></mover><mi>i</mi></msub><mo>+</mo><mn>1</mn><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">\hat{a}_i^{(j)} = \tilde{a}_i + 1/2</annotation></semantics></math>，<span class="math inline">$\hat{b}_i^{(j)} = \tilde{b}_i + \frac{1}{2}(e_i^{(j)2} + [\boldsymbol{H}\boldsymbol{P}_{k|k}^{(j)}\boldsymbol{H}^{\rm T}]_{ii})$</span></p></li>
+<li><p>　若<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>j</mi><mo>≥</mo><msub><mi>N</mi><mi mathvariant="normal">min</mi></msub></mrow><annotation encoding="application/x-tex">j \geq N_{\min}</annotation></semantics></math>且<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mrow><mi mathvariant="normal">max</mi><mo>&#8289;</mo></mrow><mi>i</mi></msub><mo stretchy="false" form="prefix">|</mo><msubsup><mi>b</mi><mi>i</mi><mrow><mo stretchy="false" form="prefix">(</mo><mi>j</mi><mo stretchy="false" form="postfix">)</mo></mrow></msubsup><mo>−</mo><msubsup><mi>b</mi><mi>i</mi><mrow><mo stretchy="false" form="prefix">(</mo><mi>j</mi><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow></msubsup><mo stretchy="false" form="prefix">|</mo><mi>/</mi><mo stretchy="false" form="prefix">|</mo><msubsup><mi>b</mi><mi>i</mi><mrow><mo stretchy="false" form="prefix">(</mo><mi>j</mi><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow></msubsup><mo stretchy="false" form="prefix">|</mo><mo>&lt;</mo><mi>ϵ</mi></mrow><annotation encoding="application/x-tex">\max_i |b_i^{(j)} - b_i^{(j-1)}| / |b_i^{(j-1)}| &lt; \epsilon</annotation></semantics></math>，退出循环</p></li>
+<li><p><strong>end for</strong></p></li>
+</ol>
+<hr />
+<p><strong>输出：</strong> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mover><mi mathvariant="bold-italic">𝒙</mi><mo accent="true">̂</mo></mover><mrow><mi>k</mi><mo stretchy="false" form="prefix">|</mo><mi>k</mi></mrow></msub><annotation encoding="application/x-tex">\hat{\boldsymbol{x}}_{k|k}</annotation></semantics></math>，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi mathvariant="bold-italic">𝑷</mi><mrow><mi>k</mi><mo stretchy="false" form="prefix">|</mo><mi>k</mi></mrow></msub><annotation encoding="application/x-tex">\boldsymbol{P}_{k|k}</annotation></semantics></math>，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><msub><mover><mi>a</mi><mo accent="true">̂</mo></mover><mi>k</mi></msub><mo>,</mo><msub><mover><mi>b</mi><mo accent="true">̂</mo></mover><mi>k</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(\hat{a}_k, \hat{b}_k)</annotation></semantics></math>，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mover><mi mathvariant="bold-italic">𝑹</mi><mo accent="true">̂</mo></mover><mi>k</mi></msub><annotation encoding="application/x-tex">\hat{\boldsymbol{R}}_k</annotation></semantics></math>，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi mathvariant="bold-italic">𝝍</mi><mi>k</mi></msub><annotation encoding="application/x-tex">\boldsymbol{\psi}_k</annotation></semantics></math></p>
+<hr />
+<h3 id="收敛性讨论与计算复杂度分析">3.7　收敛性讨论与计算复杂度分析</h3>
+<h4 id="vb迭代的收敛性">3.7.1　VB迭代的收敛性</h4>
+<p>VB-NG迭代属于坐标上升法（Coordinate Ascent Variational Inference, CAVI）的特例<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi></mi><mrow><mo stretchy="false" form="prefix">[</mo><mn>10</mn><mo stretchy="false" form="postfix">]</mo></mrow></msup><annotation encoding="application/x-tex">^{[10]}</annotation></semantics></math>。在给定数据<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi mathvariant="bold-italic">𝒛</mi><mi>k</mi></msub><annotation encoding="application/x-tex">\boldsymbol{z}_k</annotation></semantics></math>和先验参数<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mover><mi>a</mi><mo accent="true">̃</mo></mover><mo>,</mo><mover><mi>b</mi><mo accent="true">̃</mo></mover><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(\tilde{a}, \tilde{b})</annotation></semantics></math>的条件下，每次迭代交替更新<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mo stretchy="false" form="prefix">(</mo><msub><mi mathvariant="bold-italic">𝒙</mi><mi>k</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">q(\boldsymbol{x}_k)</annotation></semantics></math>（即Kalman更新步）和<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mo stretchy="false" form="prefix">(</mo><msub><mi mathvariant="bold-italic">𝝉</mi><mi>k</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">q(\boldsymbol{\tau}_k)</annotation></semantics></math>（即Gamma参数更新步），理论上保证了变分下界（Evidence Lower Bound, ELBO）的单调不减<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi></mi><mrow><mo stretchy="false" form="prefix">[</mo><mn>10</mn><mo stretchy="false" form="postfix">]</mo></mrow></msup><annotation encoding="application/x-tex">^{[10]}</annotation></semantics></math>。DCS的引入修改了Kalman更新步中的R，但不改变VB迭代的Gamma参数更新规则，因此ELBO的单调性质不受影响。</p>
+<p>在实际仿真中，本文设置<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>N</mi><mi mathvariant="normal">max</mi></msub><mo>=</mo><mn>10</mn></mrow><annotation encoding="application/x-tex">N_{\max} = 10</annotation></semantics></math>，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>N</mi><mi mathvariant="normal">min</mi></msub><mo>=</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">N_{\min} = 3</annotation></semantics></math>，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ϵ</mi><mo>=</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>4</mn></mrow></msup></mrow><annotation encoding="application/x-tex">\epsilon = 10^{-4}</annotation></semantics></math>。Monte Carlo实验表明，VBAKF-NG-DCS的平均VB迭代次数为3.0次，与不含DCS的VBAKF-NG（3.1次）基本一致，说明DCS的引入未增加VB的收敛负担。这是因为DCS权重在VB迭代过程中趋于稳定——一旦归一化残差超过或低于阈值<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>θ</mi><annotation encoding="application/x-tex">\theta</annotation></semantics></math>，后续迭代中的<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ψ</mi><annotation encoding="application/x-tex">\psi</annotation></semantics></math>变化很小。</p>
+<h4 id="计算复杂度">3.7.2　计算复杂度</h4>
+<p>标准Kalman更新的计算复杂度主要来自<span class="math inline">$\boldsymbol{K} = \boldsymbol{P}\boldsymbol{H}^{\rm T}\boldsymbol{S}^{-1}$</span>中的矩阵运算，为<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false" form="prefix">(</mo><msup><mi>n</mi><mn>2</mn></msup><mi>m</mi><mo>+</mo><msup><mi>m</mi><mn>3</mn></msup><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">O(n^2m + m^3)</annotation></semantics></math>。VB-NG的<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math>次迭代将此复杂度乘以<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math>。DCS在每次VB迭代中仅增加以下运算：（a）<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math>次标量除法计算<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msubsup><mi>ξ</mi><mi>i</mi><mn>2</mn></msubsup><annotation encoding="application/x-tex">\xi_i^2</annotation></semantics></math>；（b）<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math>次分段函数求值计算<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>ψ</mi><mi>i</mi></msub><annotation encoding="application/x-tex">\psi_i</annotation></semantics></math>；（c）<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math>次标量除法构造<span class="math inline">$\boldsymbol{R}_{\rm dcs}$</span>。由于<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>=</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">m = 3</annotation></semantics></math>（位置通道），DCS的额外开销为<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false" form="prefix">(</mo><mn>3</mn><mo>×</mo><mn>3</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>O</mi><mo stretchy="false" form="prefix">(</mo><mn>9</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">O(3 \times 3) = O(9)</annotation></semantics></math>个浮点运算，远小于矩阵求逆的<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false" form="prefix">(</mo><msup><mi>m</mi><mn>3</mn></msup><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>O</mi><mo stretchy="false" form="prefix">(</mo><mn>27</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">O(m^3) = O(27)</annotation></semantics></math>和矩阵乘法的<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false" form="prefix">(</mo><msup><mi>n</mi><mn>2</mn></msup><mi>m</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>O</mi><mo stretchy="false" form="prefix">(</mo><mn>675</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">O(n^2m) = O(675)</annotation></semantics></math>。因此，DCS扩展对算法整体计算复杂度的影响可忽略不计。</p>
+<p>表1给出了6种滤波器单步更新的复杂度量级比较。</p>
+<p><strong>表1　滤波器计算复杂度比较</strong></p>
+<table>
+<colgroup>
+<col style="width: 35%" />
+<col style="width: 35%" />
+<col style="width: 28%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: center;">滤波器</th>
+<th style="text-align: center;">单步复杂度</th>
+<th style="text-align: left;">关键开销</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">EKF</td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false" form="prefix">(</mo><msup><mi>n</mi><mn>2</mn></msup><mi>m</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">O(n^2m)</annotation></semantics></math></td>
+<td style="text-align: left;">一次Kalman更新</td>
+</tr>
+<tr>
+<td style="text-align: center;">UKF</td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false" form="prefix">(</mo><msup><mi>n</mi><mn>3</mn></msup><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">O(n^3)</annotation></semantics></math></td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>n</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">2n+1</annotation></semantics></math>个Sigma点传播</td>
+</tr>
+<tr>
+<td style="text-align: center;">CKF</td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false" form="prefix">(</mo><msup><mi>n</mi><mn>3</mn></msup><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">O(n^3)</annotation></semantics></math></td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>n</mi></mrow><annotation encoding="application/x-tex">2n</annotation></semantics></math>个容积点传播</td>
+</tr>
+<tr>
+<td style="text-align: center;">VBKF-NG</td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false" form="prefix">(</mo><mi>N</mi><mo>⋅</mo><msup><mi>n</mi><mn>2</mn></msup><mi>m</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">O(N \cdot n^2m)</annotation></semantics></math></td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math>次VB迭代Kalman更新</td>
+</tr>
+<tr>
+<td style="text-align: center;">VBAKF-NG</td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false" form="prefix">(</mo><mi>N</mi><mo>⋅</mo><msup><mi>n</mi><mn>2</mn></msup><mi>m</mi><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mi>O</mi><mo stretchy="false" form="prefix">(</mo><mi>m</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">O(N \cdot n^2m) + O(m)</annotation></semantics></math></td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math>次VB迭代 + NIS-Q自适应</td>
+</tr>
+<tr>
+<td style="text-align: center;"><strong>VBAKF-NG-DCS</strong></td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false" form="prefix">(</mo><mi>N</mi><mo>⋅</mo><msup><mi>n</mi><mn>2</mn></msup><mi>m</mi><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mi>O</mi><mo stretchy="false" form="prefix">(</mo><mi>N</mi><mi>m</mi><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mi>O</mi><mo stretchy="false" form="prefix">(</mo><mi>m</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">O(N \cdot n^2m) + O(Nm) + O(m)</annotation></semantics></math></td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math>次VB迭代 + <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math>次DCS权重 + NIS-Q自适应</td>
+</tr>
+</tbody>
+</table>
+<h2 id="仿真实验与分析">4　仿真实验与分析</h2>
+<h3 id="仿真条件">4.1　仿真条件</h3>
+<h4 id="飞行轨迹与传感器参数">4.1.1　飞行轨迹与传感器参数</h4>
+<p>仿真采用典型的UAV飞行剖面，总飞行时间538秒，包含初始爬升、匀速巡航、协调转弯（左转/右转）、加速/减速等多种机动段。飞行轨迹由PSINS工具箱<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi></mi><mrow><mo stretchy="false" form="prefix">[</mo><mn>19</mn><mo stretchy="false" form="postfix">]</mo></mrow></msup><annotation encoding="application/x-tex">^{[19]}</annotation></semantics></math>的<code>trjsimu</code>函数生成，初始位置设于陕西西安附近（北纬34.25°，东经108.92°，海拔300 m），初始航向正北，初始地速60 m/s。轨迹中包含45°右转弯、45°左转弯和90°左转弯等三次协调转弯机动，覆盖了直线和转弯两种典型运动模式。</p>
+<p>IMU为MEMS级惯性器件，主要误差参数如下：陀螺漂移30 deg/h，加速度计零偏5000 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>μ</mi><annotation encoding="application/x-tex">\mu</annotation></semantics></math>g，陀螺角度随机游走0.5 deg/<span class="math inline">$\sqrt{\rm h}$</span>，加速度计速度随机游走200 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>μ</mi><annotation encoding="application/x-tex">\mu</annotation></semantics></math>g/<span class="math inline">$\sqrt{\rm Hz}$</span>。IMU采样频率100 Hz（<span class="math inline">$T_{\rm IMU} = 0.01$</span> s），每4个IMU采样进行一次滤波更新（<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>T</mi><mi>s</mi></msub><mo>=</mo><mn>0.04</mn></mrow><annotation encoding="application/x-tex">T_s = 0.04</annotation></semantics></math> s）。</p>
+<p>GPS标称定位精度为水平5 m（<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>σ</mi></mrow><annotation encoding="application/x-tex">1\sigma</annotation></semantics></math>）、垂直8 m（<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>σ</mi></mrow><annotation encoding="application/x-tex">1\sigma</annotation></semantics></math>），更新频率1 Hz。松组合导航的量测量为SINS计算位置与GPS位置之差（3维）。</p>
+<p>初始对准误差设为：俯仰/横滚2°、航向10°；初始速度误差1 m/s（各轴）；初始位置误差水平20 m、垂直30 m。</p>
+<h4 id="滤波器配置">4.1.2　滤波器配置</h4>
+<p>参与比较的6种滤波器及其关键参数配置如表2所示。</p>
+<p><strong>表2　滤波器配置参数</strong></p>
+<table>
+<colgroup>
+<col style="width: 35%" />
+<col style="width: 35%" />
+<col style="width: 28%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: center;">滤波器</th>
+<th style="text-align: center;">类型</th>
+<th style="text-align: left;">关键参数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">EKF</td>
+<td style="text-align: center;">标准误差状态</td>
+<td style="text-align: left;">PSINS标准实现，固定Q、R</td>
+</tr>
+<tr>
+<td style="text-align: center;">UKF</td>
+<td style="text-align: center;">误差状态</td>
+<td style="text-align: left;">衰减记忆因子<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><mo>=</mo><mn>1.000</mn></mrow><annotation encoding="application/x-tex">\lambda = 1.000</annotation></semantics></math></td>
+</tr>
+<tr>
+<td style="text-align: center;">CKF</td>
+<td style="text-align: center;">误差状态</td>
+<td style="text-align: left;">保守Q膨胀系数1.02</td>
+</tr>
+<tr>
+<td style="text-align: center;">VBKF-NG</td>
+<td style="text-align: center;">VB Normal-Gamma在线R估计</td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ρ</mi><mo>=</mo><mn>0.95</mn></mrow><annotation encoding="application/x-tex">\rho = 0.95</annotation></semantics></math>，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>=</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">N = 5</annotation></semantics></math>，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>a</mi><mn>0</mn></msub><mo>=</mo><mn>10</mn></mrow><annotation encoding="application/x-tex">a_0 = 10</annotation></semantics></math>，无Q自适应</td>
+</tr>
+<tr>
+<td style="text-align: center;">VBAKF-NG</td>
+<td style="text-align: center;">VB-NG R + NIS自适应Q</td>
+<td style="text-align: left;"><span class="math inline">$\rho_{\rm anom} = 0.94$</span>，<span class="math inline">$\rho_{\rm recov} = 0.85$</span>，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>N</mi><mi mathvariant="normal">max</mi></msub><mo>=</mo><mn>10</mn></mrow><annotation encoding="application/x-tex">N_{\max} = 10</annotation></semantics></math>，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>W</mi><mo>=</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">W = 5</annotation></semantics></math></td>
+</tr>
+<tr>
+<td style="text-align: center;"><strong>VBAKF-NG-DCS</strong></td>
+<td style="text-align: center;">VBAKF-NG + DCS鲁棒核</td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>θ</mi><mo>=</mo><mn>2.35</mn></mrow><annotation encoding="application/x-tex">\theta = 2.35</annotation></semantics></math>，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ψ</mi><mi mathvariant="normal">min</mi></msub><mo>=</mo><mn>0.01</mn></mrow><annotation encoding="application/x-tex">\psi_{\min} = 0.01</annotation></semantics></math>，其余同VBAKF-NG</td>
+</tr>
+</tbody>
+</table>
+<p>所有6个滤波器在同一飞行轨迹、同一IMU误差实例和同一GPS量测（含异常）上并行运行，确保比较的公平性。</p>
+<h3 id="单次运行结果分析">4.2　单次运行结果分析</h3>
+<h4 id="位置误差时间历程">4.2.1　位置误差时间历程</h4>
+<p>图1给出了6种滤波器在典型单次运行中的位置误差时间历程。可以观察到以下几个关键特征。</p>
+<figure>
+<img src="file:///C:/知识库/捷联惯导与组合导航/UAV_SINS_GPS/paper_figures/fig1_position_errors.png" alt="位置误差时间历程" />
+<figcaption aria-hidden="true">位置误差时间历程</figcaption>
+</figure>
+<p><strong>图1　六种滤波器的位置误差时间历程</strong></p>
+<p>在正常GPS环境下（0~130 s和180~250 s），所有VB族滤波器（VBKF-NG、VBAKF-NG、VBAKF-NG-DCS）的位置误差均显著小于传统滤波器（EKF、UKF、CKF），体现了VB在线R估计的优势。在多径效应-1（130~180 s）期间，GPS噪声增大15倍，传统滤波器由于使用固定的R而出现明显的误差增大，而VB族滤波器通过在线调增R估计有效抑制了异常量测的影响。VBAKF-NG-DCS的误差峰值明显低于VBAKF-NG，说明DCS在多径环境中也能有效识别并降权极端量测值。</p>
+<p>在GPS中断（250~310 s）期间，所有滤波器均出现误差发散，但VBAKF-NG和VBAKF-NG-DCS由于NIS-Q自适应机制的作用，发散速度明显慢于其他滤波器。两者在中断期间的表现基本一致，这是合理的——没有GPS量测时DCS无从发挥作用。</p>
+<p>脉冲野值（315~340 s）是DCS的设计目标场景。在此期间可以清晰地看到：传统滤波器的误差出现周期性的大幅脉冲波动；VBKF-NG和VBAKF-NG虽然整体表现优于传统滤波器，但仍可见脉冲响应的痕迹；而VBAKF-NG-DCS的误差曲线非常平滑，几乎看不到脉冲野值的影响，充分验证了DCS逐点抑制能力的有效性。</p>
+<h4 id="速度误差与姿态误差">4.2.2　速度误差与姿态误差</h4>
+<p>图2和图3分别给出了速度误差和姿态误差的时间历程。</p>
+<figure>
+<img src="file:///C:/知识库/捷联惯导与组合导航/UAV_SINS_GPS/paper_figures/fig2_velocity_errors.png" alt="速度误差时间历程" />
+<figcaption aria-hidden="true">速度误差时间历程</figcaption>
+</figure>
+<p><strong>图2　六种滤波器的速度误差时间历程</strong></p>
+<figure>
+<img src="file:///C:/知识库/捷联惯导与组合导航/UAV_SINS_GPS/paper_figures/fig3_attitude_errors.png" alt="姿态误差时间历程" />
+<figcaption aria-hidden="true">姿态误差时间历程</figcaption>
+</figure>
+<p><strong>图3　六种滤波器的姿态误差时间历程</strong></p>
+<p>速度误差和姿态误差的表现趋势与位置误差一致：VB族滤波器全面优于传统滤波器，VBAKF-NG-DCS在各异常场景中均表现最优。特别值得注意的是，在脉冲野值期间，DCS有效抑制了野值对速度和姿态通道的间接影响——尽管位置是直接量测量，但通过Kalman增益的耦合效应，位置通道的野值也会污染速度和姿态的估计。DCS通过降低异常量测通道的Kalman增益，同时保护了所有状态分量。</p>
+<h4 id="r估计与q自适应">4.2.3　R估计与Q自适应</h4>
+<p>图5展示了VBAKF-NG-DCS中VB估计的量测噪声方差<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mover><mi>R</mi><mo accent="true">̂</mo></mover><mrow><mi>i</mi><mi>i</mi></mrow></msub><annotation encoding="application/x-tex">\hat{R}_{ii}</annotation></semantics></math>和NIS驱动的Q缩放因子<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>α</mi><mi>k</mi></msub><annotation encoding="application/x-tex">\alpha_k</annotation></semantics></math>的时间演变。</p>
+<figure>
+<img src="file:///C:/知识库/捷联惯导与组合导航/UAV_SINS_GPS/paper_figures/fig5_R_Q_adaptation.png" alt="R估计与Q自适应" />
+<figcaption aria-hidden="true">R估计与Q自适应</figcaption>
+</figure>
+<p><strong>图4　VBAKF-NG-DCS的R估计与Q缩放因子时间历程</strong></p>
+<p>在正常环境下，R估计稳定在GPS标称噪声方差附近（水平通道约25 m²，垂直通道约64 m²），Q缩放因子<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>α</mi><mi>k</mi></msub><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\alpha_k = 1</annotation></semantics></math>。当多径效应出现时，R估计迅速上升以追踪增大的噪声，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>α</mi><mi>k</mi></msub><annotation encoding="application/x-tex">\alpha_k</annotation></semantics></math>也由NIS驱动适度增大。当异常结束后，非对称遗忘因子机制使R估计以比上升更快的速度恢复至标称水平。在GPS中断期间，由于无量测输入，R估计保持不变，而<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>α</mi><mi>k</mi></msub><annotation encoding="application/x-tex">\alpha_k</annotation></semantics></math>由NIS驱动显著增大，通过增大Q来保持滤波器的开放性，减缓纯惯导推算的误差发散。</p>
+<h4 id="dcs权重行为">4.2.4　DCS权重行为</h4>
+<p>图6展示了典型单次运行中DCS权重<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ψ</mi><annotation encoding="application/x-tex">\psi</annotation></semantics></math>的时间演变。</p>
+<figure>
+<img src="file:///C:/知识库/捷联惯导与组合导航/UAV_SINS_GPS/paper_figures/fig6_dcs_weights.png" alt="DCS权重时间历程" />
+<figcaption aria-hidden="true">DCS权重时间历程</figcaption>
+</figure>
+<p><strong>图5　DCS权重<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ψ</mi><annotation encoding="application/x-tex">\psi</annotation></semantics></math>的时间演变</strong></p>
+<p>三个位置通道（纬度、经度、高度）的DCS权重在绝大部分时间保持<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ψ</mi><mo>=</mo><mn>1.0</mn></mrow><annotation encoding="application/x-tex">\psi = 1.0</annotation></semantics></math>，确认了DCS在正常高斯环境下的”无害”特性。在多径效应和脉冲野值出现时，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ψ</mi><annotation encoding="application/x-tex">\psi</annotation></semantics></math>值迅速下降。特别是脉冲野值时刻，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ψ</mi><annotation encoding="application/x-tex">\psi</annotation></semantics></math>的下降呈现尖锐的脉冲形态，与注入的100倍噪声尖峰精确对应。每个脉冲持续仅一个GPS更新周期（1秒），<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ψ</mi><annotation encoding="application/x-tex">\psi</annotation></semantics></math>在脉冲消失后立即恢复至1.0，展现了DCS出色的瞬时响应能力。这种”用则降权、不用则透明”的特性是DCS的核心优势。</p>
+<h4 id="脉冲野值局部放大">4.2.5　脉冲野值局部放大</h4>
+<p>图7对脉冲野值窗口（315~340 s）进行了局部放大展示。</p>
+<figure>
+<img src="file:///C:/知识库/捷联惯导与组合导航/UAV_SINS_GPS/paper_figures/fig7_pulse_zoom.png" alt="脉冲野值局部放大" />
+<figcaption aria-hidden="true">脉冲野值局部放大</figcaption>
+</figure>
+<p><strong>图6　脉冲野值窗口局部放大（315~340 s）</strong></p>
+<p>可以清晰看到：每5秒一次的100倍噪声脉冲（红色高亮区域）对传统滤波器造成了显著的误差尖峰；VBKF-NG和VBAKF-NG在脉冲时刻也出现了可见的误差跳变，随后通过VB的R自适应逐步恢复；而VBAKF-NG-DCS的误差曲线在脉冲时刻几乎没有可辨识的波动，DCS权重在这些时刻精确地降至接近0，实现了对野值的近乎完美的抑制。</p>
+<h4 id="三维飞行轨迹">4.2.6　三维飞行轨迹</h4>
+<p>图4展示了真实轨迹与各滤波器估计轨迹的三维对比。</p>
+<figure>
+<img src="file:///C:/知识库/捷联惯导与组合导航/UAV_SINS_GPS/paper_figures/fig4_3d_position.png" alt="三维轨迹对比" />
+<figcaption aria-hidden="true">三维轨迹对比</figcaption>
+</figure>
+<p><strong>图7　真实轨迹与滤波器估计轨迹的三维对比</strong></p>
+<p>从三维轨迹图可以直观看到，VB族滤波器的估计轨迹（特别是VBAKF-NG-DCS）紧密贴合真实轨迹，而传统滤波器在GPS异常段出现了明显的轨迹偏离。</p>
+<h3 id="monte-carlo统计结果">4.3　Monte Carlo统计结果</h3>
+<p>为获得统计意义上的性能评估，进行了50次独立Monte Carlo仿真。每次运行使用不同的随机种子生成独立的IMU噪声和GPS噪声实例，但GPS异常的时间窗口和强度保持一致。以下统计结果均基于稳态段（<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>&gt;</mo><mn>60</mn></mrow><annotation encoding="application/x-tex">t &gt; 60</annotation></semantics></math> s，排除初始收敛过渡过程）的RMSE。</p>
+<h4 id="整体导航精度">4.3.1　整体导航精度</h4>
+<p>表3给出了50次Monte Carlo仿真的整体导航精度统计结果（均值±标准差）。</p>
+<p><strong>表3　整体导航精度 Monte Carlo 统计结果（均值<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>±</mi><annotation encoding="application/x-tex">\pm</annotation></semantics></math>标准差）</strong></p>
+<table>
+<colgroup>
+<col style="width: 11%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">指标</th>
+<th style="text-align: center;">EKF</th>
+<th style="text-align: center;">UKF</th>
+<th style="text-align: center;">CKF</th>
+<th style="text-align: center;">VBKF-NG</th>
+<th style="text-align: center;">VBAKF-NG</th>
+<th style="text-align: center;"><strong>VBAKF-NG-DCS</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">俯仰 (arcmin)</td>
+<td style="text-align: center;">21.61±5.29</td>
+<td style="text-align: center;">23.30±5.83</td>
+<td style="text-align: center;">21.76±5.33</td>
+<td style="text-align: center;">7.23±1.30</td>
+<td style="text-align: center;">6.68±1.25</td>
+<td style="text-align: center;"><strong>6.57±1.44</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;">横滚 (arcmin)</td>
+<td style="text-align: center;">22.50±5.58</td>
+<td style="text-align: center;">23.67±6.15</td>
+<td style="text-align: center;">22.65±5.60</td>
+<td style="text-align: center;">8.03±2.01</td>
+<td style="text-align: center;">7.24±1.90</td>
+<td style="text-align: center;"><strong>7.13±1.88</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;">航向 (arcmin)</td>
+<td style="text-align: center;">287.59±110.57</td>
+<td style="text-align: center;">313.13±118.64</td>
+<td style="text-align: center;">288.15±110.86</td>
+<td style="text-align: center;">137.47±74.40</td>
+<td style="text-align: center;">117.86±58.67</td>
+<td style="text-align: center;"><strong>110.74±52.11</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;">东向速度 (m/s)</td>
+<td style="text-align: center;">2.503±0.817</td>
+<td style="text-align: center;">2.660±0.894</td>
+<td style="text-align: center;">2.513±0.820</td>
+<td style="text-align: center;">0.706±0.278</td>
+<td style="text-align: center;">0.574±0.171</td>
+<td style="text-align: center;"><strong>0.544±0.175</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;">北向速度 (m/s)</td>
+<td style="text-align: center;">2.301±0.556</td>
+<td style="text-align: center;">2.431±0.627</td>
+<td style="text-align: center;">2.309±0.558</td>
+<td style="text-align: center;">0.745±0.207</td>
+<td style="text-align: center;">0.683±0.168</td>
+<td style="text-align: center;"><strong>0.664±0.185</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;">天向速度 (m/s)</td>
+<td style="text-align: center;">1.102±0.175</td>
+<td style="text-align: center;">1.131±0.198</td>
+<td style="text-align: center;">1.104±0.176</td>
+<td style="text-align: center;">0.823±0.042</td>
+<td style="text-align: center;">0.821±0.039</td>
+<td style="text-align: center;"><strong>0.819±0.039</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;">纬度 (m)</td>
+<td style="text-align: center;">32.90±10.88</td>
+<td style="text-align: center;">35.39±15.26</td>
+<td style="text-align: center;">32.94±10.96</td>
+<td style="text-align: center;">14.96±5.27</td>
+<td style="text-align: center;">14.87±4.73</td>
+<td style="text-align: center;"><strong>14.69±5.42</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;">经度 (m)</td>
+<td style="text-align: center;">30.48±11.03</td>
+<td style="text-align: center;">32.08±14.48</td>
+<td style="text-align: center;">30.51±11.07</td>
+<td style="text-align: center;">15.60±8.32</td>
+<td style="text-align: center;">12.59±5.66</td>
+<td style="text-align: center;"><strong>12.27±5.94</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;">高度 (m)</td>
+<td style="text-align: center;">32.58±7.63</td>
+<td style="text-align: center;">33.23±8.06</td>
+<td style="text-align: center;">32.61±7.64</td>
+<td style="text-align: center;">20.30±1.49</td>
+<td style="text-align: center;">19.97±1.58</td>
+<td style="text-align: center;"><strong>19.85±1.50</strong></td>
+</tr>
+</tbody>
+</table>
+<p>从表3可以得出以下重要结论。</p>
+<p>第一，VB族滤波器在所有9项整体指标上均大幅优于传统的EKF、UKF和CKF。以航向误差为例，EKF为287.59 arcmin，而VBAKF-NG-DCS仅为110.74 arcmin，降低了61.5%。以东向速度误差为例，EKF为2.503 m/s，而VBAKF-NG-DCS仅为0.544 m/s，降低了78.3%。这充分说明了在复杂GPS环境中VB在线噪声估计的必要性和有效性——固定R的传统滤波器在噪声时变环境中性能严重退化。</p>
+<p>第二，VBAKF-NG-DCS在全部9项整体指标中均取得最优值。与VBAKF-NG相比，航向误差降低6.0%（110.74 vs 117.86 arcmin），东向速度误差降低5.2%（0.544 vs 0.574 m/s），经度误差降低2.5%（12.27 vs 12.59 m）。虽然单项改进幅度看似不大，但在9项指标中全部取得最优这一事实具有强烈的统计意义，说明DCS的引入是系统性的改善而非随机波动。</p>
+<p>第三，VBAKF-NG-DCS的标准差与VBAKF-NG相当或更低（如航向52.11 vs 58.67 arcmin），说明DCS未引入额外的不确定性，反而在一定程度上提升了滤波稳定性。</p>
+<p>图8-图10给出了Monte Carlo统计的箱线图。</p>
+<figure>
+<img src="file:///C:/知识库/捷联惯导与组合导航/UAV_SINS_GPS/paper_figures/fig_mc1_anomaly_boxplot.png" alt="异常场景箱线图" />
+<figcaption aria-hidden="true">异常场景箱线图</figcaption>
+</figure>
+<p><strong>图8　异常场景三维位置误差箱线图（50次Monte Carlo）</strong></p>
+<figure>
+<img src="file:///C:/知识库/捷联惯导与组合导航/UAV_SINS_GPS/paper_figures/fig_mc2_overall_boxplot.png" alt="整体精度箱线图" />
+<figcaption aria-hidden="true">整体精度箱线图</figcaption>
+</figure>
+<p><strong>图9　整体导航精度箱线图（50次Monte Carlo）</strong></p>
+<figure>
+<img src="file:///C:/知识库/捷联惯导与组合导航/UAV_SINS_GPS/paper_figures/fig_mc3_metrics_boxplot.png" alt="关键指标箱线图" />
+<figcaption aria-hidden="true">关键指标箱线图</figcaption>
+</figure>
+<p><strong>图10　关键性能指标分布箱线图（50次Monte Carlo）</strong></p>
+<p>从箱线图可以直观看到，VBAKF-NG-DCS在脉冲野值和多径效应场景中不仅中位数最低，离群值（outlier）的出现频率和幅度也最小，体现了更高的鲁棒性。</p>
+<h4 id="异常场景专项分析">4.3.2　异常场景专项分析</h4>
+<p>表4给出了5种GPS异常场景下的三维位置RMSE统计结果。</p>
+<p><strong>表4　异常场景三维位置误差 Monte Carlo 统计结果（m，均值<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>±</mi><annotation encoding="application/x-tex">\pm</annotation></semantics></math>标准差）</strong></p>
+<table>
+<colgroup>
+<col style="width: 11%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">场景</th>
+<th style="text-align: center;">EKF</th>
+<th style="text-align: center;">UKF</th>
+<th style="text-align: center;">CKF</th>
+<th style="text-align: center;">VBKF-NG</th>
+<th style="text-align: center;">VBAKF-NG</th>
+<th style="text-align: center;"><strong>VBAKF-NG-DCS</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">多径-1 (130~180s)</td>
+<td style="text-align: center;">40.93±6.27</td>
+<td style="text-align: center;">41.36±6.27</td>
+<td style="text-align: center;">40.97±6.27</td>
+<td style="text-align: center;">18.59±8.48</td>
+<td style="text-align: center;">20.93±7.92</td>
+<td style="text-align: center;"><strong>17.05±7.44</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;">多径-2 (490~520s)</td>
+<td style="text-align: center;">26.84±6.42</td>
+<td style="text-align: center;">27.50±6.57</td>
+<td style="text-align: center;">26.90±6.43</td>
+<td style="text-align: center;">15.60±6.26</td>
+<td style="text-align: center;">12.34±4.68</td>
+<td style="text-align: center;"><strong>10.58±4.31</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;">渐变退化 (380~460s)</td>
+<td style="text-align: center;">20.14±6.11</td>
+<td style="text-align: center;">20.07±6.00</td>
+<td style="text-align: center;">20.14±6.09</td>
+<td style="text-align: center;">13.40±2.86</td>
+<td style="text-align: center;"><strong>11.45±2.36</strong></td>
+<td style="text-align: center;">15.32±4.98</td>
+</tr>
+<tr>
+<td style="text-align: left;">GPS中断 (250~310s)</td>
+<td style="text-align: center;">99.33±36.43</td>
+<td style="text-align: center;">108.44±56.11</td>
+<td style="text-align: center;">99.44±36.74</td>
+<td style="text-align: center;">76.79±15.82</td>
+<td style="text-align: center;"><strong>72.68±11.05</strong></td>
+<td style="text-align: center;">73.20±10.78</td>
+</tr>
+<tr>
+<td style="text-align: left;">脉冲野值 (315~340s)</td>
+<td style="text-align: center;">142.82±36.98</td>
+<td style="text-align: center;">145.22±37.10</td>
+<td style="text-align: center;">143.01±36.99</td>
+<td style="text-align: center;">17.06±6.50</td>
+<td style="text-align: center;">14.13±5.17</td>
+<td style="text-align: center;"><strong>10.43±4.11</strong></td>
+</tr>
+</tbody>
+</table>
+<p>以下对各场景进行详细分析。</p>
+<p><strong>脉冲野值场景——DCS的核心优势</strong></p>
+<p>脉冲野值是DCS的设计目标场景。VBAKF-NG-DCS取得了10.43 m的三维位置误差，较VBAKF-NG的14.13 m降低了26.2%，较VBKF-NG的17.06 m降低了38.9%，较传统EKF的142.82 m降低了92.7%。同时标准差也从VBAKF-NG的5.17 m降至4.11 m，体现了更高的稳定性。</p>
+<p>脉冲野值每5秒出现一次，每次持续一个GPS更新周期（1秒），是典型的孤立型干扰。VB的遗忘因子机制需要若干个时间步来调整R估计，在此窗口内状态已被野值污染。而DCS在野值出现的瞬间即可通过归一化残差识别异常并降权，两者形成了完美的时间尺度互补：VB负责”慢变化”，DCS负责”快脉冲”。</p>
+<p><strong>多径效应场景——DCS的额外收益</strong></p>
+<p>多径效应-1场景中，DCS取得17.05 m，较VBAKF-NG的20.93 m改善18.5%；多径效应-2场景中DCS取得10.58 m，较VBAKF-NG的12.34 m改善14.3%。多径效应虽然是持续性的噪声增大（属于VB的擅长领域），但增大的噪声中往往夹杂着个别极端值。DCS对这些极端值的逐点识别和降权提供了额外的保护层，因此DCS在多径场景中的改善幅度也相当可观。</p>
+<p>值得注意的是，在多径-1场景中DCS（17.05 m）甚至优于不含Q自适应的VBKF-NG（18.59 m），说明DCS的鲁棒增益与VB的R自适应和Q自适应是可叠加的，三种机制之间不存在相互抵消。</p>
+<p><strong>渐变退化场景——DCS的已知局限</strong></p>
+<p>渐变退化场景中，VBAKF-NG以11.45 m胜出，而VBAKF-NG-DCS为15.32 m，退化了33.8%。这一结果符合理论预期。渐变退化是平滑、连续的噪声变化过程，噪声方差从标称值线性增长至8倍再线性恢复。VB的遗忘因子可以精确追踪这种缓变趋势，R估计始终紧跟真实噪声水平。但在噪声逐步增大的过程中，某些偏大的量测值虽然在当前噪声水平下是正常的，却可能被DCS误判为野值而降权。这种”假阳性”导致了有效信息的丢失，反而降低了滤波精度。</p>
+<p>渐变退化属于”模型内”的噪声变化，是VB擅长处理的场景，不适合用”模型外”的鲁棒机制来处理。这也是鲁棒估计方法的共有局限性——鲁棒性与统计效率之间存在固有的权衡（robustness-efficiency trade-off）<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi></mi><mrow><mo stretchy="false" form="prefix">[</mo><mn>15</mn><mo>,</mo><mn>18</mn><mo stretchy="false" form="postfix">]</mo></mrow></msup><annotation encoding="application/x-tex">^{[15,18]}</annotation></semantics></math>。</p>
+<p><strong>GPS中断场景——与DCS无关</strong></p>
+<p>GPS中断场景中，VBAKF-NG-DCS（73.20 m）与VBAKF-NG（72.68 m）基本持平，差异仅0.7%。这是完全合理的——信号中断期间没有GPS量测输入，DCS无从发挥作用，性能完全取决于NIS-Q自适应机制和惯导推算精度。两者的微小差异来自中断前瞬间的状态估计差异。</p>
+<h4 id="综合评价">4.3.3　综合评价</h4>
+<p>在14项评价指标中（9项整体导航精度 + 5项异常场景三维位置误差），VBAKF-NG-DCS取得12项最优，VBAKF-NG取得2项最优（渐变退化和GPS中断）。DCS的引入在其设计目标场景（脉冲野值、多径效应）中带来了显著且一致的性能收益，在非目标场景（渐变退化、GPS中断）中仅有可接受的性能折衷。</p>
+<p>表5总结了VBAKF-NG-DCS相对于VBAKF-NG的改进百分比。</p>
+<p><strong>表5　VBAKF-NG-DCS相对于VBAKF-NG的改进百分比</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">指标类别</th>
+<th style="text-align: center;">改进幅度</th>
+<th style="text-align: center;">方向</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">脉冲野值位置误差</td>
+<td style="text-align: center;">-26.2%</td>
+<td style="text-align: center;">改善</td>
+</tr>
+<tr>
+<td style="text-align: left;">多径-1位置误差</td>
+<td style="text-align: center;">-18.5%</td>
+<td style="text-align: center;">改善</td>
+</tr>
+<tr>
+<td style="text-align: left;">多径-2位置误差</td>
+<td style="text-align: center;">-14.3%</td>
+<td style="text-align: center;">改善</td>
+</tr>
+<tr>
+<td style="text-align: left;">整体航向误差</td>
+<td style="text-align: center;">-6.0%</td>
+<td style="text-align: center;">改善</td>
+</tr>
+<tr>
+<td style="text-align: left;">整体东向速度</td>
+<td style="text-align: center;">-5.2%</td>
+<td style="text-align: center;">改善</td>
+</tr>
+<tr>
+<td style="text-align: left;">整体纬度误差</td>
+<td style="text-align: center;">-1.2%</td>
+<td style="text-align: center;">改善</td>
+</tr>
+<tr>
+<td style="text-align: left;">整体经度误差</td>
+<td style="text-align: center;">-2.5%</td>
+<td style="text-align: center;">改善</td>
+</tr>
+<tr>
+<td style="text-align: left;">渐变退化位置误差</td>
+<td style="text-align: center;">+33.8%</td>
+<td style="text-align: center;">退化</td>
+</tr>
+<tr>
+<td style="text-align: left;">GPS中断位置误差</td>
+<td style="text-align: center;">+0.7%</td>
+<td style="text-align: center;">持平</td>
+</tr>
+</tbody>
+</table>
+<h3 id="计算效率分析">4.4　计算效率分析</h3>
+<p>50次Monte Carlo仿真的总运行时间为231.9秒，平均每次运行4.6秒。6个滤波器在同一脚本中顺序运行，单次运行中的主要时间消耗来自惯导解算和6个滤波器的更新。VBAKF-NG-DCS的平均VB迭代次数为3.0次，与VBAKF-NG的3.1次一致。每次VB迭代中DCS的逐通道权重计算仅涉及<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>=</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">m = 3</annotation></semantics></math>次标量运算（一次除法、一次分段判断、一次除法），额外计算量远小于一次<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mo>×</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">3 \times 3</annotation></semantics></math>矩阵求逆操作。因此，VBAKF-NG-DCS的实时性能与VBAKF-NG完全相当，满足嵌入式实时导航系统的部署要求。</p>
+<h2 id="结-论">5　结　论</h2>
+<p>本文针对UAV SINS/GPS组合导航中量测噪声时变且存在孤立脉冲型野值的问题，提出了VBAKF-NG-DCS算法。该算法通过将VB Normal-Gamma在线噪声估计与DCS鲁棒核有机融合，构建了两层互补的鲁棒机制，并提出了解耦更新策略确保两层机制的功能独立性。基于50次Monte Carlo仿真的系统性验证表明：</p>
+<p>（1）VBAKF-NG-DCS在14项评价指标中的12项取得最优，在9项整体导航精度指标中全部最优，且未增加额外的计算负担（DCS仅增加<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false" form="prefix">(</mo><mi>m</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">O(m)</annotation></semantics></math>的逐通道标量运算）。</p>
+<p>（2）在脉冲野值场景中，DCS的逐点抑制能力使三维位置误差较VBAKF-NG降低26.2%（10.43 m vs 14.13 m）；在多径效应场景中降低14.3%~18.5%。DCS与VB的鲁棒增益是可叠加的，三种自适应机制（VB-R、NIS-Q、DCS）之间不存在相互抵消。</p>
+<p>（3）两层解耦更新策略确保了DCS仅保护状态估计而不干扰VB的参数学习过程。在正常高斯环境下DCS权重自动退化为1，保持了<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>L</mi><mn>2</mn></msub><annotation encoding="application/x-tex">L_2</annotation></semantics></math>统计最优性，满足”无害”设计原则。</p>
+<p>（4）渐变退化场景中DCS存在约34%的性能退化，这是鲁棒估计方法在缓变噪声场景中的固有局限性，体现了鲁棒性与统计效率之间的权衡。</p>
+<p>未来的研究方向包括：（a）引入DCS阈值<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>θ</mi><annotation encoding="application/x-tex">\theta</annotation></semantics></math>的自适应调节机制，根据VB估计的R动态调整<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>θ</mi><annotation encoding="application/x-tex">\theta</annotation></semantics></math>，以缓解渐变退化场景中的过度降权问题；（b）将两层鲁棒架构扩展到非线性系统中的UKF/CKF框架；（c）在真实飞行数据上验证算法的实际导航精度改善。</p>
+<h2 id="参考文献">参考文献</h2>
+<p>[1] Titterton D, Weston J. Strapdown Inertial Navigation Technology (2nd Edition). Stevenage: IET, 2004.</p>
+<p>[2] Groves P D. Principles of GNSS, Inertial, and Multisensor Integrated Navigation Systems (2nd Edition). Boston: Artech House, 2013.</p>
+<p>[3] 秦永元, 张洪钺, 汪叔华. 卡尔曼滤波与组合导航原理(第三版). 西安: 西北工业大学出版社, 2015.</p>
+<p>[4] Gelb A. Applied Optimal Estimation. Cambridge: MIT Press, 1974.</p>
+<p>[5] Julier S J, Uhlmann J K. Unscented filtering and nonlinear estimation. Proceedings of the IEEE, 2004, 92(3): 401-422.</p>
+<p>[6] Arasaratnam I, Haykin S. Cubature Kalman filters. IEEE Transactions on Automatic Control, 2009, 54(6): 1254-1269.</p>
+<p>[7] Mehra R K. On the identification of variances and adaptive Kalman filtering. IEEE Transactions on Automatic Control, 1970, 15(2): 175-184.</p>
+<p>[8] Mohamed A H, Schwarz K P. Adaptive Kalman filtering for INS/GPS. Journal of Geodesy, 1999, 73(4): 193-203.</p>
+<p>[9] Li X R, Jilkov V P. Survey of maneuvering target tracking. Part V: Multiple-model methods. IEEE Transactions on Aerospace and Electronic Systems, 2005, 41(4): 1255-1321.</p>
+<p>[10] Sarkka S, Nummenmaa A. Recursive noise adaptive Kalman filtering by variational Bayesian approximations. IEEE Transactions on Automatic Control, 2009, 54(3): 596-600.</p>
+<p>[11] Huang Y L, Zhang Y G, Wu Z M, et al. A novel adaptive Kalman filter with inaccurate process and measurement noise covariance matrices. IEEE Transactions on Automatic Control, 2018, 63(4): 1155-1163.</p>
+<p>[12] 潘泉, 胡玉梅, 兰华, 等. 信息融合理论研究进展: 基于变分贝叶斯的联合优化. 自动化学报, 2019, 45(7): 1207-1223.</p>
+<p>[13] 胡玉梅, 潘泉, 胡振涛, 等. 基于自然梯度的噪声自适应变分贝叶斯滤波算法. 自动化学报, 2023, 49(10): 2094-2108.</p>
+<p>[14] 胡玉梅, 潘泉, 邓豹, 等. 基于自然梯度的非线性变分贝叶斯滤波算法. 自动化学报, 2025, 51(2): 427-444.</p>
+<p>[15] Chang L B, Hu B Q, Li A, et al. Huber-based novel robust unscented Kalman filter. IET Science, Measurement &amp; Technology, 2012, 6(6): 502-509.</p>
+<p>[16] Karlgaard C D, Schaub H. Huber-based divided difference filtering. Journal of Guidance, Control, and Dynamics, 2007, 30(3): 885-891.</p>
+<p>[17] Roth M, Ozkan E, Gustafsson F. A Student’s t filter for heavy tailed process and measurement noise. In: Proceedings of the IEEE International Conference on Acoustics, Speech, and Signal Processing (ICASSP). Vancouver, Canada: IEEE, 2013. 5770-5774.</p>
+<p>[18] Li Z R, Cui K B, Mu J. Dynamic-covariance-scaling-based robust sigma-point information filtering. Journal of Guidance, Control, and Dynamics, 2021, 44(8): 1525-1533.</p>
+<p>[19] 严恭敏. PSINS工具箱. https://www.psins.org.cn.</p>
+</body>
+</html>

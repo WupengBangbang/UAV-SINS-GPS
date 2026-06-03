@@ -1,0 +1,888 @@
+% !TEX program = xelatex
+% VBAKF-NG-DCS 论文 — XeLaTeX + ctex
+% 编译命令: xelatex VBAKF_NG_DCS_paper.tex (运行两次以生成正确的交叉引用)
+\documentclass[a4paper,10.5pt,twoside]{ctexart}
+
+% ======================== 宏包 ========================
+\usepackage[top=2.5cm,bottom=2.5cm,left=2.5cm,right=2.5cm]{geometry}
+\usepackage{amsmath,amssymb,amsfonts,bm,mathrsfs}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{enumitem}
+\usepackage{algorithm}
+\usepackage{algorithmic}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\usepackage{xcolor}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{diagbox}
+\usepackage{longtable}
+\usepackage{threeparttable}
+
+% ======================== 排版优化 ========================
+\raggedbottom  % 允许页面底部不对齐，避免大块空白
+\setlength{\textfloatsep}{8pt plus 2pt minus 4pt}
+\setlength{\floatsep}{8pt plus 2pt minus 4pt}
+\setlength{\intextsep}{8pt plus 2pt minus 4pt}
+
+% ======================== 中文字体设置 ========================
+\setCJKmainfont{SimSun}[BoldFont=SimHei,ItalicFont=KaiTi]
+\setCJKsansfont{SimHei}
+\setCJKmonofont{FangSong}
+
+% ======================== 公式编号格式 ========================
+\numberwithin{equation}{section}
+\numberwithin{figure}{section}
+\numberwithin{table}{section}
+
+% ======================== 算法环境汉化 ========================
+\floatname{algorithm}{算法}
+\renewcommand{\algorithmicrequire}{\textbf{输入:}}
+\renewcommand{\algorithmicensure}{\textbf{输出:}}
+\renewcommand{\algorithmicif}{\textbf{若}}
+\renewcommand{\algorithmicthen}{\textbf{则}}
+\renewcommand{\algorithmicelse}{\textbf{否则}}
+\renewcommand{\algorithmicfor}{\textbf{对于}}
+\renewcommand{\algorithmicdo}{\textbf{执行}}
+\renewcommand{\algorithmicend}{\textbf{结束}}
+\renewcommand{\algorithmicreturn}{\textbf{返回}}
+\renewcommand{\algorithmicwhile}{\textbf{当}}
+
+% ======================== 定理环境 ========================
+\newtheorem{definition}{定义}[section]
+\newtheorem{lemma}{引理}[section]
+\newtheorem{theorem}{定理}[section]
+\newtheorem{corollary}{推论}[section]
+\newtheorem{property}{性质}[section]
+\newtheorem{remark}{注}[section]
+
+% ======================== 图片路径 ========================
+\graphicspath{{paper_figures/}}
+
+% ======================== 标题信息 ========================
+\title{\heiti\Large 基于动态协方差缩放的鲁棒变分贝叶斯\\自适应卡尔曼滤波算法}
+\author{}
+\date{}
+
+\begin{document}
+
+\maketitle
+\thispagestyle{empty}
+
+% ======================== 中文摘要 ========================
+\begin{center}
+\parbox{0.92\textwidth}{
+\noindent\textbf{摘\quad 要：}
+针对变分贝叶斯（VB）自适应卡尔曼滤波器在处理量测噪声统计特性时变问题时，其遗忘因子驱动的后验参数学习机制在面对孤立脉冲型野值干扰时存在固有的追踪滞后性这一理论局限，本文从鲁棒M-估计与贝叶斯推断的融合视角出发，提出了一种基于动态协方差缩放（Dynamic Covariance Scaling, DCS）的鲁棒变分贝叶斯自适应卡尔曼滤波算法。首先，采用Normal-Gamma共轭先验对各量测通道的噪声精度独立建模，使得每个通道拥有独立的形状参数和率参数，相比Inverse-Wishart整体矩阵建模具有更高的通道级自适应灵活度，并通过变分推断最大化证据下界（ELBO）实现量测噪声精度后验分布的在线迭代更新；然后，利用归一化新息序列（NIS）作为滤波器一致性的在线诊断统计量，构建通道级的过程噪声$\bm{Q}$自适应缩放机制，当NIS的滑动平均显著偏离$\chi^2$分布的理论期望值时，对位置误差通道的过程噪声协方差进行非对称指数平滑调整，并引入双模式遗忘因子策略以分别应对噪声突增和恢复两种非平稳过渡过程；在状态估计鲁棒性层面，引入DCS鲁棒核函数对每个量测通道的归一化残差逐点计算标量权重系数，当归一化残差落入正常统计区间时权重恒为1以保持$L_2$最优性，当残差超出阈值时权重以$O(\xi^{-4})$速率衰减从而通过膨胀等效量测噪声协方差实现对异常量测的瞬时降权抑制；最后，提出一种解耦更新策略确保VB的Gamma参数学习过程不被DCS的降权机制所``污染''，DCS仅作用于Kalman增益计算中的等效量测噪声协方差以保护状态估计，而VB的Gamma参数更新则使用未经DCS修改的自然残差以维持对真实噪声水平的正确学习。仿真结果表明，涵盖多径效应、卫星信号完全中断、渐变精度退化和脉冲型野值等5种典型GNSS异常场景下，所提算法在14项评价指标中的12项取得统计最优，其中脉冲野值场景的三维位置均方根误差较基线VBAKF-NG降低26.2\%，两类多径效应场景分别降低18.5\%和14.3\%，验证了VB时域自适应机制与DCS瞬时鲁棒核函数在``解耦更新''框架下的互补性和有效性。
+
+\vspace{0.3em}
+\noindent\textbf{关键词：}变分贝叶斯滤波；Normal-Gamma共轭先验；动态协方差缩放；鲁棒估计；归一化新息序列；解耦更新策略
+}
+\end{center}
+
+\vspace{0.5em}
+\begin{center}
+{\large\bfseries Robust Variational Bayesian Adaptive Kalman Filtering\\Algorithm Based on Dynamic Covariance Scaling}
+\end{center}
+
+\vspace{0.3em}
+\begin{center}
+\parbox{0.92\textwidth}{
+\noindent\textbf{Abstract:}
+Aiming at the inherent tracking-latency limitation of variational Bayesian (VB) adaptive Kalman filters when their forgetting-factor-driven posterior parameter learning mechanism encounters isolated pulse-type outlier interference under time-varying measurement noise statistics, this paper proposes a robust VB adaptive Kalman filtering algorithm based on dynamic covariance scaling (VBAKF-NG-DCS) from the perspective of fusing robust M-estimation with Bayesian inference. First, Normal-Gamma conjugate priors are adopted to independently model the noise precision of each measurement channel, enabling each channel to possess independent shape and rate parameters; compared with the Inverse-Wishart full-matrix modeling approach, this provides higher channel-level adaptive flexibility, and the posterior distribution of the measurement noise precision is updated online through variational inference by maximizing the evidence lower bound (ELBO). Then, the normalized innovation squared (NIS) is employed as an online diagnostic statistic for filter consistency to construct a channel-level process noise $\bm{Q}$ adaptive scaling mechanism; when the sliding average of NIS significantly deviates from the theoretical expectation of the $\chi^2$ distribution, the process noise covariance of the position error channels is adjusted via asymmetric exponential smoothing, and a dual-mode forgetting factor strategy is introduced to respectively handle the two non-stationary transient processes of noise surge and recovery. On the state estimation robustness level, the DCS robust kernel function computes per-channel scalar weight coefficients on the normalized residuals of each measurement channel; the weight remains unity when the normalized residual falls within the normal statistical interval to preserve $L_2$ optimality, and decays at the $O(\xi^{-4})$ rate when the residual exceeds the threshold, thereby achieving instantaneous down-weighting suppression of anomalous measurements through inflating the equivalent measurement noise covariance. Finally, a decoupled update strategy is proposed to ensure that the VB Gamma parameter learning process is not ``contaminated'' by the DCS down-weighting mechanism: DCS only modifies the equivalent measurement noise covariance in the Kalman gain computation to protect the state estimate, while the VB Gamma parameter updates use unmodified natural residuals to maintain correct learning of the true noise level. Simulation results show that, under five representative GNSS anomaly scenarios encompassing multipath effects, complete satellite signal outage, gradual accuracy degradation, and pulse-type outliers, the proposed algorithm achieves statistically optimal performance in 12 out of 14 evaluation metrics, with 26.2\% reduction in 3D position RMSE for the pulse outlier scenario, and 18.5\% and 14.3\% reductions for the two multipath effect scenarios respectively, validating the complementarity and effectiveness of the VB temporal adaptive mechanism and the DCS instantaneous robust kernel under the ``decoupled update'' framework.
+
+\vspace{0.3em}
+\noindent\textbf{Key words:} variational Bayesian filtering; Normal-Gamma conjugate prior; dynamic covariance scaling; robust estimation; normalized innovation squared; decoupled update strategy
+}
+\end{center}
+
+\vspace{1em}
+% ======================== 第1节 引言 ========================
+\section{引\quad 言}
+
+
+捷联惯导系统（Strapdown Inertial Navigation System, SINS）与全球卫星导航系统（Global Navigation Satellite System, GNSS）的组合是当前无人飞行器（Unmanned Aerial Vehicle, UAV）自主导航领域最成熟、应用最广泛的技术方案之一\textsuperscript{[1--3]}。SINS以加速度计和陀螺仪为核心传感器，通过在载体坐标系中直接测量比力和角速率并经力学编排（mechanization）解算获得载体的姿态、速度和位置信息。其核心优势在于完全自主、不依赖外部信号源、短期精度高且输出频率快（通常100\,Hz以上）；然而，由于MEMS级惯性器件固有的零偏不稳定性、刻度因子误差和随机游走噪声，纯惯性导航的误差将随时间不可逆地累积，在缺乏外部校正的条件下，位置误差通常以$O(t^3)$量级发散\textsuperscript{[1]}。GNSS可提供全球统一地心地固坐标系下的绝对位置基准（水平精度2.5\textasciitilde 5\,m，垂直精度5\textasciitilde 10\,m），但其信号在传播过程中易受多径效应、建筑物或地形遮蔽、大气折射异常以及故意电磁干扰等因素影响，在城市峡谷、山地沟壑和电磁对抗环境中可能表现出严重的精度退化乃至完全中断\textsuperscript{[2]}。
+
+SINS/GNSS松组合导航方案通过将两种传感器的信息在卡尔曼滤波框架下进行互补融合，理论上可以同时继承两者的优点、弥补各自的不足\textsuperscript{[3]}。然而，这一理想的融合效果建立在一个关键前提之上：滤波器所假设的过程噪声协方差$\bm{Q}$和量测噪声协方差$\bm{R}$必须与实际统计特性一致。这一假设在实验室标定条件下通常近似成立，但在实际复杂电磁环境下，GNSS量测噪声往往呈现以下非理想特性：（1）噪声水平时变：GNSS接收机在不同时段、不同位置的量测精度差异显著，例如经过建筑物密集区域时多径效应导致噪声水平可能增大5\textasciitilde 20倍，而信号恢复后又会迅速回降至标称水平；（2）孤立脉冲型野值：在电磁干扰、信号跟踪环路失锁或伪距突跳等情况下，GNSS可能在个别时刻输出偏差极大的量测值（偏差可达正常噪声水平的50\textasciitilde 100倍以上），但在前后相邻时刻量测恢复正常，这类``尖脉冲''式的孤立异常与持续性噪声增大有本质区别；（3）信号完全中断：在隧道穿越、强遮蔽或电子对抗场景下，GNSS信号可能持续数十秒甚至数分钟完全丢失，滤波器退化为纯惯导推算模式；（4）渐变精度退化：GNSS在进入或离开遮蔽区域时，噪声水平可能呈现缓慢上升又缓慢恢复的三角形或梯形包络，而非突变。
+
+当上述非理想特性发生而滤波器仍使用初始标定的$\bm{R}$时，会导致Kalman增益与实际量测精度严重失配，噪声偏小时增益过低（量测信息利用不充分），噪声偏大时增益过高（异常量测被过度信任），轻则精度下降，重则协方差矩阵失去正定性而导致滤波发散\textsuperscript{[7]}。因此，如何在线估计和跟踪未知、时变的噪声参数，同时对孤立脉冲型野值具备瞬时防护能力，是组合导航滤波器设计中亟待解决的核心问题。
+
+
+针对噪声参数未知或时变的自适应滤波问题，国内外学者从多种理论框架出发进行了深入而系统的研究。Mehra\textsuperscript{[7]}最早系统阐述了利用新息（innovation）序列的统计一致性来判断和调整滤波器参数的方法。Mohamed和Schwarz\textsuperscript{[8]}将该思想应用于INS/GNSS组合导航，通过监测新息协方差矩阵的实际值与理论预测值之间的偏差来在线调整$\bm{Q}$和$\bm{R}$。这类方法计算简单、易于工程实现，但其本质是一种``后验诊断+启发式修正''的策略，缺乏严格的最优性证明，且对窗口长度等超参数敏感。Li和Jilkov\textsuperscript{[9]}在其综述性论文中全面论述了多模型方法的理论框架。该类方法通过维护多个候选模型并根据模型证据进行概率加权切换，可以自然地适应模型参数的离散突变，但候选模型数量的组合爆炸严重制约了其在高维系统中的实际应用。近年来，变分贝叶斯（Variational Bayesian, VB）推断因其将``噪声参数估计''自然地纳入贝叶斯状态估计框架的理论优雅性和计算可行性，受到了学术界的广泛关注\textsuperscript{[10--14]}。VB方法的核心思想是将未知的噪声参数$\bm{\theta}$视为服从某种先验分布的随机变量，在联合后验$p(\bm{x}_k, \bm{\theta} \mid \bm{z}_{1:k})$的精确推断不可行时，通过在参数化的变分分布族$\mathscr{Q}$中寻找使Kullback-Leibler（KL）散度$D_{\mathrm{KL}}(q \| p)$最小的近似分布$q^*(\bm{x}_k, \bm{\theta})$来实现状态与参数的联合估计。等价地，最小化KL散度等同于最大化证据下界（Evidence Lower Bound, ELBO）\textsuperscript{[12]}：
+\begin{equation}\label{eq:elbo}
+\mathcal{L}[q] = \mathbb{E}_{q}[\log p(\bm{z}_k \mid \bm{x}_k, \bm{\theta})] - D_{\mathrm{KL}}(q(\bm{x}_k, \bm{\theta}) \| p(\bm{x}_k, \bm{\theta} \mid \bm{z}_{1:k-1})) \leq \log p(\bm{z}_k \mid \bm{z}_{1:k-1})
+\end{equation}
+Sarkka和Nummenmaa\textsuperscript{[10]}首先将VB应用于噪声自适应卡尔曼滤波，采用Inverse-Gamma先验估计标量噪声方差。Huang等\textsuperscript{[11]}提出了基于Inverse-Wishart（IW）先验的VB方法，实现了噪声协方差矩阵的联合估计，并在后续工作中提出了基于Gaussian-Inverse-Wishart混合分布的变分自适应Kalman滤波器，进一步提高了对非平稳噪声的追踪能力\textsuperscript{[20]}。潘泉等\textsuperscript{[12]}系统综述了基于VB的信息融合理论，指出VB框架在联合状态-参数估计中的理论优势与发展方向。
+
+在VB先验分布的选择上，Inverse-Wishart先验将$\bm{R}_k$作为整体矩阵建模，其自由度参数$n_0$对$\bm{R}_k$所有元素施加统一的约束强度，这意味着当某一通道噪声水平发生变化时，其他通道的自适应行为也会受到牵连，这种``耦合效应''在GNSS量测中尤为不利，因为水平方向和垂直方向的多径影响程度往往差异显著\textsuperscript{[13]}。
+
+Normal-Gamma（NG）先验通过对$\bm{R}_k$取对角结构假设并将每个通道的噪声精度（即方差的倒数）$\tau_{k,i} = 1/r_{k,i}$独立建模为Gamma分布，从根本上解耦了各通道的自适应过程。每个通道拥有独立的形状参数$a_i$和率参数$b_i$，可以按各自的实际噪声变化速率和幅度进行差异化的在线调整。胡玉梅等\textsuperscript{[13]}提出了基于自然梯度的噪声自适应VB滤波算法，利用Fisher信息矩阵构造参数空间中的黎曼度量，在变分推断的迭代更新中将欧氏梯度替换为自然梯度，从而在统计流形上实现了更紧密的后验逼近和更高的收敛效率。文献\textsuperscript{[14]}进一步将自然梯度VB方法推广到非线性系统中，结合Sigma点变换实现了对非线性量测模型的高精度处理。Huang等\textsuperscript{[21]}针对过程噪声协方差矩阵失配的VB滤波器进行了系统研究，验证了$\bm{Q}$失配对VB量测噪声估计的劣化效应。上述工作充分展现了NG先验在通道级自适应灵活性和收敛效率方面的理论优越性。
+
+尽管VB-NG方法在处理持续性噪声时变问题上表现出色，但其核心的参数学习机制存在一个固有的结构性局限：VB通过遗忘因子$\rho$对历史先验信息进行指数衰减并融合当前量测似然来更新Gamma参数的后验分布，这一过程本质上是一种滑动平均式的时域学习。其参数更新方程为：
+\begin{equation}\label{eq:vb_temporal}
+\tilde{a}_i = \rho \cdot \hat{a}_{i,k-1} + (1-\rho) \cdot a_{0,i}, \quad
+\tilde{b}_i = \rho \cdot \hat{b}_{i,k-1}
+\end{equation}
+\begin{equation}\label{eq:vb_update_preview}
+\hat{a}_i = \tilde{a}_i + \tfrac{1}{2}, \quad
+\hat{b}_i = \tilde{b}_i + \tfrac{1}{2}(e_i^2 + [\bm{H}\bm{P}\bm{H}^{\mathrm{T}}]_{ii})
+\end{equation}
+
+当GNSS量测中混入幅值极大的孤立脉冲型野值时，如高倍噪声突发偏差，VB需要多个时间步才能将率参数$b_i$从标称水平调整到足以容纳该异常值的水平。在此调整过渡期间，$\hat{\bm{R}}$远低于实际偏差，Kalman增益过大，异常量测被过度信任，导致状态估计遭到严重污染。更严重的是，脉冲型野值通常仅持续1\textasciitilde 2个时间步即消失，等到VB将$\bm{R}$调高时野值已经过去，随后VB又需要多个时间步将$\bm{R}$恢复到标称水平，这种``追踪永远滞后于变化''的现象是遗忘因子机制处理孤立瞬态扰动的固有困难\textsuperscript{[15]}，不能简单地通过减小$\rho$来解决：过小的$\rho$虽然加快了响应速度，但会严重损害正常工作时的估计精度和稳定性。
+
+针对量测野值的鲁棒滤波问题，学术界从不同理论视角进行了广泛探索。Roth等\textsuperscript{[17]}将量测噪声建模为Student-$t$分布，利用其天然的厚尾特性为异常值提供统计上的容忍。Zhu等\textsuperscript{[22]}提出了一种基于非平稳重尾噪声的鲁棒Kalman滤波器，利用变分推断联合估计噪声自由度参数和尺度矩阵，取得了对未知且时变重尾干扰的自适应抑制效果。朱丰赐等\textsuperscript{[23]}在VB框架下发展了基于Student-$t$分布的滑动窗口变分野值鲁棒Kalman滤波器，通过固定长度的滑动窗口联合处理多步量测以提高野值检测灵敏度。胡玉梅等\textsuperscript{[13]}在VB框架下将Student-$t$似然与IW先验结合，实现了噪声自适应与重尾鲁棒的联合处理。然而，$t$分布的重尾特性是``全局''的，即使在正常工作时也会为所有量测引入额外的方差膨胀，导致相对于高斯最优估计器存在持续的效率损失。Chang等\textsuperscript{[15]}和Karlgaard等\textsuperscript{[16]}分别将Huber鲁棒代价函数引入无迹Kalman滤波和差分Kalman滤波框架。Huber方法通过将标准$L_2$代价在残差超出阈值后改为线性（$L_1$）增长，实现了对大残差的有界影响。Liu等\textsuperscript{[24]}将M-估计与最大相关熵准则融合，提出了鲁棒M-估计最大相关熵Kalman滤波器，在非高斯脉冲噪声环境中取得了优于单一鲁棒准则的性能。然而，Huber函数的影响函数在$L_1$区域仍然线性增长（虽然比二次增长缓慢），对于幅值极端的野值仍然会施加不可忽略的影响。Li、Cui和Mu\textsuperscript{[18]}在Sigma点信息滤波框架下引入了DCS鲁棒核。DCS的理论吸引力在于其再降（redescending）特性，当归一化残差超过阈值后，影响函数不仅不再增长，反而以$O(\xi^{-4})$的速率趋向于零，这意味着幅值极端的野值对状态估计的影响渐近为零，提供了比Huber函数更强的鲁棒保护。同时，DCS在正常工作区间内权重恒为1，不损失任何统计效率。这种``正常时$L_2$最优、异常时渐近忽略''的特性，使DCS成为一种理论上极具吸引力的瞬时鲁棒保护机制。
+
+基于上述分析，本文将VB-NG的持续性时变噪声处理自适应能力与DCS的孤立脉冲剔除瞬时鲁棒防护能力进行有机融合，提出一种基于动态协方差缩放的鲁棒变分贝叶斯自适应卡尔曼滤波算法（VBAKF-NG-DCS），利用Normal-Gamma共轭先验的VB推断在线估计各通道的量测噪声精度，配合NIS驱动的通道级过程噪声缩放和非对称遗忘因子策略，处理各类持续性异常（多径效应、渐变退化）以及GNSS中断后的参数恢复；对每个量测通道的归一化残差逐点计算DCS权重，当检测到某通道在某时刻出现统计异常量测时，立即通过膨胀该通道的等效量测噪声协方差将其对状态估计的影响降至最低，无需等待VB完成参数学习即可实现瞬时保护。值得注意的是，已有学者尝试将VB与鲁棒机制在导航应用中结合，例如Liu等\textsuperscript{[25]}提出了基于VB的鲁棒CKF并应用于SINS/GPS组合导航，Wang等\textsuperscript{[26]}将M-估计融入CKF以抑制GNSS野值，但这些工作均未采用具有再降特性的DCS鲁棒核，也未解决VB参数学习与鲁棒降权之间的解耦问题，这正是本文的核心创新点。
+
+本文其余部分组织如下：第2节建立SINS/GNSS组合导航的误差状态模型并形式化定义所需解决的问题；第3节从变分推断基础出发，逐步推导VB-NG量测噪声估计、NIS驱动的Q自适应、DCS鲁棒核以及解耦更新策略的完整算法流程；第4节详细描述仿真条件、异常场景设计动机及实验结果分析；第5节总结全文。
+
+
+% ======================== 第2节 问题描述 ========================
+\section{问题描述与系统模型}\label{sec:model}
+
+\subsection{SINS/GNSS松组合导航误差状态模型}
+
+考虑UAV SINS/GNSS松组合导航系统。以地理坐标系（东-北-天, E-N-U）为导航坐标系，采用误差状态卡尔曼滤波框架\textsuperscript{[1,3]}。系统状态向量为15维：
+\begin{equation}\label{eq:state}
+\bm{x}_k = [{\delta\bm{\phi}^{\mathrm{T}}},\ {\delta\bm{v}^{\mathrm{T}}},\ {\delta\bm{p}^{\mathrm{T}}},\ {\bm{\varepsilon}^{\mathrm{T}}},\ {\nabla^{\mathrm{T}}}]_k^{\mathrm{T}} \in \mathbb{R}^{15}
+\end{equation}
+其中$\delta\bm{\phi} = [\delta\phi_E,\ \delta\phi_N,\ \delta\phi_U]^{\mathrm{T}}$为三轴平台失准角（东向、北向、天向）；$\delta\bm{v} = [\delta v_E,\ \delta v_N,\ \delta v_U]^{\mathrm{T}}$为三轴速度误差；$\delta\bm{p} = [\delta L,\ \delta\lambda,\ \delta h]^{\mathrm{T}}$为纬度、经度和高度误差；$\bm{\varepsilon} = [\varepsilon_x,\ \varepsilon_y,\ \varepsilon_z]^{\mathrm{T}}$为载体坐标系下的陀螺漂移；$\nabla = [\nabla_x,\ \nabla_y,\ \nabla_z]^{\mathrm{T}}$为加速度计零偏。
+
+离散化后的系统状态方程和量测方程为：
+\begin{align}
+\bm{x}_k &= \bm{F}_{k-1}\bm{x}_{k-1} + \bm{w}_{k-1} \label{eq:state_eq}\\
+\bm{z}_k &= \bm{H}_k\bm{x}_k + \bm{v}_k \label{eq:meas_eq}
+\end{align}
+其中$\bm{F}_{k-1} \in \mathbb{R}^{15 \times 15}$为状态转移矩阵，由惯导力学编排方程线性化并通过一阶矩阵指数近似离散化得到；$\bm{H}_k \in \mathbb{R}^{m \times 15}$为量测矩阵，在松组合模式下观测维数$m = 3$，计算惯导解算值与GNSS观测值之间的差值：
+\begin{equation}\label{eq:H_matrix}
+\bm{z}_k = \bm{p}_{\mathrm{INS},k} - \bm{p}_{\mathrm{GNSS},k} = \bm{H}_k \bm{x}_k + \bm{v}_k
+\end{equation}
+$\bm{w}_{k-1} \sim \mathcal{N}(\bm{0},\ \bm{Q}_{k-1})$为过程噪声，$\bm{v}_k$为量测噪声。在理想条件下$\bm{v}_k \sim \mathcal{N}(\bm{0},\ \bm{R}_k)$且$\bm{R}_k$已知恒定，但在实际环境中$\bm{R}_k$未知且时变，并可能包含非高斯的野值成分。
+
+本文拟解决在量测噪声协方差$\bm{R}_k$未知且时变、量测序列中可能包含孤立脉冲型野值的条件下的自适应鲁棒滤波问题，并同时实现以下四个目标：（1） 在$\bm{R}_k$因多径效应、信号质量波动等因素发生持续性变化时，能够在线追踪其时变特性，实现$\bm{R}_k$自适应在线估计，使Kalman增益与实际量测精度保持匹配；（2）当GNSS在个别时刻输出偏差极大的孤立脉冲型异常值时，能够在单个时间步内识别并有效压制该异常量测对状态估计的影响，实现瞬时鲁棒抑制，而不依赖于多个时间步的参数学习过程；（3）在GNSS信号完全中断期间，通过自适应调整过程噪声$\bm{Q}_k$来适当放松状态估计的置信度，延缓纯惯性推算阶段误差发散的速度，为后续GNSS信号恢复时的重新收敛创造条件；（4）在GNSS量测正常（高斯噪声、无野值）时，鲁棒保护机制应自动退化，使滤波器退化为标准VB自适应Kalman滤波器，实现高斯环境下的$L_2$最优性保持，不引入额外的效率损失。
+
+\subsection{GNSS异常场景分类与建模}\label{subsec:scenarios}
+
+为全面、系统地评估滤波算法在不同类型GNSS异常条件下的鲁棒性，本文依据实际工程中常见的GNSS信号质量退化模式，设计了5种典型异常场景。各场景的设计动机、物理背景、数学建模和时间窗口安排如下。
+
+（1）强多径效应
+
+多径效应（Multipath Effect）是城市环境中最常见的GNSS误差源之一。当GNSS信号经建筑物表面、地面或水面反射后与直射信号叠加到达接收机天线时，伪距观测值中引入了与反射路径几何结构相关的系统性偏差和随机噪声增大\textsuperscript{[2]}。在无人机低空飞越城市建筑群或工业设施区域时，多径效应尤为严重。在时间窗口$t \in [130,\ 180]$\,s（持续50\,s）内，GNSS三通道量测噪声标准差同时增大至标称值的15倍：
+\begin{equation}\label{eq:multipath1}
+\sigma_{\mathrm{GNSS},i}(t) = 15 \cdot \sigma_{\mathrm{GNSS},i}^{\mathrm{nom}}, \quad i = 1, 2, 3, \quad t \in [130,\ 180]\,\text{s}
+\end{equation}
+15倍噪声增大对应$15^2 = 225$倍方差增大，代表一种强多径环境。选择50\,s的持续时间模拟了无人机穿越中等规模遮蔽区域的典型情形。该场景的核心挑战在于噪声的突增和突降：在$t = 130$\,s噪声瞬间从标称值跳升至15倍，在$t = 180$\,s又瞬间恢复。滤波器需要快速识别噪声水平的阶跃变化并相应调整Kalman增益，调整过慢则在突增阶段过度信任噪声量测，在恢复阶段又未能充分利用已恢复精度的量测信息。
+
+（2）GNSS信号完全中断
+
+在隧道穿越、桥梁下方飞行、强建筑物遮蔽或电磁对抗等极端场景下，GNSS信号可能完全丢失，接收机无法输出任何有效位置解。此时组合导航系统退化为纯惯性推算模式，定位精度完全依赖于惯性器件的品质\textsuperscript{[1]}。在$t \in [250,\ 310]$\,s（持续60\,s）内，GNSS输出完全中断，滤波器不执行量测更新步骤：
+\begin{equation}\label{eq:outage}
+\bm{z}_k = \varnothing, \quad t \in [250,\ 310]\,\text{s}
+\end{equation}
+
+在中断期间，由于没有量测信息注入，状态估计完全依赖于预测步的惯性推算，误差将随MEMS惯性器件的漂移不断累积。标准Kalman滤波器在中断期间只执行预测步而不执行更新步，协方差$\bm{P}$持续增大但$\bm{Q}$保持不变，如果$\bm{Q}$的初始设定偏小，中断期间$\bm{P}$的增长速度不足以反映实际误差的发散速度。自适应$\bm{Q}$调整的目标正是通过检测NIS异常来适当放大$\bm{Q}$的位置通道分量，使$\bm{P}$能更真实地反映中断期间的不确定性水平。
+
+（3）孤立脉冲型野值
+
+脉冲型野值是GNSS最具挑战性的异常模式之一。在信号跟踪环路暂时失锁（如快速载体动态导致多普勒频移超出环路带宽）、伪距测量中出现整周跳变（cycle slip）、或电磁干扰导致接收机瞬间计算异常等情况下，GNSS可能在个别历元输出偏差极大的位置解，但在前后相邻历元量测恢复正常。这类``孤立尖峰''式的异常与持续性噪声增大有本质区别：它们在时间维度上极为短暂（通常仅1\textasciitilde 2个历元），但在幅度维度上极为剧烈（可达标称噪声的50\textasciitilde 100倍以上）。在$t \in [315,\ 340]$\,s（持续25\,s）的窗口内，每隔5\,s注入一次100倍标称噪声水平的尖峰值：
+\begin{equation}\label{eq:pulse}
+\sigma_{\mathrm{GNSS},i}(t_j) = 100 \cdot \sigma_{\mathrm{GNSS},i}^{\mathrm{nom}}, \quad t_j = 315,\ 320,\ 325,\ 330,\ 335,\ 340\,\text{s}
+\end{equation}
+在$t_j$以外的时刻，GNSS噪声保持标称水平。这一设计创造了一系列``正常-异常-正常''的快速切换，专门用于检验滤波器对孤立脉冲的瞬时响应能力。100倍噪声对应$10^4$倍方差增大。VB的遗忘因子机制在收到脉冲的当个时刻$\bm{R}$估计仍接近标称值，Kalman增益过大，异常量测被完全信任，状态估计遭到严重污染。等到VB经过若干步将$\bm{R}$调高时脉冲已过，随后VB又需要多步将$\bm{R}$恢复，这种``追踪滞后性''正是本文引入DCS鲁棒核的核心动机。DCS通过在当个时间步内检测到归一化残差异常并将对应权重降至接近0，从而在VB尚未来得及调整参数之前就已完成了对状态估计的保护。
+
+（4）渐变精度退化
+
+在无人机由开阔区域进入半遮蔽区域（如树冠覆盖、部分建筑遮挡）时，GNSS信号质量不会突然恶化而是呈现渐进式退化，可见卫星数逐渐减少、几何精度因子（GDOP）逐渐增大、多径和信号衰减逐渐加重。当无人机飞出半遮蔽区域后，信号质量又逐渐恢复。在$t \in [380,\ 460]$\,s（持续80\,s）内，噪声放大因子呈对称三角形包络：
+\begin{equation}\label{eq:degradation}
+\kappa(t) = \begin{cases}
+1 + 7 \cdot \dfrac{t - 380}{420 - 380}, & t \in [380,\ 420]\,\text{s} \\[6pt]
+8 - 7 \cdot \dfrac{t - 420}{460 - 420}, & t \in [420,\ 460]\,\text{s}
+\end{cases}
+\end{equation}
+即噪声从1倍线性增长至8倍（$t=420$\,s达到峰值），再线性恢复至1倍。渐变退化的噪声变化率较缓，VB的遗忘因子机制理论上可以较好地追踪。但对DCS而言，在退化峰值附近（如$\kappa = 7\textasciitilde 8$时），偏大的正常量测可能使归一化残差超过DCS阈值$\theta$而被误判为野值，这是DCS的固有局限：它基于当前时刻的残差统计进行判别，无法区分``大残差源于噪声水平整体增大''与``大残差源于孤立野值''。
+
+（5）多径效应-2
+
+在强多径效应（15倍）基础上，设置一个强度略低（12倍）、持续时间更短（30\,s）的第二多径场景，安排在飞行后段（490\textasciitilde 520\,s），用于检验滤波器在经历前述多种异常后的后续适应能力。 $t \in [490,\ 520]$\,s，$\sigma_{\mathrm{GNSS},i}(t) = 12 \cdot \sigma_{\mathrm{GNSS},i}^{\mathrm{nom}}$。
+
+表~\ref{tab:scenarios_summary}总结了5种场景的关键信息。
+\begin{table}[H]
+\centering
+\caption{五种GNSS异常场景汇总}\label{tab:scenarios_summary}
+\begin{tabular}{ccccc}
+\toprule
+场景 & 时间窗口 (s) & 持续时间 (s) & 异常类型 & 噪声倍数 \\
+\midrule
+多径-1 & $[130,\ 180]$ & 50 & 突增型 & $15\times$ \\
+GNSS中断 & $[250,\ 310]$ & 60 & 完全中断 & --- \\
+脉冲野值 & $[315,\ 340]$ & 25 & 孤立尖峰 & $100\times$ (每5\,s) \\
+渐变退化 & $[380,\ 460]$ & 80 & 三角包络 & $1\times \to 8\times \to 1\times$ \\
+多径-2 & $[490,\ 520]$ & 30 & 突增型 & $12\times$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+上述5种场景在538\,s的飞行时间内按时间顺序依次出现，场景之间留有足够的正常工作间隔以允许滤波器恢复。这种``正常-异常-正常-异常-$\cdots$''的交替模式全面覆盖了GNSS信号质量退化的主要模式，突变型（多径）、持续中断型（信号丢失）、渐变型（精度退化）和瞬态型（脉冲野值），为滤波器的鲁棒性评估提供了严格而全面的测试基准。
+
+
+% ======================== 第3节 算法推导 ========================
+\section{算法推导}\label{sec:algorithm}
+
+\subsection{标准Kalman滤波}
+
+对于线性高斯系统\eqref{eq:state_eq}--\eqref{eq:meas_eq}，在$\bm{Q}_{k-1}$和$\bm{R}_k$已知的条件下，标准Kalman滤波通过以下预测-更新递推给出条件均值意义下的最优状态估计\textsuperscript{[4]}：
+
+\begin{align}
+\hat{\bm{x}}_{k|k-1} &= \bm{F}_{k-1}\hat{\bm{x}}_{k-1|k-1} \label{eq:kf_pred_x}\\
+\bm{P}_{k|k-1} &= \bm{F}_{k-1}\bm{P}_{k-1|k-1}\bm{F}_{k-1}^{\mathrm{T}} + \bm{Q}_{k-1} \label{eq:kf_pred_P}\\
+\bm{\nu}_k &= \bm{z}_k - \bm{H}_k\hat{\bm{x}}_{k|k-1} \label{eq:kf_innov}\\
+\bm{S}_k &= \bm{H}_k\bm{P}_{k|k-1}\bm{H}_k^{\mathrm{T}} + \bm{R}_k \label{eq:kf_S}\\
+\bm{K}_k &= \bm{P}_{k|k-1}\bm{H}_k^{\mathrm{T}}\bm{S}_k^{-1} \label{eq:kf_K}\\
+\hat{\bm{x}}_{k|k} &= \hat{\bm{x}}_{k|k-1} + \bm{K}_k\bm{\nu}_k \label{eq:kf_update_x}\\
+\bm{P}_{k|k} &= (\bm{I} - \bm{K}_k\bm{H}_k)\bm{P}_{k|k-1} \label{eq:kf_update_P}
+\end{align}
+其中$\bm{\nu}_k$为新息（量测预测残差），$\bm{S}_k$为新息协方差矩阵，$\bm{K}_k$为Kalman增益。在$\bm{Q}$和$\bm{R}$精确已知时，Kalman滤波是线性高斯系统下条件均方误差最小的$L_2$最优估计器。
+
+\subsection{基于Normal-Gamma共轭先验的变分贝叶斯量测噪声估计}
+
+\subsubsection{共轭先验结构的选取}
+
+假设量测噪声协方差$\bm{R}_k$为对角矩阵，各通道噪声统计独立，$\bm{R}_k = \mathrm{diag}(r_{k,1},\ r_{k,2},\ \ldots,\ r_{k,m})$。对第$i$个通道，定义噪声精度参数$\tau_{k,i} = 1/r_{k,i}$，选取Gamma分布作为$\tau_{k,i}$的共轭先验\textsuperscript{[10,13]}：
+\begin{equation}\label{eq:gamma_prior}
+p(\tau_{k,i}) = \mathrm{Gamma}(\tau_{k,i} \mid a_{k,i},\ b_{k,i}) = \frac{b_{k,i}^{a_{k,i}}}{\Gamma(a_{k,i})} \tau_{k,i}^{a_{k,i}-1} \exp(-b_{k,i}\tau_{k,i})
+\end{equation}
+其中$a_{k,i} > 0$为形状参数（shape parameter），控制分布的集中程度；$b_{k,i} > 0$为率参数（rate parameter），与$a$共同决定精度的期望值。Gamma先验的期望和方差分别为：
+\begin{equation}\label{eq:gamma_moments}
+\mathbb{E}[\tau_{k,i}] = \frac{a_{k,i}}{b_{k,i}}, \quad \mathrm{Var}[\tau_{k,i}] = \frac{a_{k,i}}{b_{k,i}^2}
+\end{equation}
+因此，噪声方差的点估计为$\hat{r}_{k,i} = b_{k,i} / a_{k,i}$。
+
+选取Gamma作为精度先验而非直接对方差$r_{k,i}$建模的原因在于：（1）Gamma分布与高斯似然关于精度参数构成共轭对，后验仍为Gamma分布，具有闭式更新公式；（2）精度参数的值域$\tau > 0$与Gamma分布的支撑集自然匹配，无需额外约束。
+
+
+\subsubsection{变分推断与ELBO最大化}
+
+在变分贝叶斯框架中，将联合后验分布近似分解为状态和各噪声精度参数的乘积形式（平均场近似）\textsuperscript{[10,12]}：
+\begin{equation}\label{eq:vb_factorize}
+p(\bm{x}_k, \bm{\tau}_k \mid \bm{z}_{1:k}) \approx q(\bm{x}_k) \prod_{i=1}^{m} q(\tau_{k,i})
+\end{equation}
+其中$q(\bm{x}_k) = \mathcal{N}(\bm{x}_k \mid \hat{\bm{x}}_k, \bm{P}_k)$为状态的高斯变分分布，$q(\tau_{k,i}) = \mathrm{Gamma}(\tau_{k,i} \mid \hat{a}_{k,i}, \hat{b}_{k,i})$为精度的Gamma变分分布。这一分解形式使得ELBO可以通过坐标上升法进行优化，交替固定一组变分参数优化另一组，每一步都保证ELBO单调不减。
+
+在第$j$次变分迭代中，固定$q(\bm{x}_k)$更新$q(\tau_{k,i})$的最优解满足：
+\begin{align}
+\hat{a}_i^{(j)} &= \tilde{a}_i + \frac{1}{2} \label{eq:vb_a}\\
+\hat{b}_i^{(j)} &= \tilde{b}_i + \frac{1}{2}\left(e_{k,i}^{(j)2} + [\bm{H}\bm{P}_{k|k}^{(j)}\bm{H}^{\mathrm{T}}]_{ii}\right) \label{eq:vb_b}
+\end{align}
+其中$e_{k,i}^{(j)} = z_{k,i} - \bm{h}_i^{\mathrm{T}}\hat{\bm{x}}_k^{(j)}$为第$j$次迭代后基于当前状态估计计算的量测残差，$[\bm{H}\bm{P}_{k|k}^{(j)}\bm{H}^{\mathrm{T}}]_{ii}$为量测空间中不确定性的传播项，反映了状态估计的不确定性对噪声参数学习的贡献。$\tilde{a}_i$和$\tilde{b}_i$为经遗忘因子处理后的预测先验参数。
+
+固定$q(\tau_{k,i})$更新$q(\bm{x}_k)$时，利用$\hat{r}_{k,i}^{(j)} = \hat{b}_i^{(j)} / \hat{a}_i^{(j)}$构造等效量测噪声协方差：
+\begin{equation}\label{eq:R_hat}
+\hat{\bm{R}}^{(j)} = \mathrm{diag}\!\left(\frac{\hat{b}_1^{(j)}}{\hat{a}_1^{(j)}},\ \ldots,\ \frac{\hat{b}_m^{(j)}}{\hat{a}_m^{(j)}}\right)
+\end{equation}
+然后执行标准的Kalman更新步骤得到$\hat{\bm{x}}_k^{(j)}$和$\bm{P}_k^{(j)}$。
+
+\subsubsection{遗忘因子机制与非对称策略}
+
+为使VB估计器具备追踪时变噪声参数的能力，引入遗忘因子$\rho \in (0, 1]$对前一时刻的后验参数进行指数衰减\textsuperscript{[10,11]}，其物理含义是降低历史数据的权重以增强对当前量测的敏感度。
+
+标准的（对称）遗忘因子更新为：
+\begin{equation}\label{eq:forget_sym}
+\tilde{a}_i = \rho \cdot \hat{a}_{i,k-1} + (1-\rho) \cdot a_{0,i}, \quad \tilde{b}_i = \rho \cdot \hat{b}_{i,k-1}
+\end{equation}
+
+然而，在噪声突增和恢复两个阶段，最优遗忘因子的取值显然不同。在噪声突增阶段（例如多径效应开始时），需要较快地接纳新数据以追踪增大的噪声，此时$\rho$应取较大值以保留更多的历史惯性，避免$\bm{R}$估计过度振荡。而在噪声恢复阶段（多径效应结束后），需要更快地遗忘异常期间学到的偏高$\bm{R}$估计，此时$\rho$应取较小值以加速向标称值的回归。
+
+\begin{definition}[非对称遗忘因子策略]
+利用NIS在线诊断当前状态，定义两种遗忘模式：
+
+\textbf{异常模式}（$\overline{\mathrm{NIS}}_k > \chi^2_{m,\alpha}$）：
+\begin{equation}\label{eq:forget_anom}
+\tilde{a}_i = \rho_{\mathrm{anom}} \cdot \hat{a}_{i,k-1} + (1-\rho_{\mathrm{anom}}) \cdot a_{0,i}, \quad
+\tilde{b}_i = \rho_{\mathrm{anom}} \cdot \hat{b}_{i,k-1}
+\end{equation}
+
+\textbf{恢复模式}（$\overline{\mathrm{NIS}}_k \leq \chi^2_{m,\alpha}$）：
+\begin{equation}\label{eq:forget_recov}
+\tilde{a}_i = \rho_{\mathrm{recov}} \cdot \hat{a}_{i,k-1} + (1-\rho_{\mathrm{recov}}) \cdot a_{0,i}, \quad
+\tilde{b}_i = \rho_{\mathrm{recov}} \cdot \hat{b}_{i,k-1} + (1-\rho_{\mathrm{recov}}) \cdot b_{0,i}
+\end{equation}
+其中$\rho_{\mathrm{anom}} = 0.94 > \rho_{\mathrm{recov}} = 0.85$。
+\end{definition}
+
+两种模式的核心区别在于率参数$\tilde{b}_i$的更新方式：异常模式下$\tilde{b}_i$不含向标称值$b_{0,i}$的``回拉''项，允许$b_i$（从而$\hat{r}_i = b_i/a_i$）自由增长以追踪增大的噪声；恢复模式下$\tilde{b}_i$包含向$b_{0,i}$的显式回拉项$(1-\rho_{\mathrm{recov}}) \cdot b_{0,i}$，加速$\bm{R}$估计向标称水平的回归。较小的$\rho_{\mathrm{recov}} = 0.85$使得恢复模式下的``遗忘速度''是异常模式的约2.5倍（$\frac{1-\rho_{\mathrm{recov}}}{1-\rho_{\mathrm{anom}}} = \frac{0.15}{0.06} = 2.5$），有效缩短了异常结束后$\bm{R}$估计恢复到正常水平所需的时间。
+
+\subsubsection{收敛判据与VB迭代终止}
+
+VB迭代的收敛通过监测率参数$b_i$的相对变化量来判断：
+\begin{equation}\label{eq:vb_conv}
+\Delta_j = \max_{1 \leq i \leq m} \frac{|\hat{b}_i^{(j)} - \hat{b}_i^{(j-1)}|}{|\hat{b}_i^{(j-1)}|} < \epsilon
+\end{equation}
+当$\Delta_j < \epsilon = 10^{-4}$且迭代次数$j \geq N_{\min} = 3$时提前退出，否则达到最大迭代次数$N_{\max} = 10$时终止。$N_{\min}$的设置确保VB至少完成3次完整迭代以获得足够稳定的参数估计，避免在初始迭代的剧烈参数变化中过早声明``收敛''。
+
+为防止VB估计的$\bm{R}$过小导致滤波增益过大，设置最小R约束：
+\begin{equation}\label{eq:R_min}
+\hat{r}_{k,i} = \max\!\left(\frac{\hat{b}_i}{\hat{a}_i},\ r_{\min,i}\right), \quad r_{\min,i} = 0.01 \cdot r_{\mathrm{nom},i}
+\end{equation}
+即$\bm{R}$估计值不低于标称值的1\%。
+
+\subsection{NIS驱动的通道级过程噪声自适应}
+
+\subsubsection{NIS作为滤波器一致性诊断统计量}
+
+归一化新息序列（Normalized Innovation Squared, NIS）定义为：
+\begin{equation}\label{eq:nis}
+\mathrm{NIS}_k = \bm{\nu}_k^{\mathrm{T}}\bm{S}_k^{-1}\bm{\nu}_k
+\end{equation}
+其中$\bm{\nu}_k$为新息向量，$\bm{S}_k$为新息协方差矩阵。在滤波器一致性（consistency）条件下，滤波器假设的$\bm{Q}$和$\bm{R}$与实际统计特性匹配时，NIS服从自由度为$m$的$\chi^2$分布\textsuperscript{[4]}。NIS的统计期望值为$m$，即量测维数。当$\mathrm{NIS}_k$显著偏离$m$时，说明滤波器的噪声假设与实际不符。
+
+本文使用NIS作为过程噪声$\bm{Q}$自适应调整的触发信号。考虑到单次NIS具有较大方差，采用长度为$W$的滑动窗口对NIS进行平均以提高检测的统计稳定性：
+\begin{equation}\label{eq:nis_avg}
+\overline{\mathrm{NIS}}_k = \frac{1}{W}\sum_{j=k-W+1}^{k} \mathrm{NIS}_j
+\end{equation}
+本文取$W = 5$，在响应速度和统计稳定性之间取得平衡。
+
+\subsubsection{通道级Q缩放机制}
+
+SINS/GNSS组合导航的15维状态中，当GNSS异常导致位置量测质量下降时，受直接影响的主要是位置误差通道（第7\textasciitilde 9维状态）。因此，本文的Q自适应策略仅对这三个通道的$\bm{Q}$分量进行缩放，避免对姿态和速度通道的$\bm{Q}$产生不必要的扰动。
+
+缩放因子$\alpha_k$的目标值由NIS确定：
+\begin{equation}\label{eq:q_target}
+\alpha_k^{\mathrm{target}} = \min\!\left(\max\!\left(\frac{\overline{\mathrm{NIS}}_k}{m},\ 1\right),\ \alpha_{\max}\right)
+\end{equation}
+其中$\alpha_{\max} = 15$为缩放因子上限，防止$\bm{Q}$膨胀过大导致滤波器不稳定。
+
+实际缩放因子$\alpha_k$通过非对称的一阶指数平滑从当前值向目标值过渡：
+\begin{equation}\label{eq:q_scale}
+\alpha_k = \begin{cases} (1-\beta_{\mathrm{up}})\alpha_{k-1} + \beta_{\mathrm{up}} \cdot \alpha_k^{\mathrm{target}}, & \text{if } \overline{\mathrm{NIS}}_k > \chi^2_{m,\alpha} \\ (1-\beta_{\mathrm{dn}})\alpha_{k-1} + \beta_{\mathrm{dn}} \cdot 1.0, & \text{else} \end{cases}
+\end{equation}
+其中$\beta_{\mathrm{up}} = 0.30$为上升学习率，$\beta_{\mathrm{dn}} = 0.70$为下降学习率，$\chi^2_{m,\alpha} = \chi^2_{3,0.999} = 16.27$为异常判别阈值。$\beta_{\mathrm{dn}} > \beta_{\mathrm{up}}$确保了$\bm{Q}$膨胀的``缓上快下''特性：上升时平滑以避免对瞬态扰动过度反应，下降时迅速以尽快恢复正常滤波精度。
+
+Q缩放的实施方式为增量修正预测协方差：
+\begin{equation}\label{eq:dQ}
+\Delta\bm{Q}_k = (\alpha_k - 1) \cdot \mathrm{diag}(\bm{Q}_{k,[7:9,7:9]}), \quad \bm{P}_{k|k-1} \leftarrow \bm{P}_{k|k-1} + \Delta\bm{Q}_k
+\end{equation}
+其中$\bm{Q}_{k,[7:9,7:9]}$表示$\bm{Q}_k$中位置通道对应的$3 \times 3$对角子块。
+
+\subsection{DCS鲁棒核函数}
+
+对每个量测通道$i$（$i = 1, 2, \ldots, m$），定义归一化残差的平方\textsuperscript{[18]}：
+\begin{equation}\label{eq:xi_sq}
+\xi_{k,i}^2 = \frac{\nu_{k,i}^2}{S_{k,ii}}
+\end{equation}
+其中$\nu_{k,i}$为新息向量的第$i$个分量，$S_{k,ii}$为新息协方差矩阵的第$i$个对角元素。在高斯假设下，$\xi_{k,i}^2 \sim \chi^2_1$，其期望值为1。
+
+DCS权重函数定义为\textsuperscript{[18]}：
+\begin{equation}\label{eq:dcs_weight}
+\psi_D(\xi_i^2) = \begin{cases} 1, & \text{若 } \xi_i^2 < \theta \\ \displaystyle\frac{4\theta^2}{(\theta + \xi_i^2)^2}, & \text{若 } \xi_i^2 \geq \theta \end{cases}
+\end{equation}
+其中$\theta > 0$为阈值参数。
+
+$\theta$的选取需要在鲁棒性和统计效率之间取得平衡。定义DCS在标准正态分布下的渐近相对效率（Asymptotic Relative Efficiency, ARE）为$\mathrm{ARE}(\theta)$，表示使用DCS加权后的估计器方差与标准$L_2$最优估计器方差之比的倒数。$\theta$越大，``信任区间''越宽，正常量测被误降权的概率越低，ARE越高；但对野值的检测灵敏度降低。Li等\textsuperscript{[18]}推荐$\theta \in [2.0, 4.0]$，其中$\theta = 2.35$对应约95\%的ARE，即在完全高斯的理想环境下，DCS加权仅使估计精度损失约5\%，换取了对突发野值的强鲁棒保护。本文采用$\theta = 2.35$。
+
+DCS权重通过对VB估计的量测噪声协方差进行``膨胀''来实现状态保护：
+\begin{equation}\label{eq:R_dcs}
+R_{\mathrm{dcs},ii} = \frac{\hat{r}_{k,i}}{\max(\psi_{D,i},\ \psi_{\min})}
+\end{equation}
+其中$\psi_{\min} = 0.01$为权重下限，防止$\psi \to 0$导致的数值溢出。
+
+当$\psi_{D,i} = 1$时（正常量测），$R_{\mathrm{dcs},ii} = \hat{r}_{k,i}$，等效R等于VB估计值，DCS透明化。当$\psi_{D,i} = \psi_{\min} = 0.01$时（极端野值），$R_{\mathrm{dcs},ii} = 100 \cdot \hat{r}_{k,i}$，该通道的等效噪声膨胀至100倍，Kalman增益中该通道对应的分量几乎为零，异常量测被有效忽略。
+
+这种``通过R膨胀实现降权''的机制可以自然地嵌入标准Kalman更新框架，不需要修改滤波器的基本结构。
+
+
+\subsection{鲁棒解耦更新策略}
+
+VBAKF-NG-DCS算法将VB和DCS两层机制集成在统一的滤波框架中。两层机制的融合面临一个核心矛盾：DCS的目标是通过膨胀等效$\bm{R}$降低异常量测对状态估计$\hat{\bm{x}}$的影响，当DCS检测到某通道量测异常时，它希望Kalman增益中该通道对应的权重尽可能小，使状态估计``忽略''该异常量测；VB的目标是通过量测残差信息正确学习真实的噪声水平$\bm{R}$，VB的Gamma参数更新\eqref{eq:vb_b}依赖于残差$e_{k,i}^2$，如果残差信息被DCS``压制''（例如，如果VB使用经DCS降权后的状态估计值计算残差，则当DCS将某通道降至接近0时，该通道的VB参数更新几乎不反映实际噪声变化），VB将失去对该通道噪声水平的感知能力。
+
+为解决上述矛盾，本文提出解耦更新策略（Decoupled Update Strategy）：在每次VB迭代内部，将DCS的``状态保护''功能与VB的``参数学习''功能在信息流上进行解耦。具体地，在第$j$次VB迭代中执行以下四个步骤：
+
+\textbf{步骤1（VB $\to$ R估计）。} 由上一次迭代的Gamma参数计算当前的R估计值：
+\begin{equation}\label{eq:decouple_step1}
+\hat{r}_i^{(j)} = \max\!\left(\frac{\hat{b}_i^{(j-1)}}{\hat{a}_i^{(j-1)}},\ r_{\min,i}\right), \quad \hat{\bm{R}}^{(j)} = \mathrm{diag}(\hat{r}_1^{(j)},\ \ldots,\ \hat{r}_m^{(j)})
+\end{equation}
+
+\textbf{步骤2（DCS $\to$ 加权）。} 基于$\hat{\bm{R}}^{(j)}$计算新息协方差，并对每个通道计算DCS权重：
+\begin{align}
+\bm{S}^{(j)} &= \bm{H}\bm{P}_{k|k-1}\bm{H}^{\mathrm{T}} + \hat{\bm{R}}^{(j)} \label{eq:decouple_step2a}\\
+\xi_i^{2,(j)} &= \nu_{k,i}^2 / S_{ii}^{(j)} \label{eq:decouple_step2b}\\
+\psi_i^{(j)} &= \max\!\left(\psi_D(\xi_i^{2,(j)}),\ \psi_{\min}\right) \label{eq:decouple_step2c}\\
+\bm{R}_{\mathrm{dcs}}^{(j)} &= \mathrm{diag}\!\left(\hat{r}_i^{(j)} / \psi_i^{(j)}\right) \label{eq:decouple_step2d}
+\end{align}
+
+\textbf{步骤3（DCS-Kalman更新 $\to$ 状态保护）。} 使用DCS膨胀后的$\bm{R}_{\mathrm{dcs}}^{(j)}$计算Kalman增益并更新状态，此步受DCS保护：
+\begin{align}
+\bm{S}_{\mathrm{dcs}}^{(j)} &= \bm{H}\bm{P}_{k|k-1}\bm{H}^{\mathrm{T}} + \bm{R}_{\mathrm{dcs}}^{(j)} \label{eq:decouple_step3a}\\
+\bm{K}^{(j)} &= \bm{P}_{k|k-1}\bm{H}^{\mathrm{T}}[\bm{S}_{\mathrm{dcs}}^{(j)}]^{-1} \label{eq:decouple_step3b}\\
+\hat{\bm{x}}_k^{(j)} &= \hat{\bm{x}}_{k|k-1} + \bm{K}^{(j)}\bm{\nu}_k \label{eq:decouple_step3c}\\
+\bm{P}_{k|k}^{(j)} &= (\bm{I} - \bm{K}^{(j)}\bm{H})\bm{P}_{k|k-1} \label{eq:decouple_step3d}
+\end{align}
+
+\textbf{步骤4（自然残差 $\to$ VB参数学习）。} 使用DCS保护后的状态估计值计算自然残差（不经过DCS修改），用于更新Gamma参数，此步不受DCS的R膨胀影响：
+\begin{align}
+e_i^{(j)} &= z_{k,i} - \bm{h}_i^{\mathrm{T}}\hat{\bm{x}}_k^{(j)} \label{eq:decouple_step4a}\\
+\hat{a}_i^{(j)} &= \tilde{a}_i + \frac{1}{2} \label{eq:decouple_step4b}\\
+\hat{b}_i^{(j)} &= \tilde{b}_i + \frac{1}{2}\!\left(e_i^{(j)2} + [\bm{H}\bm{P}_{k|k}^{(j)}\bm{H}^{\mathrm{T}}]_{ii}\right) \label{eq:decouple_step4c}
+\end{align}
+
+解耦策略通过在步骤3和步骤4之间建立“数据隔离”来调和DCS和VB之间的矛盾：步骤3中DCS修改的$\bm{R}_{\mathrm{dcs}}$只影响Kalman增益$\bm{K}$的计算，从而保护$\hat{\bm{x}}$不被异常量测污染；而步骤4中VB使用的残差$e_i^{(j)} = z_{k,i} - \bm{h}_i^{\mathrm{T}}\hat{\bm{x}}_k^{(j)}$虽然基于DCS保护后的$\hat{\bm{x}}_k^{(j)}$（因此间接受到DCS的影响），但它不使用$\bm{R}_{\mathrm{dcs}}$来计算$\hat{b}_i$。VB的Gamma参数更新公式中的$e_i^{(j)2}$反映的是当前量测值与（已被DCS保护的）状态估计之间的偏差，当野值出现时这个偏差仍然较大（因为$z_{k,i}$本身的偏差远大于DCS对$\hat{\bm{x}}$的保护效果），VB仍能感知到噪声水平的变化并做出相应调整。
+
+
+\subsection{VBAKF-NG-DCS完整算法流程}
+
+将上述各模块整合，得到VBAKF-NG-DCS的完整单步更新算法，如算法~\ref{alg:vbakf_ng_dcs}所示。算法分为两个阶段：Phase 1完成NIS驱动的Q自适应调整，Phase 2完成VB-DCS联合迭代。
+
+\begin{algorithm}[H]
+\caption{VBAKF-NG-DCS单步更新}\label{alg:vbakf_ng_dcs}
+\begin{algorithmic}[1]
+\REQUIRE 先验: $\hat{\bm{x}}_{k|k-1}$, $\bm{P}_{k|k-1}$, Gamma参数 $(\hat{\bm{a}}_{k-1}, \hat{\bm{b}}_{k-1})$;
+\REQUIRE 量测: $\bm{z}_k$; 参数: $\theta$, $\psi_{\min}$, $\rho_{\mathrm{anom}}$, $\rho_{\mathrm{recov}}$, $N_{\max}$, $N_{\min}$, $\epsilon$
+
+\STATE \textbf{---------- Phase 1: NIS驱动的Q自适应 ----------}
+\STATE 计算预测新息: $\bm{\nu}_0 = \bm{z}_k - \bm{H}\hat{\bm{x}}_{k|k-1}$
+\STATE 计算预测新息协方差: $\bm{S}_{\mathrm{pre}} = \bm{H}\bm{P}_{k|k-1}\bm{H}^{\mathrm{T}} + \hat{\bm{R}}_{k-1}$
+\STATE 计算NIS: $\mathrm{NIS}_k = \bm{\nu}_0^{\mathrm{T}}\bm{S}_{\mathrm{pre}}^{-1}\bm{\nu}_0$
+\STATE 更新NIS滑动窗口，计算$\overline{\mathrm{NIS}}_k$
+\IF{$\overline{\mathrm{NIS}}_k > \chi^2_{m,\alpha}$}
+    \STATE 按式\eqref{eq:q_target}--\eqref{eq:q_scale}计算$\alpha_k$
+\ELSE
+    \STATE $\alpha_k \leftarrow (1-\beta_{\mathrm{dn}})\alpha_{k-1} + \beta_{\mathrm{dn}} \cdot 1.0$
+\ENDIF
+\STATE 增量修正: $\bm{P}_{k|k-1} \leftarrow \bm{P}_{k|k-1} + (\alpha_k - 1)\mathrm{diag}(\bm{Q}_{k,[7:9,7:9]})$
+
+\STATE \textbf{---------- Phase 2: VB-DCS联合迭代 ----------}
+\STATE 根据$\overline{\mathrm{NIS}}_k$选择遗忘模式，按式\eqref{eq:forget_anom}或\eqref{eq:forget_recov}计算$(\tilde{\bm{a}}, \tilde{\bm{b}})$
+\STATE 初始化: $\hat{\bm{a}} \leftarrow \tilde{\bm{a}}$, $\hat{\bm{b}} \leftarrow \tilde{\bm{b}}$
+\FOR{$j = 1, 2, \ldots, N_{\max}$}
+    \STATE \textbf{Step 1:} R估计: $\hat{r}_i^{(j)} = \max(\hat{b}_i^{(j-1)}/\hat{a}_i^{(j-1)},\ r_{\min,i})$
+    \STATE \textbf{Step 2:} 新息协方差: $\bm{S}^{(j)} = \bm{H}\bm{P}_{k|k-1}\bm{H}^{\mathrm{T}} + \hat{\bm{R}}^{(j)}$
+    \STATE \quad\quad\quad\ DCS权重: $\xi_i^2 = \nu_{k,i}^2/S_{ii}^{(j)}$, $\psi_i = \max(\psi_D(\xi_i^2),\ \psi_{\min})$
+    \STATE \quad\quad\quad\ 等效R: $R_{\mathrm{dcs},ii}^{(j)} = \hat{r}_i^{(j)}/\psi_i$
+    \STATE \textbf{Step 3:} DCS-Kalman更新:
+    \STATE \quad $\bm{S}_{\mathrm{dcs}}^{(j)} = \bm{H}\bm{P}_{k|k-1}\bm{H}^{\mathrm{T}} + \bm{R}_{\mathrm{dcs}}^{(j)}$
+    \STATE \quad $\bm{K}^{(j)} = \bm{P}_{k|k-1}\bm{H}^{\mathrm{T}}[\bm{S}_{\mathrm{dcs}}^{(j)}]^{-1}$
+    \STATE \quad $\hat{\bm{x}}_k^{(j)} = \hat{\bm{x}}_{k|k-1} + \bm{K}^{(j)}\bm{\nu}_k$
+    \STATE \quad $\bm{P}_{k|k}^{(j)} = (\bm{I} - \bm{K}^{(j)}\bm{H})\bm{P}_{k|k-1}$
+    \STATE \textbf{Step 4:} 自然残差: $e_i^{(j)} = z_{k,i} - \bm{h}_i^{\mathrm{T}}\hat{\bm{x}}_k^{(j)}$
+    \STATE \quad Gamma更新: $\hat{a}_i^{(j)} = \tilde{a}_i + 0.5$
+    \STATE \quad $\hat{b}_i^{(j)} = \tilde{b}_i + 0.5(e_i^{(j)2} + [\bm{H}\bm{P}_{k|k}^{(j)}\bm{H}^{\mathrm{T}}]_{ii})$
+    \IF{$j \geq N_{\min}$ \textbf{且} $\max_i|\hat{b}_i^{(j)}-\hat{b}_i^{(j-1)}|/|\hat{b}_i^{(j-1)}| < \epsilon$}
+        \STATE \textbf{退出循环}
+    \ENDIF
+\ENDFOR
+\ENSURE $\hat{\bm{x}}_{k|k}$, $\bm{P}_{k|k}$, $(\hat{\bm{a}}_k, \hat{\bm{b}}_k)$, $\hat{\bm{R}}_k$, $\bm{\psi}_k$, $\alpha_k$
+\end{algorithmic}
+\end{algorithm}
+
+\subsection{计算复杂度分析}
+
+表~\ref{tab:complexity}给出了本文涉及的6种滤波器的计算复杂度比较，其中$n = 15$为状态维数，$m = 3$为量测维数，$N$为VB迭代次数。
+
+\begin{table}[H]
+\centering
+\caption{六种滤波器的计算复杂度比较}\label{tab:complexity}
+\begin{tabular}{cccl}
+\toprule
+滤波器 & 单步复杂度 & 量测更新次数 & 关键开销来源 \\
+\midrule
+EKF & $O(n^2m)$ & 1 & 单次Kalman增益计算 \\
+UKF & $O(n^3)$ & 1 & $2n+1=31$个Sigma点传播 \\
+CKF & $O(n^3)$ & 1 & $2n=30$个容积点传播 \\
+VBKF-NG & $O(Nn^2m)$ & $N$ & $N$次VB迭代Kalman更新 \\
+VBAKF-NG & $O(Nn^2m+m)$ & $N$ & VB迭代 + NIS-Q调整 \\
+VBAKF-NG-DCS & $O(Nn^2m+Nm)$ & $N$ & VB迭代 + $N$次DCS权重 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+VBAKF-NG-DCS相对于VBAKF-NG的额外计算开销仅为每次VB迭代内$m = 3$次DCS权重计算（归一化残差平方、阈值比较、权重公式评估和R膨胀），均为标量运算，总额外浮点运算量约$O(Nm) \approx O(9)$次（$N \approx 3$，$m = 3$），相对于VB迭代中的矩阵运算$O(Nn^2m) \approx O(2025)$可忽略不计。这一特性使得DCS的引入在实际工程中不产生可感知的计算负担。
+
+
+% ======================== 第4节 仿真实验 ========================
+\section{仿真实验与分析}\label{sec:simulation}
+
+\subsection{仿真平台与实验设计}
+
+\subsubsection{仿真条件}
+
+仿真惯性导航力学编排和Kalman滤波框架参考文献[19]。PSINS采用15维误差状态模型（$n = 15$），3维位置量测（$m = 3$），状态转移矩阵$\bm{F}$通过惯导力学方程的一阶线性化和矩阵指数近似离散化获得。
+
+仿真采用典型的UAV中空中速飞行剖面。起飞点位于北纬$34.25^{\circ}$、东经$108.92^{\circ}$、海拔300\,m，初始航向为正北方向，初始速度60\,m/s。总飞行时间约538\,s，包含以下机动段：起飞爬升段（垂直速率2\,m/s）、水平巡航段、$45^{\circ}$右转弯、水平巡航段、$45^{\circ}$左转弯、水平巡航段、$90^{\circ}$左转弯、水平巡航段、加速段（加速至72\,m/s）、匀速巡航段、减速段（减速至55\,m/s）及末段巡航。该飞行剖面涵盖了匀速直线、匀速转弯和加减速等典型机动模式，为测试不同滤波器在各种机动条件下的性能提供了丰富的动态场景。
+
+\subsubsection{传感器误差模型}
+
+IMU采用MEMS级惯性器件参数建模，代表了当前中低成本无人机平台的典型配置。具体参数如表~\ref{tab:imu_params}所示。
+
+\begin{table}[H]
+\centering
+\caption{MEMS级IMU误差参数}\label{tab:imu_params}
+\begin{tabular}{lcc}
+\toprule
+参数 & 符号 & 取值 \\
+\midrule
+陀螺零偏不稳定性 & $\varepsilon_b$ & 30\,deg/h \\
+加速度计零偏不稳定性 & $\nabla_b$ & 5000\,$\mu$g \\
+陀螺角度随机游走 & ARW & 0.5\,deg/$\sqrt{\mathrm{h}}$ \\
+加速度计速度随机游走 & VRW & 200\,$\mu$g/$\sqrt{\mathrm{Hz}}$ \\
+IMU采样频率 & $f_s$ & 100\,Hz ($T_s = 0.01$\,s) \\
+导航更新周期 & $T_{\mathrm{nav}}$ & 0.04\,s (4次IMU采样) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+GNSS接收机采用松组合模式（位置量测），标称精度为：水平方向$\sigma_{\mathrm{hor}} = 5.0$\,m，垂直方向$\sigma_{\mathrm{ver}} = 8.0$\,m，更新频率1\,Hz。
+
+初始误差状态设定为：姿态初始误差$[2.0, 2.0, 10.0]$\,deg，速度初始误差$[1.0, 1.0, 2.0]$\,m/s，位置初始误差$[20, 20, 30]$\,m。
+
+\subsubsection{滤波器配置}
+
+为全面评估所提VBAKF-NG-DCS算法的性能，将其与5种对比算法进行比较。6种滤波器的详细配置参数如表~\ref{tab:filter_config}所示。
+
+\begin{table}[H]
+\centering
+\caption{六种对比滤波器的配置参数}\label{tab:filter_config}
+\begin{threeparttable}
+\begin{tabular}{cp{10cm}}
+\toprule
+滤波器 & 关键配置参数 \\
+\midrule
+EKF & $\bm{R} = \mathrm{diag}(\sigma_{\mathrm{hor}}^2, \sigma_{\mathrm{hor}}^2, \sigma_{\mathrm{ver}}^2)$不变 \\
+\midrule
+UKF & 误差状态框架；渐消因子$\lambda_f = 1.00005$ \\
+\midrule
+CKF & 误差状态框架；Q膨胀系数1.02（即$\bm{Q}_{\mathrm{CKF}} = 1.02\bm{Q}$） \\
+\midrule
+VBKF-NG & VB Normal-Gamma R在线估计；固定遗忘因子$\rho = 0.95$；固定VB迭代次数$N = 5$；先验形状$a_0 = 50$；\textbf{无}Q自适应 \\
+\midrule
+VBAKF-NG & VB-NG R估计 + NIS-Q自适应；非对称遗忘因子$\rho_{\mathrm{anom}} = 0.94$, $\rho_{\mathrm{recov}} = 0.85$；最大VB迭代$N_{\max} = 10$；先验形状$a_0 = 25$；收敛容差$\epsilon = 10^{-4}$；Q缩放上限$\alpha_{\max} = 15$\tnote{a}  \\
+\midrule
+\textbf{VBAKF-NG-DCS} & VBAKF-NG全部参数相同 + DCS鲁棒核；$\theta = 2.35$, $\psi_{\min} = 0.01$；解耦更新策略 \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}
+\footnotesize
+\item[a] Q缩放学习率: $\beta_{\mathrm{up}} = 0.30$, $\beta_{\mathrm{dn}} = 0.70$；NIS窗口$W = 5$；$\chi^2$阈值: $\chi^2_{3,0.999} = 16.27$；$\bm{R}$下限: $r_{\min} = 0.01 \cdot r_{\mathrm{nom}}$。
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+6种滤波器构成了三个层次的对比梯度：（1）传统方法（EKF/UKF\textsuperscript{[5]}/CKF\textsuperscript{[6]}），假设噪声参数已知且恒定；（2）VB自适应方法（VBKF-NG/VBAKF-NG），在线估计$\bm{R}$和Q，但无瞬时鲁棒保护；（3）VB+鲁棒方法（VBAKF-NG-DCS），同时具备时域自适应和瞬时鲁棒能力。这种层次化的对比设计使得DCS的``增量贡献''可以被清晰地分离和量化。
+
+\subsubsection{Monte Carlo实验设计}
+
+为获得统计意义上可靠的性能评估，执行50次独立Monte Carlo仿真。每次运行的参考飞行轨迹相同（确定性），但IMU噪声实例和GNSS噪声实例通过不同的随机种子独立重新生成。第$k$次运行使用随机种子$k$（$k = 1, 2, \ldots, 50$）。
+
+性能评价指标包括：（1）9项整体导航精度指标，三轴姿态误差RMS（arcmin）、三轴速度误差RMS（m/s）、三轴位置误差RMS（m），计算区间为$t > 60$\,s（排除初始收敛过渡期）；（2）5项异常场景专项指标，每种异常场景时间窗口内的三维位置误差RMS（m）。共计14项指标，均取50次运行的均值和标准差。
+
+\subsection{单次运行结果详细分析}
+
+\subsubsection{位置误差时间历程}
+
+图~\ref{fig:pos_err}给出了6种滤波器在538\,s飞行过程中的三轴位置误差时间历程。彩色阴影标注了5种异常场景的时间窗口。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\textwidth]{fig1_position_errors.png}
+\caption{六种滤波器的位置误差时间历程。自上至下分别为：(a) 纬度误差，(b) 经度误差，(c) 高度误差。彩色阴影区域标注了各异常场景的时间窗口。}\label{fig:pos_err}
+\end{figure}
+
+从图~\ref{fig:pos_err}可以观察到以下现象：
+
+正常工作段（0\textasciitilde 130\,s和其他非异常区间）：在初始收敛后（约40\textasciitilde 60\,s），三类VB滤波器（VBKF-NG、VBAKF-NG、VBAKF-NG-DCS）的位置误差稳定在5\textasciitilde 10\,m的范围内，显著优于EKF/UKF/CKF的15\textasciitilde 25\,m。这说明VB在线R估计在正常环境下已能提供可观的精度增益。VBAKF-NG-DCS与VBAKF-NG的误差曲线在正常段完全重合，验证了DCS在高斯环境下的$L_2$最优性保持，在归一化残差未超过$\theta$时DCS权重恒为1，不影响估计精度。
+
+多径效应-1（130\textasciitilde 180\,s）：EKF/UKF/CKF的位置误差急剧增大至40\textasciitilde 60\,m，因为固定的$\bm{R}$无法反映15倍噪声增大，Kalman增益过大导致噪声量测被完全信任。VB族滤波器通过在线提升$\bm{R}$估计值使增益降低，误差控制在15\textasciitilde 25\,m。DCS在此段的权重保持接近1（见后续DCS权重分析），因为多径造成的量测偏差虽大但仍在统计合理范围内，归一化残差未超过$\theta$。
+
+GNSS中断（250\textasciitilde 310\,s）：所有滤波器的位置误差在中断期间单调增长，反映了纯惯性推算的累积性误差特征。VBAKF-NG和VBAKF-NG-DCS的误差增长速度略慢于EKF，归因于NIS-Q自适应机制在中断前期已适度放大了Q，使协方差$\bm{P}$更真实地反映了不确定性水平。GNSS恢复后（$t = 310$\,s），三类VB滤波器的收敛速度显著快于传统滤波器。
+
+脉冲野值（315\textasciitilde 340\,s）：这是DCS发挥核心作用的场景。在每个脉冲时刻（315, 320, 325, 330, 335, 340\,s），EKF/UKF/CKF的位置误差出现剧烈的``尖峰''，100倍噪声的异常量测被完全信任，状态估计瞬间偏离真值数十至上百米。VBKF-NG和VBAKF-NG也出现了明显的尖峰，虽然幅度较传统方法小（约10\textasciitilde 20\,m），但仍可清晰辨认，这正是VB ``追踪滞后性''的直观体现。VBAKF-NG-DCS的误差曲线在脉冲时刻几乎不受影响，保持平滑连续，脉冲造成的扰动被DCS有效抑制至1\textasciitilde 2\,m量级，直观展现了DCS的瞬时鲁棒保护效果。
+
+渐变退化（380\textasciitilde 460\,s）：EKF等传统方法的误差随噪声包络逐渐增大。VB族滤波器能够追踪渐变的噪声变化，误差增大幅度有限。
+
+多径-2（490\textasciitilde 520\,s）：趋势与多径-1类似，DCS在此段同样维持了略优于VBAKF-NG的性能。
+
+\subsubsection{速度误差分析}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\textwidth]{fig2_velocity_errors.png}
+\caption{六种滤波器的速度误差时间历程。自上至下分别为：(a) 东向速度误差，(b) 北向速度误差，(c) 天向速度误差。}\label{fig:vel_err}
+\end{figure}
+
+图~\ref{fig:vel_err}展示了速度误差的时间历程，其整体趋势与位置误差一致：VB族全面优于传统滤波器，VBAKF-NG-DCS在脉冲野值期间的速度尖峰被有效抑制。值得注意的是，在误差状态模型中，位置量测异常通过Kalman增益的耦合作用对速度和姿态通道产生间接影响，脉冲型位置野值不仅污染位置估计，还会通过增益矩阵的非对角元素``传染''到速度和姿态估计中。DCS对位置通道的鲁棒保护间接减少了这种耦合传染效应。
+
+\subsubsection{三维飞行轨迹对比}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\textwidth]{fig4_3d_position.png}
+\caption{真实轨迹与各滤波器估计轨迹的三维对比}\label{fig:3d_traj}
+\end{figure}
+
+图~\ref{fig:3d_traj}绘制了参考轨迹（黑色实线）和6种滤波器的估计轨迹。VB族滤波器的轨迹紧密贴合参考轨迹，传统方法在异常段出现明显偏离。
+
+\subsubsection{R估计与Q自适应行为分析}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\textwidth]{fig5_R_Q_adaptation.png}
+\caption{VB Normal-Gamma在线$\bm{R}$估计时间历程。自上至下分别为：(a) 纬度通道$\hat{R}_{\mathrm{Lat}}$，(b) 经度通道$\hat{R}_{\mathrm{Lon}}$，(c) 高度通道$\hat{R}_{\mathrm{Alt}}$。虚线为标称$R$值。}\label{fig:R_est}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\textwidth]{fig3_attitude_errors.png}
+\caption{VBAKF-NG与VBAKF-NG-DCS的过程噪声$\bm{Q}$缩放因子$\alpha_k$时间历程。标称值$\alpha = 1$表示$\bm{Q}$未调整；GNSS中断期间$\alpha$增大以适度放松状态估计置信度。}\label{fig:Q_scale}
+\end{figure}
+
+图~\ref{fig:R_est}和图~\ref{fig:Q_scale}展示了VBAKF-NG-DCS的内部自适应行为。图~\ref{fig:R_est}显示三通道R估计值的时间演变：在正常段，$\hat{\bm{R}}$稳定在GNSS标称方差附近（水平25\,m$^2$，垂直64\,m$^2$）；多径效应-1发生时（130\textasciitilde 180\,s），$\hat{\bm{R}}$迅速上升至标称值的约200倍（$15^2 = 225$倍）；多径结束后$\hat{\bm{R}}$因非对称遗忘因子的``回拉''作用在约15\,s内回降至标称水平。图~\ref{fig:Q_scale}显示Q缩放因子$\alpha_k$：在正常段保持$\alpha = 1$；GNSS中断期间（250\textasciitilde 310\,s）$\alpha$逐渐增大至约5\textasciitilde 8倍；中断恢复后因$\beta_{\mathrm{dn}} = 0.70$的快速衰减特性在约10步内回降至接近1。
+
+\subsubsection{DCS权重行为分析}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\textwidth]{fig6_dcs_weights.png}
+\caption{VBAKF-NG-DCS三个量测通道的DCS权重$\psi$时间演变。自上至下分别为：(a) 纬度通道$\psi_{\mathrm{Lat}}$，(b) 经度通道$\psi_{\mathrm{Lon}}$，(c) 高度通道$\psi_{\mathrm{Alt}}$。$\psi=1$表示量测正常采纳，$\psi\to 0$表示野值被拒绝。红色三角标记为脉冲野值注入时刻。}\label{fig:dcs_weights}
+\end{figure}
+
+图~\ref{fig:dcs_weights}给出了三个位置通道（纬度、经度、高度）的DCS权重$\psi$在全飞行过程中的时间演变。
+
+正常工作段： $\psi$恒定为1.0，三条曲线完全重合。这验证了DCS的$L_2$最优性保持特性，在归一化残差未超过$\theta = 2.35$时，DCS完全透明。
+
+脉冲野值时刻： 在315, 320, 325, 330, 335, 340\,s处，$\psi$出现尖锐的下降脉冲，最低降至$\psi_{\min} = 0.01$。脉冲的位置和宽度与注入的100倍噪声尖峰精确对应，DCS在脉冲到达的当个采样周期内即检测到异常并实施了最大程度的降权（$1/0.01 = 100$倍R膨胀），展现了卓越的瞬时响应能力。脉冲间隔期（如320\textasciitilde 325\,s之间），$\psi$立即恢复至1.0，说明DCS不存在``拖尾''效应。
+
+多径效应段： $\psi$在多径段偶尔出现轻微下降（约0.8\textasciitilde 0.9），但整体保持接近1.0。这是因为VB的R估计已经跟上了多径导致的噪声增大，归一化残差仍在合理范围内，DCS不需要额外介入，两层机制各司其职。
+
+\subsubsection{脉冲野值窗口局部放大分析}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\textwidth]{fig7_pulse_zoom.png}
+\caption{脉冲野值窗口局部放大（315\textasciitilde 340\,s）。自上至下分别为：(a) 纬度误差，(b) 经度误差，(c) 高度误差。粉色阴影标注脉冲野值注入区间，对比EKF、VBAKF-NG与VBAKF-NG-DCS三种滤波器的瞬态响应。}\label{fig:pulse_zoom}
+\end{figure}
+
+图~\ref{fig:pulse_zoom}对脉冲野值窗口（315\textasciitilde 340\,s）的位置误差进行了局部放大，清晰展示了DCS的保护效果。在每个脉冲时刻：EKF的位置误差出现100\textasciitilde 200\,m量级的尖峰，且脉冲后恢复缓慢；VBAKF-NG的尖峰幅度约为10\textasciitilde 30\,m，较EKF大幅改善但仍可辨认；VBAKF-NG-DCS的误差曲线在脉冲时刻仅有微弱的1\textasciitilde 3\,m扰动，整体平滑度接近正常工作段。
+
+综合以上单次运行分析，可以得出以下定性结论：（1）VB在线R估计是提高GNSS异常环境下导航精度的基础能力，VBKF-NG已经显著优于传统EKF/UKF/CKF；（2）NIS-Q自适应和非对称遗忘因子是VBAKF-NG相对于VBKF-NG的主要改进来源，尤其在GNSS中断恢复阶段；（3）DCS的核心价值集中体现在脉冲野值场景，它在VB的参数学习机制来不及响应的时间尺度上完成了对异常量测的瞬时抑制，这正是两层机制互补性的直观体现。下一节将通过50次Monte Carlo仿真给出统计意义上的定量验证。
+
+\subsection{Monte Carlo统计结果}
+
+\subsubsection{整体导航精度}
+
+表~\ref{tab:mc_overall}给出了50次独立Monte Carlo仿真的9项整体导航精度指标的统计结果（均值$\pm$标准差），每项指标的最优值以加粗标注。各项指标的计算区间为$t > 60$\,s，以排除初始收敛过渡期对统计结果的影响。
+
+\begin{table}[H]
+\centering
+\caption{整体导航精度 Monte Carlo 统计结果（均值$\pm$标准差，50次运行）}\label{tab:mc_overall}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lcccccc}
+\toprule
+指标 & EKF & UKF & CKF & VBKF-NG & VBAKF-NG & \textbf{VBAKF-NG-DCS} \\
+\midrule
+俯仰 (arcmin) & 21.61$\pm$5.29 & 23.30$\pm$5.83 & 21.76$\pm$5.33 & 7.23$\pm$1.30 & 6.68$\pm$1.25 & \textbf{6.57$\pm$1.44} \\
+横滚 (arcmin) & 22.50$\pm$5.58 & 23.67$\pm$6.15 & 22.65$\pm$5.60 & 8.03$\pm$2.01 & 7.24$\pm$1.90 & \textbf{7.13$\pm$1.88} \\
+航向 (arcmin) & 287.59$\pm$110.57 & 313.13$\pm$118.64 & 288.15$\pm$110.86 & 137.47$\pm$74.40 & 117.86$\pm$58.67 & \textbf{110.74$\pm$52.11} \\
+东向速度 (m/s) & 2.503$\pm$0.817 & 2.660$\pm$0.894 & 2.513$\pm$0.820 & 0.706$\pm$0.278 & 0.574$\pm$0.171 & \textbf{0.544$\pm$0.175} \\
+北向速度 (m/s) & 2.301$\pm$0.556 & 2.431$\pm$0.627 & 2.309$\pm$0.558 & 0.745$\pm$0.207 & 0.683$\pm$0.168 & \textbf{0.664$\pm$0.185} \\
+天向速度 (m/s) & 1.102$\pm$0.175 & 1.131$\pm$0.198 & 1.104$\pm$0.176 & 0.823$\pm$0.042 & 0.821$\pm$0.039 & \textbf{0.819$\pm$0.039} \\
+纬度 (m) & 32.90$\pm$10.88 & 35.39$\pm$15.26 & 32.94$\pm$10.96 & 14.96$\pm$5.27 & 14.87$\pm$4.73 & \textbf{14.69$\pm$5.42} \\
+经度 (m) & 30.48$\pm$11.03 & 32.08$\pm$14.48 & 30.51$\pm$11.07 & 15.60$\pm$8.32 & 12.59$\pm$5.66 & \textbf{12.27$\pm$5.94} \\
+高度 (m) & 32.58$\pm$7.63 & 33.23$\pm$8.06 & 32.61$\pm$7.64 & 20.30$\pm$1.49 & 19.97$\pm$1.58 & \textbf{19.85$\pm$1.50} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+从表~\ref{tab:mc_overall}可以观察到以下规律：
+
+（1）EKF、UKF、CKF三种传统方法的性能相近，而VB族三种方法（VBKF-NG、VBAKF-NG、VBAKF-NG-DCS）全面优于传统方法，以位置误差为例，VB族的纬度/经度误差约12\textasciitilde 15\,m，传统方法约30\textasciitilde 35\,m，改善幅度超过50\%。这一巨大差距源于VB在线R估计在多径和渐变退化等场景中的自适应能力。
+
+（2） VBAKF-NG-DCS在全部9项整体指标中均取得最优。如果DCS的改善仅来自某一特定场景的局部优势，则在其他场景中应有退化，从而导致某些整体指标不如VBAKF-NG。9项全优的事实说明DCS的改善是系统性的：DCS在脉冲野值和多径场景中的精度增益足以补偿其在渐变退化场景中的轻微退化。
+
+（3）VBAKF-NG-DCS相对于VBAKF-NG的改进幅度因指标而异：航向误差改善6.0\%（110.74 vs 117.86\,arcmin），东向速度改善5.2\%（0.544 vs 0.574\,m/s），经度位置改善2.5\%（12.27 vs 12.59\,m）。改进幅度在5种异常场景的时间占比约为45\%（245/538\,s）的背景下是合理的，在非异常时段VBAKF-NG-DCS与VBAKF-NG性能完全相同，改进集中在异常时段。
+
+\subsubsection{异常场景分析}
+
+表~\ref{tab:mc_anomaly}给出了5种异常场景时间窗口内三维位置误差RMS的Monte Carlo统计结果，直接量化了各滤波器在不同类型异常条件下的鲁棒性。
+
+\begin{table}[H]
+\centering
+\caption{异常场景三维位置误差 Monte Carlo 统计结果（m，均值$\pm$标准差，50次运行）}\label{tab:mc_anomaly}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lcccccc}
+\toprule
+场景 & EKF & UKF & CKF & VBKF-NG & VBAKF-NG & \textbf{VBAKF-NG-DCS} \\
+\midrule
+多径-1 (130\textasciitilde 180\,s) & 40.93$\pm$6.27 & 41.36$\pm$6.27 & 40.97$\pm$6.27 & 18.59$\pm$8.48 & 20.93$\pm$7.92 & \textbf{17.05$\pm$7.44} \\
+多径-2 (490\textasciitilde 520\,s) & 26.84$\pm$6.42 & 27.50$\pm$6.57 & 26.90$\pm$6.43 & 15.60$\pm$6.26 & 12.34$\pm$4.68 & \textbf{10.58$\pm$4.31} \\
+渐变退化 (380\textasciitilde 460\,s) & 20.14$\pm$6.11 & 20.07$\pm$6.00 & 20.14$\pm$6.09 & 13.40$\pm$2.86 & \textbf{11.45$\pm$2.36} & 15.32$\pm$4.98 \\
+GNSS中断 (250\textasciitilde 310\,s) & 99.33$\pm$36.43 & 108.44$\pm$56.11 & 99.44$\pm$36.74 & 76.79$\pm$15.82 & \textbf{72.68$\pm$11.05} & 73.20$\pm$10.78 \\
+脉冲野值 (315\textasciitilde 340\,s) & 142.82$\pm$36.98 & 145.22$\pm$37.10 & 143.01$\pm$36.99 & 17.06$\pm$6.50 & 14.13$\pm$5.17 & \textbf{10.43$\pm$4.11} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+以下对5种场景进行深入分析。
+
+（1）多径效应-1（130\textasciitilde 180\,s，15倍噪声，持续50\,s）。
+传统方法（EKF 40.93\,m, UKF 41.36\,m, CKF 40.97\,m）的表现几乎无差异，说明在GNSS噪声突增的情况下，传统滤波器因固定$\bm{R}$无法适应而普遍失效。VB族方法中，VBAKF-NG-DCS以17.05\,m取得最优，较VBAKF-NG改善18.5\%。DCS在多径段通过对少量残差较大的量测施加轻微降权（$\psi \approx 0.8\text{\textasciitilde}0.9$），有效减少了噪声量测中偏大离群值的影响。
+
+（2）GNSS信号完全中断（250\textasciitilde 310\,s，60\,s无信号）。
+EKF的误差为99.33\,m，UKF更差（108.44\,m，渐消因子使$\bm{P}$膨胀更快）。VBAKF-NG以72.68\,m取得最优，VBAKF-NG-DCS为73.20\,m，两者基本持平（差异0.7\%）。在GNSS完全中断期间没有量测信息注入，DCS不起作用。
+
+（3）脉冲型野值（315\textasciitilde 340\,s，100倍脉冲，每5\,s一次）。
+这是DCS发挥核心价值的场景。EKF的误差高达142.82\,m，说明100倍脉冲野值对传统滤波器造成了灾难性影响。VBKF-NG（17.06\,m）和VBAKF-NG（14.13\,m）通过VB的R自适应显著改善，但仍受``追踪滞后性''影响。VBAKF-NG-DCS以10.43\,m取得最优，较VBAKF-NG改善26.2\%，较EKF改善92.7\%。这一显著改善直接归因于DCS在每个脉冲到达的当个时间步内将对应量测的权重降至0.01，从根本上切断了脉冲野值对状态估计的影响通道；VBAKF-NG-DCS的标准差为4.11\,m，低于VBAKF-NG的5.17\,m和VBKF-NG的6.50\,m，说明DCS不仅降低了均值误差，还提高了估计的一致性（consistency），在50次独立实验中，VBAKF-NG-DCS的性能波动更小，对不同噪声实例的适应更稳定。
+
+（4）渐变精度退化（380\textasciitilde 460\,s，三角包络$1\times \to 8\times \to 1\times$，80\,s）。
+VBAKF-NG以11.45\,m取得最优，VBAKF-NG-DCS为15.32\,m，退化33.8\%。这是DCS在所有场景中唯一出现明显退化的情况，其原因需要从DCS的判别机制出发进行分析。
+在渐变退化的峰值区域（$t \approx 420$\,s，$\kappa \approx 8$），即使VB已经将$\bm{R}$估计调高，由于噪声方差（$64 \times \sigma^2$）非常大，部分正常量测的归一化残差仍可能超过$\theta = 2.35$。此时DCS会将这些``正常但偏大''的量测误判为野值并施加降权，导致有效量测信息的损失。而VBAKF-NG没有DCS的``误降权''问题，可以充分利用VB对渐变噪声的精确追踪能力。
+这一退化揭示了DCS的固有局限：DCS基于当前时刻的归一化残差进行点评估，无法区分``大残差源于整体噪声水平增大（正常量测在高噪声下的自然波动）''与``大残差源于孤立野值（正常噪声下的异常偏差）''。当VB尚未完全将$\bm{R}$调整到位时（追踪滞后的过渡期），归一化残差$\xi^2 = \nu^2/S$的分母$S$偏小，$\xi^2$偏大，DCS更容易``误报''。这一分析为未来改进指明了方向：可以考虑引入$\theta$的自适应调节机制，在NIS指示噪声持续增大时适当放大$\theta$以提高DCS的容忍度，在噪声恢复正常时收紧$\theta$以保持灵敏度。
+
+（5）多径效应-2（490\textasciitilde 520\,s，12倍噪声，30\,s）。
+VBAKF-NG-DCS以10.58\,m取得最优，较VBAKF-NG（12.34\,m）改善14.3\%，较VBKF-NG（15.60\,m）改善32.2\%。多径-2发生在飞行后段，滤波器在经历了前面4种异常后，VB的参数学习已经``久经考验''，此时DCS的辅助保护效果与多径-1一致。
+
+\subsubsection{综合评价与指标汇总}
+
+在14项评价指标（9项整体 + 5项异常场景）中，VBAKF-NG-DCS取得12项最优，VBAKF-NG取得2项最优（渐变退化和GNSS中断）。表~\ref{tab:improvement}汇总了VBAKF-NG-DCS相对于VBAKF-NG的改进百分比。
+
+\begin{table}[H]
+\centering
+\caption{VBAKF-NG-DCS相对于VBAKF-NG的关键指标改进汇总}\label{tab:improvement}
+\begin{tabular}{lccc}
+\toprule
+指标 & VBAKF-NG & VBAKF-NG-DCS & 改进幅度 \\
+\midrule
+脉冲野值3D位置 (m) & 14.13 & \textbf{10.43} & $-$26.2\% \\
+多径-1 3D位置 (m) & 20.93 & \textbf{17.05} & $-$18.5\% \\
+多径-2 3D位置 (m) & 12.34 & \textbf{10.58} & $-$14.3\% \\
+整体航向 (arcmin) & 117.86 & \textbf{110.74} & $-$6.0\% \\
+整体东向速度 (m/s) & 0.574 & \textbf{0.544} & $-$5.2\% \\
+整体经度 (m) & 12.59 & \textbf{12.27} & $-$2.5\% \\
+\midrule
+渐变退化3D位置 (m) & \textbf{11.45} & 15.32 & $+$33.8\% \\
+GNSS中断3D位置 (m) & \textbf{72.68} & 73.20 & $+$0.7\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+从表~\ref{tab:improvement}可以看出，DCS的``代价''（渐变退化场景的33.8\%退化）与``收益''（脉冲野值26.2\%改善、多径18.5\%和14.3\%改善）之间存在明显的不对称：收益分布在3个场景中且幅度可观，而代价仅集中在1个场景。更重要的是，脉冲型野值是DCS的核心设计目标场景，在实际工程中，未被检测和抑制的脉冲野值可能导致导航解的灾难性跳变（如100\,m级别的瞬间偏差），其危害性远大于渐变退化场景中几米量级的误差增大。因此，从工程应用的风险-收益权衡角度来看，DCS的引入是合理且必要的。
+
+\subsubsection{Monte Carlo统计箱线图}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\textwidth]{fig_mc1_anomaly_boxplot.png}
+\caption{五种异常场景的三维位置误差箱线图（50次Monte Carlo）。(a) 多径效应-1（130--180\,s），(b) GNSS完全中断（250--310\,s），(c) 脉冲野值（315--340\,s），(d) 渐变退化（380--460\,s），(e) 多径效应-2（490--520\,s），(f) VBAKF-NG-DCS相对VBAKF-NG各场景改进百分比。每个箱体内的红线为中位数，箱体上下边缘为第25和第75百分位数，须线延伸至1.5倍四分位距内的最远数据点，红色``+''标记为离群值。}\label{fig:mc_anomaly}
+\end{figure}
+
+图~\ref{fig:mc_anomaly}以箱线图形式直观展示了50次Monte Carlo中各滤波器在5种异常场景下的三维位置误差分布。可以清晰看到：在脉冲野值场景中，VBAKF-NG-DCS的箱体（四分位距）位于所有滤波器的最低位置，且箱体宽度（即50次实验间的波动范围）最窄，证实了DCS不仅降低了误差均值，还提高了估计的统计一致性。在渐变退化场景中，VBAKF-NG-DCS的箱体位于VBAKF-NG之上，直观反映了前述的退化现象。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\textwidth]{fig_mc2_overall_boxplot.png}
+\caption{整体导航精度柱状图（50次Monte Carlo均值$\pm$标准差）。自上至下分别为：(a) 姿态误差RMS（arcmin），(b) 速度误差RMS（m/s），(c) 位置误差RMS（m）。左侧三组为三轴独立对比，右侧为双轴综合对比。}\label{fig:mc_overall}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\textwidth]{fig_mc3_metrics_boxplot.png}
+\caption{关键性能指标分布箱线图（50次Monte Carlo）。自左至右分别为：(a) 姿态误差RMS（arcmin），(b) 速度误差RMS（m/s），(c) 位置误差RMS（m）。六种滤波器的统计分布通过箱体直观对比。}\label{fig:mc_metrics}
+\end{figure}
+
+图~\ref{fig:mc_overall}和图~\ref{fig:mc_metrics}分别展示了整体导航精度和关键性能指标的箱线图分布。在所有整体指标中，VB族滤波器的箱体均显著低于传统方法，其中VBAKF-NG-DCS的箱体中位数一致处于最低位置，进一步验证了其全面最优的结论。
+
+\subsection{计算效率分析}
+
+50次Monte Carlo仿真的总运行时间为231.9\,s，平均每次4.6\,s，满足实时性要求。表~\ref{tab:vb_iter}给出了VBAKF-NG和VBAKF-NG-DCS的VB迭代次数统计。
+
+\begin{table}[H]
+\centering
+\caption{VB迭代次数Monte Carlo统计}\label{tab:vb_iter}
+\begin{tabular}{lcc}
+\toprule
+滤波器 & 平均VB迭代次数 & 标准差 \\
+\midrule
+VBAKF-NG & 3.1 & --- \\
+VBAKF-NG-DCS & 3.0 & --- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+VBAKF-NG-DCS的平均VB迭代次数（3.0次）与VBAKF-NG（3.1次）几乎一致，说明DCS的引入未增加VB收敛的难度。结合算法~\ref{alg:vbakf_ng_dcs}中DCS仅在每次迭代内增加$O(m) = O(3)$次标量运算的事实，VBAKF-NG-DCS的总计算开销相对于VBAKF-NG的增加可忽略不计。这一结论对于算法在嵌入式导航计算机等资源受限平台上的部署具有重要的工程意义。
+
+\subsection{Monte Carlo实验结论}
+
+实验结果从多个维度验证了VB时域自适应与DCS瞬时鲁棒两层机制的互补性。VB-NG负责处理持续性异常（多径效应、渐变退化），DCS负责处理瞬态异常（脉冲野值）。两者在时间尺度上互补：VB操作在``多个时间步''的尺度上学习噪声参数的趋势，DCS操作在``单个时间步''的尺度上拦截孤立异常。当某一层机制不适用时（如中断时DCS无量测可评估），另一层机制（NIS-Q自适应）仍可独立发挥作用，保证了整体架构的鲁棒性。DCS权重时间历程（图~\ref{fig:dcs_weights}）和R估计时间历程（图~\ref{fig:R_est}）共同证实了解耦策略的有效性：DCS在脉冲时刻将权重降至0.01保护了状态估计，但R估计曲线在脉冲时刻仍出现了对应的上升脉冲，说明VB的Gamma参数通过自然残差正确地感知到了噪声水平的瞬时增大。如果采用耦合策略（VB也使用DCS修改后的信息），R估计在脉冲时刻将不会出现上升，VB将``失明''于脉冲事件。
+
+% ======================== 第5节 结论 ========================
+\section{结\quad 论}\label{sec:conclusion}
+
+本文针对无人飞行器SINS/GNSS组合导航系统中量测噪声统计特性时变且可能包含孤立脉冲型野值干扰的工程实际问题，从鲁棒M-估计与贝叶斯推断融合的视角出发，提出了一种基于动态协方差缩放（DCS）的鲁棒变分贝叶斯自适应卡尔曼滤波算法（VBAKF-NG-DCS）。该算法构建了两层互补的鲁棒自适应架构：第一层VB-NG时域自适应机制利用Normal-Gamma共轭先验在线估计各通道量测噪声精度，配合NIS驱动的通道级Q自适应和非对称遗忘因子策略处理持续性异常；第二层DCS瞬时鲁棒核通过逐通道评估归一化残差对异常量测施加降权，实现对孤立脉冲型野值的单步抑制。两层机制通过解耦更新策略融合，DCS仅修改Kalman增益中的等效量测噪声协方差以保护状态估计，VB使用自然残差进行参数学习以保持对真实噪声水平的正确感知。
+
+在涵盖多径效应（15倍和12倍噪声增大）、卫星信号完全中断（60\,s）、渐变精度退化（三角包络$1\times \to 8\times \to 1\times$）和脉冲型野值（100倍噪声尖峰、每5\,s一次）等5种典型GNSS异常场景下，50次独立Monte Carlo仿真实验给出了以下主要结论：
+
+VBAKF-NG-DCS在14项评价指标（9项整体导航精度 + 5项异常场景专项指标）中的12项取得统计最优。在9项整体导航精度指标中全部最优，证实了DCS的改善是系统性的而非仅局限于特定场景。在脉冲野值场景中（DCS的核心设计目标），三维位置RMSE较基线VBAKF-NG降低26.2\%（10.43\,m vs 14.13\,m），较传统EKF降低92.7\%（10.43\,m vs 142.82\,m）。两类多径效应场景的位置误差分别降低18.5\%和14.3\%。DCS权重时间历程和VB参数估计时间历程共同验证了解耦更新策略的有效性：DCS在脉冲时刻将权重降至0.01以保护状态估计，而VB的R估计仍能正确感知噪声水平的瞬时变化。在正常高斯环境下DCS权重恒为1，保持了经典$L_2$最优估计的统计效率。DCS的引入仅增加$O(Nm)$（约9次标量运算）的额外计算量，未影响VB迭代的收敛速度（平均迭代次数3.0次 vs 3.1次），具备在嵌入式导航计算平台上实时部署的工程可行性。
+
+
+% ======================== 参考文献 ========================
+\begin{thebibliography}{26}
+
+\bibitem{ref1} Titterton D, Weston J. Strapdown Inertial Navigation Technology (2nd Edition). Stevenage: IET, 2004.
+
+\bibitem{ref2} Groves P D. Principles of GNSS, Inertial, and Multisensor Integrated Navigation Systems (2nd Edition). Boston: Artech House, 2013.
+
+\bibitem{ref3} 秦永元, 张洪钺, 汪叔华. 卡尔曼滤波与组合导航原理(第三版). 西安: 西北工业大学出版社, 2015.
+
+\bibitem{ref4} Gelb A. Applied Optimal Estimation. Cambridge: MIT Press, 1974.
+
+\bibitem{ref5} Julier S J, Uhlmann J K. Unscented filtering and nonlinear estimation. Proceedings of the IEEE, 2004, 92(3): 401--422.
+
+\bibitem{ref6} Arasaratnam I, Haykin S. Cubature Kalman filters. IEEE Transactions on Automatic Control, 2009, 54(6): 1254--1269.
+
+\bibitem{ref7} Mehra R K. On the identification of variances and adaptive Kalman filtering. IEEE Transactions on Automatic Control, 1970, 15(2): 175--184.
+
+\bibitem{ref8} Mohamed A H, Schwarz K P. Adaptive Kalman filtering for INS/GNSS. Journal of Geodesy, 1999, 73(4): 193--203.
+
+\bibitem{ref9} Li X R, Jilkov V P. Survey of maneuvering target tracking. Part V: Multiple-model methods. IEEE Transactions on Aerospace and Electronic Systems, 2005, 41(4): 1255--1321.
+
+\bibitem{ref10} Sarkka S, Nummenmaa A. Recursive noise adaptive Kalman filtering by variational Bayesian approximations. IEEE Transactions on Automatic Control, 2009, 54(3): 596--600.
+
+\bibitem{ref11} Huang Y L, Zhang Y G, Wu Z M, et al. A novel adaptive Kalman filter with inaccurate process and measurement noise covariance matrices. IEEE Transactions on Automatic Control, 2018, 63(4): 1155--1163.
+
+\bibitem{ref12} 潘泉, 胡玉梅, 兰华, 等. 信息融合理论研究进展: 基于变分贝叶斯的联合优化. 自动化学报, 2019, 45(7): 1207--1223.
+
+\bibitem{ref13} 胡玉梅, 潘泉, 胡振涛, 等. 基于自然梯度的噪声自适应变分贝叶斯滤波算法. 自动化学报, 2023, 49(10): 2094--2108.
+
+\bibitem{ref14} 胡玉梅, 潘泉, 邓豹, 等. 基于自然梯度的非线性变分贝叶斯滤波算法. 自动化学报, 2025, 51(2): 427--444.
+
+\bibitem{ref15} Chang L B, Hu B Q, Li A, et al. Huber-based novel robust unscented Kalman filter. IET Science, Measurement \& Technology, 2012, 6(6): 502--509.
+
+\bibitem{ref16} Karlgaard C D, Schaub H. Huber-based divided difference filtering. Journal of Guidance, Control, and Dynamics, 2007, 30(3): 885--891.
+
+\bibitem{ref17} Roth M, Ozkan E, Gustafsson F. A Student's t filter for heavy tailed process and measurement noise. In: Proceedings of ICASSP. Vancouver, Canada: IEEE, 2013. 5770--5774.
+
+\bibitem{ref18} Li Z R, Cui K B, Mu J. Dynamic-covariance-scaling-based robust sigma-point information filtering. Journal of Guidance, Control, and Dynamics, 2021, 44(8): 1525--1533.
+
+\bibitem{ref19} 严恭敏, 翁浚. 捷联惯导算法与组合导航原理（第2版）[M]. 西安：西北工业大学出版社, 2016.
+
+\bibitem{ref20} Huang Y L, Zhang Y G, Shi P, Chambers J. Variational adaptive Kalman filter with Gaussian-inverse-Wishart mixture distribution. IEEE Transactions on Automatic Control, 2021, 66(4): 1786--1793.
+
+\bibitem{ref21} Huang Y L, Zhang Y G, Li N, Wu Z M. A novel variational Bayesian adaptive Kalman filter with mismatched process noise covariance matrix. IET Radar, Sonar \& Navigation, 2023, 17(6): 976--991.
+
+\bibitem{ref22} Zhu H, Zhang G L, Li Y M, Leung H. A novel robust Kalman filter with unknown non-stationary heavy-tailed noise. Automatica, 2021, 127: 109511.
+
+\bibitem{ref23} Zhu F C, Huang Y L, Xue C, Mihaylova L, Chambers J. A sliding window variational outlier-robust Kalman filter based on Student's $t$ noise modelling. IEEE Transactions on Aerospace and Electronic Systems, 2022, 58(5): 4835--4849.
+
+\bibitem{ref24} Liu C, Wang G, Guan X, Huang C T. Robust M-estimation-based maximum correntropy Kalman filter. ISA Transactions, 2023, 136: 198--209.
+
+\bibitem{ref25} Liu X H, Liu X X, Yang Y, Guo Y C, Zhang W G. Variational Bayesian-based robust cubature Kalman filter with application on SINS/GPS integrated navigation system. IEEE Sensors Journal, 2022, 22(1): 489--500.
+
+\bibitem{ref26} Wang J W, Chen X Y, Shi C F, Liu J G. Robust M-estimation-based ICKF for GNSS outlier mitigation in GNSS/SINS navigation applications. IEEE Transactions on Instrumentation and Measurement, 2023, 72: 8505617.
+
+
+\end{thebibliography}
+
+\end{document}

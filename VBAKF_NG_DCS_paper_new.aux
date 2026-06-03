@@ -1,0 +1,174 @@
+\relax 
+\providecommand\hyper@newdestlabel[2]{}
+\providecommand*\HyPL@Entry[1]{}
+\HyPL@Entry{0<</S/D>>}
+\@writefile{toc}{\contentsline {section}{\numberline {1}引\hskip 1em\relax 言}{3}{section.1}\protected@file@percent }
+\newlabel{eq:elbo}{{1.1}{4}{引\quad 言}{equation.1.1}{}}
+\newlabel{eq:vb_temporal}{{1.2}{4}{引\quad 言}{equation.1.2}{}}
+\newlabel{eq:vb_update_preview}{{1.3}{4}{引\quad 言}{equation.1.3}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {1.1}{\ignorespaces VBAKF-NG-DCS两层鲁棒自适应滤波架构示意图。第一层（VB-NG）负责时域自适应，利用Normal-Gamma共轭先验在线估计量测噪声精度并驱动过程噪声缩放；第二层（DCS）负责瞬时鲁棒防护，通过归一化残差检测逐通道异常并膨胀等效量测噪声协方差以保护状态估计。}}{6}{figure.caption.1}\protected@file@percent }
+\providecommand*\caption@xref[2]{\@setref\relax\@undefined{#1}}
+\newlabel{fig:architecture}{{1.1}{6}{VBAKF-NG-DCS两层鲁棒自适应滤波架构示意图。第一层（VB-NG）负责时域自适应，利用Normal-Gamma共轭先验在线估计量测噪声精度并驱动过程噪声缩放；第二层（DCS）负责瞬时鲁棒防护，通过归一化残差检测逐通道异常并膨胀等效量测噪声协方差以保护状态估计。}{figure.caption.1}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {2}问题描述与系统模型}{6}{section.2}\protected@file@percent }
+\newlabel{sec:model}{{2}{6}{问题描述与系统模型}{section.2}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.1}SINS/GNSS松组合导航误差状态模型}{6}{subsection.2.1}\protected@file@percent }
+\newlabel{eq:state}{{2.1}{6}{SINS/GNSS松组合导航误差状态模型}{equation.2.1}{}}
+\newlabel{eq:state_eq}{{2.2}{6}{SINS/GNSS松组合导航误差状态模型}{equation.2.2}{}}
+\newlabel{eq:meas_eq}{{2.3}{6}{SINS/GNSS松组合导航误差状态模型}{equation.2.3}{}}
+\newlabel{eq:H_matrix}{{2.4}{6}{SINS/GNSS松组合导航误差状态模型}{equation.2.4}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.2}GNSS异常场景分类与建模}{7}{subsection.2.2}\protected@file@percent }
+\newlabel{subsec:scenarios}{{2.2}{7}{GNSS异常场景分类与建模}{subsection.2.2}{}}
+\newlabel{eq:multipath1}{{2.5}{7}{GNSS异常场景分类与建模}{equation.2.5}{}}
+\newlabel{eq:outage}{{2.6}{7}{GNSS异常场景分类与建模}{equation.2.6}{}}
+\newlabel{eq:pulse}{{2.7}{8}{GNSS异常场景分类与建模}{equation.2.7}{}}
+\newlabel{eq:degradation}{{2.8}{8}{GNSS异常场景分类与建模}{equation.2.8}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {2.1}{\ignorespaces 五种GNSS异常场景汇总}}{8}{table.caption.2}\protected@file@percent }
+\newlabel{tab:scenarios_summary}{{2.1}{8}{五种GNSS异常场景汇总}{table.caption.2}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {2.1}{\ignorespaces GNSS异常场景时间轴示意图。538\,s飞行过程中5种异常场景按时间顺序排列：多径效应-1（130--180\,s, $15\times $）、GNSS完全中断（250--310\,s）、脉冲野值（315--340\,s, $100\times $/5s）、渐变退化（380--460\,s, 三角包络$1\to 8\to 1\times $）和多径效应-2（490--520\,s, $12\times $）。}}{9}{figure.caption.3}\protected@file@percent }
+\newlabel{fig:scenario_timeline}{{2.1}{9}{GNSS异常场景时间轴示意图。538\,s飞行过程中5种异常场景按时间顺序排列：多径效应-1（130--180\,s, $15\times $）、GNSS完全中断（250--310\,s）、脉冲野值（315--340\,s, $100\times $/5s）、渐变退化（380--460\,s, 三角包络$1\to 8\to 1\times $）和多径效应-2（490--520\,s, $12\times $）。}{figure.caption.3}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {3}算法推导}{9}{section.3}\protected@file@percent }
+\newlabel{sec:algorithm}{{3}{9}{算法推导}{section.3}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.1}标准Kalman滤波回顾}{9}{subsection.3.1}\protected@file@percent }
+\newlabel{eq:kf_pred_x}{{3.1}{9}{标准Kalman滤波回顾}{equation.3.1}{}}
+\newlabel{eq:kf_pred_P}{{3.2}{9}{标准Kalman滤波回顾}{equation.3.2}{}}
+\newlabel{eq:kf_innov}{{3.3}{9}{标准Kalman滤波回顾}{equation.3.3}{}}
+\newlabel{eq:kf_S}{{3.4}{9}{标准Kalman滤波回顾}{equation.3.4}{}}
+\newlabel{eq:kf_K}{{3.5}{9}{标准Kalman滤波回顾}{equation.3.5}{}}
+\newlabel{eq:kf_update_x}{{3.6}{9}{标准Kalman滤波回顾}{equation.3.6}{}}
+\newlabel{eq:kf_update_P}{{3.7}{9}{标准Kalman滤波回顾}{equation.3.7}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.2}基于Normal-Gamma共轭先验的变分贝叶斯量测噪声估计}{9}{subsection.3.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {3.2.1}共轭先验结构的选取}{9}{subsubsection.3.2.1}\protected@file@percent }
+\newlabel{eq:gamma_prior}{{3.8}{9}{共轭先验结构的选取}{equation.3.8}{}}
+\newlabel{eq:gamma_moments}{{3.9}{10}{共轭先验结构的选取}{equation.3.9}{}}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {3.2.2}变分推断与ELBO最大化}{10}{subsubsection.3.2.2}\protected@file@percent }
+\newlabel{eq:vb_factorize}{{3.10}{10}{变分推断与ELBO最大化}{equation.3.10}{}}
+\newlabel{eq:vb_a}{{3.11}{10}{变分推断与ELBO最大化}{equation.3.11}{}}
+\newlabel{eq:vb_b}{{3.12}{10}{变分推断与ELBO最大化}{equation.3.12}{}}
+\newlabel{eq:R_hat}{{3.13}{10}{变分推断与ELBO最大化}{equation.3.13}{}}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {3.2.3}遗忘因子机制与非对称策略}{10}{subsubsection.3.2.3}\protected@file@percent }
+\newlabel{eq:forget_sym}{{3.14}{10}{遗忘因子机制与非对称策略}{equation.3.14}{}}
+\newlabel{eq:forget_anom}{{3.15}{11}{非对称遗忘因子策略}{equation.3.15}{}}
+\newlabel{eq:forget_recov}{{3.16}{11}{非对称遗忘因子策略}{equation.3.16}{}}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {3.2.4}收敛判据与VB迭代终止}{11}{subsubsection.3.2.4}\protected@file@percent }
+\newlabel{eq:vb_conv}{{3.17}{11}{收敛判据与VB迭代终止}{equation.3.17}{}}
+\newlabel{eq:R_min}{{3.18}{11}{收敛判据与VB迭代终止}{equation.3.18}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.3}NIS驱动的通道级过程噪声自适应}{11}{subsection.3.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {3.3.1}NIS作为滤波器一致性诊断统计量}{11}{subsubsection.3.3.1}\protected@file@percent }
+\newlabel{eq:nis}{{3.19}{11}{NIS作为滤波器一致性诊断统计量}{equation.3.19}{}}
+\newlabel{eq:nis_avg}{{3.20}{11}{NIS作为滤波器一致性诊断统计量}{equation.3.20}{}}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {3.3.2}通道级Q缩放机制}{12}{subsubsection.3.3.2}\protected@file@percent }
+\newlabel{eq:q_target}{{3.21}{12}{通道级Q缩放机制}{equation.3.21}{}}
+\newlabel{eq:q_scale}{{3.22}{12}{通道级Q缩放机制}{equation.3.22}{}}
+\newlabel{eq:dQ}{{3.23}{12}{通道级Q缩放机制}{equation.3.23}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.4}DCS鲁棒核函数}{12}{subsection.3.4}\protected@file@percent }
+\newlabel{eq:xi_sq}{{3.24}{12}{DCS鲁棒核函数}{equation.3.24}{}}
+\newlabel{eq:dcs_weight}{{3.25}{12}{DCS鲁棒核函数}{equation.3.25}{}}
+\newlabel{eq:R_dcs}{{3.26}{12}{DCS鲁棒核函数}{equation.3.26}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {3.1}{\ignorespaces DCS权重函数$\psi _D(\xi ^2)$（$\theta =3$）与Huber权重函数对比。DCS权重具有再下降（redescending）特性：当归一化残差平方$\xi ^2 > 2\theta $时权重随$\xi ^2$增大而趋向零，实现对极端野值的完全拒绝。相比之下，Huber权重仅以$1/\xi ^2$的速度衰减，对大偏差的抑制能力较弱。}}{13}{figure.caption.4}\protected@file@percent }
+\newlabel{fig:dcs_weight}{{3.1}{13}{DCS权重函数$\psi _D(\xi ^2)$（$\theta =3$）与Huber权重函数对比。DCS权重具有再下降（redescending）特性：当归一化残差平方$\xi ^2 > 2\theta $时权重随$\xi ^2$增大而趋向零，实现对极端野值的完全拒绝。相比之下，Huber权重仅以$1/\xi ^2$的速度衰减，对大偏差的抑制能力较弱。}{figure.caption.4}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.5}鲁棒解耦更新策略}{13}{subsection.3.5}\protected@file@percent }
+\newlabel{eq:decouple_step1}{{3.27}{13}{鲁棒解耦更新策略}{equation.3.27}{}}
+\newlabel{eq:decouple_step2a}{{3.28}{13}{鲁棒解耦更新策略}{equation.3.28}{}}
+\newlabel{eq:decouple_step2b}{{3.29}{13}{鲁棒解耦更新策略}{equation.3.29}{}}
+\newlabel{eq:decouple_step2c}{{3.30}{13}{鲁棒解耦更新策略}{equation.3.30}{}}
+\newlabel{eq:decouple_step2d}{{3.31}{13}{鲁棒解耦更新策略}{equation.3.31}{}}
+\newlabel{eq:decouple_step3a}{{3.32}{14}{鲁棒解耦更新策略}{equation.3.32}{}}
+\newlabel{eq:decouple_step3b}{{3.33}{14}{鲁棒解耦更新策略}{equation.3.33}{}}
+\newlabel{eq:decouple_step3c}{{3.34}{14}{鲁棒解耦更新策略}{equation.3.34}{}}
+\newlabel{eq:decouple_step3d}{{3.35}{14}{鲁棒解耦更新策略}{equation.3.35}{}}
+\newlabel{eq:decouple_step4a}{{3.36}{14}{鲁棒解耦更新策略}{equation.3.36}{}}
+\newlabel{eq:decouple_step4b}{{3.37}{14}{鲁棒解耦更新策略}{equation.3.37}{}}
+\newlabel{eq:decouple_step4c}{{3.38}{14}{鲁棒解耦更新策略}{equation.3.38}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.6}VBAKF-NG-DCS完整算法流程}{14}{subsection.3.6}\protected@file@percent }
+\@writefile{loa}{\contentsline {algorithm}{\numberline {1}{\ignorespaces VBAKF-NG-DCS单步更新}}{15}{algorithm.1}\protected@file@percent }
+\newlabel{alg:vbakf_ng_dcs}{{1}{15}{VBAKF-NG-DCS单步更新}{algorithm.1}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.7}计算复杂度分析}{15}{subsection.3.7}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {3.1}{\ignorespaces 六种滤波器的计算复杂度比较}}{16}{table.caption.5}\protected@file@percent }
+\newlabel{tab:complexity}{{3.1}{16}{六种滤波器的计算复杂度比较}{table.caption.5}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {3.2}{\ignorespaces VBAKF-NG-DCS算法完整流程图。算法分为Phase 1（NIS驱动的Q自适应）和Phase 2（VB-DCS联合迭代）两个阶段。Phase 2内部的解耦更新策略通过四步迭代实现VB参数学习与DCS状态保护的协同工作。}}{17}{figure.caption.6}\protected@file@percent }
+\newlabel{fig:algorithm_flowchart}{{3.2}{17}{VBAKF-NG-DCS算法完整流程图。算法分为Phase 1（NIS驱动的Q自适应）和Phase 2（VB-DCS联合迭代）两个阶段。Phase 2内部的解耦更新策略通过四步迭代实现VB参数学习与DCS状态保护的协同工作。}{figure.caption.6}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {4}仿真实验与分析}{17}{section.4}\protected@file@percent }
+\newlabel{sec:simulation}{{4}{17}{仿真实验与分析}{section.4}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.1}仿真平台与实验设计}{17}{subsection.4.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {4.1.1}仿真环境}{17}{subsubsection.4.1.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {4.1.2}UAV飞行剖面}{18}{subsubsection.4.1.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {4.1.3}传感器误差模型}{18}{subsubsection.4.1.3}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {4.1}{\ignorespaces MEMS级IMU误差参数}}{18}{table.caption.7}\protected@file@percent }
+\newlabel{tab:imu_params}{{4.1}{18}{MEMS级IMU误差参数}{table.caption.7}{}}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {4.1.4}滤波器配置}{18}{subsubsection.4.1.4}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {4.2}{\ignorespaces 六种对比滤波器的配置参数}}{19}{table.caption.8}\protected@file@percent }
+\newlabel{tab:filter_config}{{4.2}{19}{六种对比滤波器的配置参数}{table.caption.8}{}}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {4.1.5}Monte Carlo实验设计}{19}{subsubsection.4.1.5}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.2}单次运行结果详细分析}{19}{subsection.4.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {4.2.1}位置误差时间历程}{19}{subsubsection.4.2.1}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {4.1}{\ignorespaces 六种滤波器的位置误差时间历程}}{20}{figure.caption.10}\protected@file@percent }
+\newlabel{fig:pos_err}{{4.1}{20}{六种滤波器的位置误差时间历程}{figure.caption.10}{}}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {4.2.2}速度误差与姿态误差}{21}{subsubsection.4.2.2}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {4.2}{\ignorespaces 六种滤波器的速度误差时间历程}}{21}{figure.caption.11}\protected@file@percent }
+\newlabel{fig:vel_err}{{4.2}{21}{六种滤波器的速度误差时间历程}{figure.caption.11}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {4.3}{\ignorespaces 六种滤波器的姿态误差时间历程}}{21}{figure.caption.12}\protected@file@percent }
+\newlabel{fig:att_err}{{4.3}{21}{六种滤波器的姿态误差时间历程}{figure.caption.12}{}}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {4.2.3}三维飞行轨迹对比}{22}{subsubsection.4.2.3}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {4.4}{\ignorespaces 真实轨迹与各滤波器估计轨迹的三维对比}}{22}{figure.caption.13}\protected@file@percent }
+\newlabel{fig:3d_traj}{{4.4}{22}{真实轨迹与各滤波器估计轨迹的三维对比}{figure.caption.13}{}}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {4.2.4}R估计与Q自适应行为分析}{22}{subsubsection.4.2.4}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {4.5}{\ignorespaces VBAKF-NG-DCS的R估计与Q缩放因子时间历程}}{22}{figure.caption.14}\protected@file@percent }
+\newlabel{fig:R_Q}{{4.5}{22}{VBAKF-NG-DCS的R估计与Q缩放因子时间历程}{figure.caption.14}{}}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {4.2.5}DCS权重行为分析}{23}{subsubsection.4.2.5}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {4.6}{\ignorespaces VBAKF-NG-DCS三个量测通道的DCS权重$\psi $时间演变}}{23}{figure.caption.15}\protected@file@percent }
+\newlabel{fig:dcs_weights}{{4.6}{23}{VBAKF-NG-DCS三个量测通道的DCS权重$\psi $时间演变}{figure.caption.15}{}}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {4.2.6}脉冲野值窗口局部放大分析}{24}{subsubsection.4.2.6}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {4.7}{\ignorespaces 脉冲野值窗口局部放大（315\textasciitilde 340\,s）}}{24}{figure.caption.16}\protected@file@percent }
+\newlabel{fig:pulse_zoom}{{4.7}{24}{脉冲野值窗口局部放大（315\textasciitilde 340\,s）}{figure.caption.16}{}}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {4.2.7}单次运行小结}{24}{subsubsection.4.2.7}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.3}Monte Carlo统计结果}{24}{subsection.4.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {4.3.1}整体导航精度}{24}{subsubsection.4.3.1}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {4.3}{\ignorespaces 整体导航精度 Monte Carlo 统计结果（均值$\pm $标准差，50次运行）}}{25}{table.caption.17}\protected@file@percent }
+\newlabel{tab:mc_overall}{{4.3}{25}{整体导航精度 Monte Carlo 统计结果（均值$\pm $标准差，50次运行）}{table.caption.17}{}}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {4.3.2}异常场景专项分析}{25}{subsubsection.4.3.2}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {4.4}{\ignorespaces 异常场景三维位置误差 Monte Carlo 统计结果（m，均值$\pm $标准差，50次运行）}}{25}{table.caption.18}\protected@file@percent }
+\newlabel{tab:mc_anomaly}{{4.4}{25}{异常场景三维位置误差 Monte Carlo 统计结果（m，均值$\pm $标准差，50次运行）}{table.caption.18}{}}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {4.3.3}综合评价与指标汇总}{26}{subsubsection.4.3.3}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {4.5}{\ignorespaces VBAKF-NG-DCS相对于VBAKF-NG的关键指标改进汇总}}{27}{table.caption.19}\protected@file@percent }
+\newlabel{tab:improvement}{{4.5}{27}{VBAKF-NG-DCS相对于VBAKF-NG的关键指标改进汇总}{table.caption.19}{}}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {4.3.4}Monte Carlo统计箱线图}{27}{subsubsection.4.3.4}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {4.8}{\ignorespaces 五种异常场景的三维位置误差箱线图（50次Monte Carlo）。每个箱体内的红线为中位数，箱体上下边缘为第25和第75百分位数，须线延伸至1.5倍四分位距内的最远数据点，红色``+''标记为离群值。}}{27}{figure.caption.20}\protected@file@percent }
+\newlabel{fig:mc_anomaly}{{4.8}{27}{五种异常场景的三维位置误差箱线图（50次Monte Carlo）。每个箱体内的红线为中位数，箱体上下边缘为第25和第75百分位数，须线延伸至1.5倍四分位距内的最远数据点，红色``+''标记为离群值。}{figure.caption.20}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {4.9}{\ignorespaces 整体导航精度箱线图（50次Monte Carlo）}}{28}{figure.caption.21}\protected@file@percent }
+\newlabel{fig:mc_overall}{{4.9}{28}{整体导航精度箱线图（50次Monte Carlo）}{figure.caption.21}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {4.10}{\ignorespaces 关键性能指标分布箱线图（50次Monte Carlo）}}{28}{figure.caption.22}\protected@file@percent }
+\newlabel{fig:mc_metrics}{{4.10}{28}{关键性能指标分布箱线图（50次Monte Carlo）}{figure.caption.22}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.4}计算效率分析}{29}{subsection.4.4}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {4.6}{\ignorespaces VB迭代次数Monte Carlo统计}}{29}{table.caption.23}\protected@file@percent }
+\newlabel{tab:vb_iter}{{4.6}{29}{VB迭代次数Monte Carlo统计}{table.caption.23}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.5}实验结论与讨论}{29}{subsection.4.5}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {5}结\hskip 1em\relax 论}{29}{section.5}\protected@file@percent }
+\newlabel{sec:conclusion}{{5}{29}{结\quad 论}{section.5}{}}
+\bibcite{ref1}{1}
+\bibcite{ref2}{2}
+\bibcite{ref3}{3}
+\bibcite{ref4}{4}
+\bibcite{ref5}{5}
+\bibcite{ref6}{6}
+\bibcite{ref7}{7}
+\bibcite{ref8}{8}
+\bibcite{ref9}{9}
+\bibcite{ref10}{10}
+\bibcite{ref11}{11}
+\bibcite{ref12}{12}
+\bibcite{ref13}{13}
+\bibcite{ref14}{14}
+\bibcite{ref15}{15}
+\bibcite{ref16}{16}
+\bibcite{ref17}{17}
+\bibcite{ref18}{18}
+\bibcite{ref19}{19}
+\bibcite{ref20}{20}
+\bibcite{ref21}{21}
+\bibcite{ref22}{22}
+\bibcite{ref23}{23}
+\bibcite{ref24}{24}
+\bibcite{ref25}{25}
+\bibcite{ref26}{26}
+\bibcite{ref27}{27}
+\gdef \@abspage@last{32}
